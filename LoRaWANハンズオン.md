@@ -1,6 +1,10 @@
 # LoRaWANシールドを使用したハンズオン
 
 # 準備するもの
+- パソコン(通常のUSB端子（USB-A)のあるもの)
+- USB-A to USB-B ケーブル
+- Arduino UNO
+- LoRa Arduino 開発シールド
 
 # 手順
 
