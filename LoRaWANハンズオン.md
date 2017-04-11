@@ -10,24 +10,21 @@
 
 ![全体像](https://docs.google.com/drawings/d/1rBdfOdFnb_pVrOV6mZpWvi0OgO6rTuYj9Gx-nJhcVAg/pub?w=960&amp;h=720)
 
-1. [Hello Arduino !! (Lチカ)](#TODO)
-2. [温度センサーで温度を計測する](#TODO)
-3. [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#TODO)
-    1. SORACOM Harvestの設定をする
-    2. Arduino内のスケッチにLoRaWANで送信する部分を追加する
-    3. データの確認をする
-4. [あとかたづけ](#TODO)
+1. [Hello Arduino !! (Lチカ)](#user-content-hello-arduino--ledをチカチカさせる-通称lチカ)
+2. [温度センサーで温度を計測する](#user-content-温度センサーで温度を計測する)
+3. [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#user-content-lorawanでデータ送信をしてsoracom-harvestで可視化する)
+4. [あとかたづけ](#user-content-あとかたづけ)
 
 ## 準備するもの
 
 - 有効なSORACOMアカウント / 1つ
 - パソコン / 1台
     - USB-Aポートを持ち、 Arduino との接続時にOSからシリアルポートとして利用可能なこと
-    - [Arduino IDE](https://www.arduino.cc/en/main/software) が [インストール済み](#TODO) であること
+    - [Arduino IDE](https://www.arduino.cc/en/main/software) が [インストール済み](#user-content-appendix-arduino-ideのインストールと起動方法) であること
 - Arduino UNO R3 / 1つ
 - Arduino UNO R3 ⇔ パソコン接続用 USBケーブル / 1本
 - LoRa Arduino 開発シールド / 1式
-    - [購入後の登録](#TODO) が済んでいること
+    - [購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録) が済んでいること
 - [温度センサー LM61CIZ](http://akizukidenshi.com/catalog/g/gI-02726/) / 1つ
 - ブレッドボード / 1つ
 - ジャンパワイヤ / 3本
@@ -169,7 +166,7 @@ void loop() {
 
 ![シリアルモニタの様子](_imgs_lora/arduino-ide-serialmonitor-tempture.png)
 
-シリアルモニタはArduino開発で最も一般的な入出力I/Fです。使い方は [シリアルモニタの使い方](#TODO) をご覧ください
+シリアルモニタはArduino開発で最も一般的な入出力I/Fです。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
 
 ### トラブルシュート; Arduinoを停止(USBケーブルを抜いた)ら、パソコンのCPUが100%になる
 
@@ -211,7 +208,7 @@ LoRa開発シールドの上に、先ほどと同じ様に温度センサー(LM6
 
 **注意点**
 
-* Arduino上の表記と若干違うため、ピンの位置は再度確認するようにしてください
+* Arduino上の表記と若干違うため、ピンの位置は再度確認するようにしてください。位置自体は全く同じです
 
 この時点で、下記のようになっているはずですので、確認をしてください
 
@@ -270,11 +267,11 @@ void loop() {
 
 [ソラコムコンソール](https://console.soracom.io)にログインし **Menu > LoRa デバイス管理** をクリックします
 
-ここには[LoRa開発シールド購入後の登録](#TODO)が完了しているデバイスが表示されています
+ここには[LoRa開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)が完了しているデバイスが表示されています
 
 ![LoRaデバイス管理](_imgs_lora/soracom-console-loradevices.png)
 
-表示されていない、対象のデバイスが無い場合は、まず[LoRa開発シールド購入後の登録](#TODO)を行ってください
+表示されていない、対象のデバイスが無い場合は、まず[LoRa開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)を行ってください
 
 #### LoRaグループを追加する
 
