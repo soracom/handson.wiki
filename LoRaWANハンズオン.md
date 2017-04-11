@@ -385,6 +385,188 @@ LoRaグループ自体には費用は発生しませんが、不要な課金を�
 
 # ハンズオン (応用編 / SORACOM Funnel AWS IoT アダプタ)
 
+2017/4/6にリリースされた [SORACOM Funnel](https://soracom.jp/services/funnel/) の新しいアダプタ [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT](https://aws.amazon.com/jp/iot/)、さらには[Amazon Elasticsearch Service](https://aws.amazon.com/jp/elasticsearch-service/)で可視化します
+
+※本ハンズオンは *60分～90分* 程度を見込みます
+
+### 対象者
+
+* [LoRa Arduino 開発シールドを使用したハンズオン](#lora-arduino-%E9%96%8B%E7%99%BA%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%89%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にて SORACOM Harvestでデータの可視化まで達成でき、同じものを用意できる
+* 有効なAWSアカウントを持っている
+    * 本ハンズオンにおいては有料サービスを利用するため課金されることをご理解ください
+    * AWSの基本的なサービスは利用可能である
+        * Amazon EC2のインスタンス作成・停止などの操作が行える
+        * Amazon S3のバケット作成・削除などの操作が行える
+        * AWS IAMのロールやポリシーを理解し、作成・削除などの操作が行える
+
+## 全体構成
+
+![全体像](https://docs.google.com/drawings/d/14FgP4PQ0F0BGeeJh0L8gM8PaeF1CSZmp9hTkPMgSBIU/pub?w=960&amp;h=720)
+
+### 解説
+
+SORACOM Air for LoRaWAN から SORACOM Funnel を通過した場合のデータフォーマットがHEXデータであるため※デコードが必要です  
+※SORACOM-LoRaWANライブラリを使用した場合。2017年4月現在
+
+本ハンズオンでは AWS Lambda によってHEXデータを生データに変換し、改めてAWS IoTのルールエンジンにて振り分けて Amazon Elasticsearch Serviceへデータ送信を行います
+
+### SORACOM Air for LoRaWAN でデータ送信を行った場合において SORACOM Funnel で出力されるデータフォーマットについて
+
+SORACOM Funnel では送信データ形式をいくつか選ぶことができます  
+LoRaデバイスから `{"t":31.30}` というJSONデータを送った場合、それぞれで下記のような違いがあります
+
+送信データ形式: (指定しない) or テキスト → `payloads` に **テキスト** としてJSONデータが格納されており、実際は `data` にHEX形式で格納されています
+
+```
+// 指定なし or テキスト
+{
+  "operatorId": "OP00XXXXXXXX",
+  "timestamp": 1491822045245,
+  "destination": {
+    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
+    "service": "aws-iot",
+    "provider": "aws"
+  },
+  "credentialsId": "XXXXXXXXXXXXXX",
+  "payloads": "{\"date\": \"2017-04-10T11:00:42.185191\", \"gatewayData\": [{\"date\": \"2017-04-10T11:00:42.185191\", \"rssi\": -47, \"snr\": 11.5, \"gwid\": \"000b78XXXXXXXXXX\", \"channel\": 926400000}], \"data\": \"7b2274223a32352e35307d\", \"deveui\": \"000b78fYYYYYYYYY\"}",
+  "sourceProtocol": "lora",
+  "deviceId": "000b78fYYYYYYYYY"
+}
+```
+
+送信データ形式: (JSON) → すべてJSONとして取り扱っており `payloads` -> `data` にHEX形式で格納されています
+
+```
+// JSON
+{
+  "operatorId": "OP00XXXXXXXX",
+  "timestamp": 1491822207364,
+  "destination": {
+    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
+    "service": "aws-iot",
+    "provider": "aws"
+  },
+  "credentialsId": "XXXXXXXXXXXXXX",
+  "payloads": {
+    "date": "2017-04-10T11:03:24.386070",
+    "gatewayData": [
+      {
+        "date": "2017-04-10T11:03:24.386070",
+        "rssi": -103,
+        "snr": -10.2,
+        "gwid": "000b78XXXXXXXXXX",
+        "channel": 923400000
+      }
+    ],
+    "data": "7b2274223a32362e30307d",
+    "deveui": "000b78fYYYYYYYYY"
+  },
+  "sourceProtocol": "lora",
+  "deviceId": "000b78fYYYYYYYYY"
+}
+```
+
+送信データ形式: (バイナリ) → `payloads` に **JSONをBase64エンコードしたテキスト** としてJSONデータが格納されており、実際は Base64デコードした後のJSONの `data` にHEX形式で格納されています
+
+```
+// binary
+{
+  "operatorId": "OP00XXXXXXXX",
+  "timestamp": 1491822410301,
+  "destination": {
+    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
+    "service": "aws-iot",
+    "provider": "aws"
+  },
+  "credentialsId": "XXXXXXXXXXXXXX",
+  "payloads": "eyJkYXRlIjogIjIwMTctMDQtMTBUMTE6MDY6NDcuMTQ1Mzk1IiwgImdhdGV3YXlEYXRhIjogW3siZGF0ZSI6ICIyMDE3LTA0LTEwVDExOjA2OjQ3LjE0NTM5NSIsICJyc3NpIjogLTQyLCAic25yIjogMTAuMiwgImd3aWQiOiAiMDAwYjc4ZmZmZWIwMDAwNiIsICJjaGFubmVsIjogOTI2NDAwMDAwfV0sICJkYXRhIjogIjdiMjI3NDIyM2EzMzMxMmUzMzMwN2QiLCAiZGV2ZXVpIjogIjAwMGI3OGZmZmUwNTA3NDQifQ==",
+  "sourceProtocol": "lora",
+  "deviceId": "000b78fYYYYYYYYY"
+}
+
+// payloads => Base64 encode
+{
+  "date": "2017-04-10T11:06:47.145395",
+  "gatewayData": [
+    {
+      "date": "2017-04-10T11:06:47.145395",
+      "rssi": -42,
+      "snr": 10.2,
+      "gwid": "000b78XXXXXXXXXX",
+      "channel": 926400000
+    }
+  ],
+  "data": "7b2274223a33312e33307d",
+  "deveui": "000b78fYYYYYYYYY"
+}
+```
+
+#### 要するに
+
+* FunnelからはJSONで出力される
+* 送信データ形式が 指定なし、テキスト、バイナリ においては、 `payloads` を必ず再JSONパースもしくはBase64エンコードする手間が必要
+    * 送信データ形式がJSONにおいて、LoRaデバイスが壊れたJSONを送信した場合は TODO
+* すべてのケースにおいて `payloads` 内の `data` に HEX形式でデータ格納がされており、pack関数等で生データ化する必要あり
+
+### AWS Lambda
+
+```
+# runtime = python2.7
+import json
+import boto3
+iot = boto3.client('iot-data', region_name='ap-northeast-1')
+
+def lambda_handler(event, context):
+    event["payloads"]["data"] = json.loads(event["payloads"]["data"].decode('hex')) # NOTE: Replace decoded hex data in payloads.data 
+    iot.publish(topic='from_lambda/{0}'.format(event["deviceId"]), qos=0, payload=json.dumps(event))
+    return None
+```
+
+### AWS IoT / Rule
+
+```
+{
+    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:rule/from_funnel",
+    "rule": {
+        "ruleName": "from_funnel",
+        "awsIotSqlVersion": "2016-03-23",
+        "description": "Receive data from SORACOM Funnel that throught to AWS Lambda",
+        "ruleDisabled": false,
+        "actions": [
+            {
+                "lambda": {
+                    "functionArn": "arn:aws:lambda:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:function:extract_funnel_payload_pub_to_awsiot"
+                }
+            }
+        ],
+        "sql": "SELECT * FROM 'from_funnel/#'"
+    }
+}
+
+{
+    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT:rule/from_lambda",
+    "rule": {
+        "ruleName": "from_lambda",
+        "awsIotSqlVersion": "2016-03-23",
+        "ruleDisabled": false,
+        "sql": "SELECT * FROM 'from_lambda/#'",
+        "actions": [
+            {
+                "elasticsearch": {
+                    "endpoint": "https://search-testing-awsiot0-kqdmmlv3urjzxpeh72xocljz4e.ap-northeast-1.es.amazonaws.com",
+                    "id": "${newuuid()}",
+                    "type": "lora-tempture",
+                    "index": "testing-awsiot0",
+                    "roleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT:role/testing_awsiot_put"
+                }
+            }
+        ]
+    }
+}
+```
+
+## 手順
+
 こうご期待！
 
 # ハンズオン (応用編 / 超音波測距センサー HC-SR04)
@@ -447,3 +629,18 @@ Arduino UNO R3は 9Vの電池(006P)で動作させることが可能です
 ## 持続時間
 
 検証中です
+
+### Appendix: python2.7 におけるデコード
+
+Base64 デコード
+
+```
+import base64
+raw_data = base64.b64decode(base64ed_str)
+```
+
+HEX文字列デコード
+
+```
+raw_data = '7b2274223a33312e33307d'.decode('hex')
+```
