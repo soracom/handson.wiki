@@ -8,7 +8,7 @@
 
 ## 全体構成
 
-![全体像](_imgs_lora/overview.png)
+![全体像](https://docs.google.com/drawings/d/1rBdfOdFnb_pVrOV6mZpWvi0OgO6rTuYj9Gx-nJhcVAg/pub?w=960&amp;h=720)
 
 1. [Hello Arduino !! (Lチカ)](#TODO)
 2. [温度センサーで温度を計測する](#TODO)
