@@ -136,7 +136,7 @@ Arduinoを停止した後 1/Arduino本体 2/ブレッドボード 3/温度セン
 
 ※その際スケッチを保存するように言われることがありますが適切なファイル名を指定して保存してください
 
-```
+```c
 #define SENSOR_PIN 0 //analog pin
 #define PROBE_INTERVAL 5000 //msec
 
@@ -216,12 +216,24 @@ LoRa開発シールドの上に、先ほどと同じ様に温度センサー(LM6
 
 ### 3. スケッチを実行する
 
+#### SORACOM-LoRaWAN Arduinoライブラリをダウンロードする
+
+LoRa開発シールドをArduinoで利用するには、SORACOMからリリースされているソフトウェアライブラリをスケッチに取り込む必要があります
+
+下記から最新版のZIPファイルをダウンロードしてください
+
+[SORACOM-LoRaWAN release ページ](https://github.com/soracom/SORACOM-LoRaWAN/releases)
+
+![ダウンロード](_imgs_lora/github-download-lib.png)
+
 #### 新たなスケッチを作成する
 
-**ファイル > 新規ファイル** で新たなスケッチウィンドウを立ち上げます
-骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けてコンパイル＆転送をしてください
+1. Arduino IDE にて **ファイル > 新規ファイル** で新たなスケッチウィンドウを立ち上げます
+2. **スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-1.0.1.zip* を選択してください  
+  ![インクルード](_imgs_lora/arduino-ide-load-lib.png)
+3. 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けてコンパイル＆転送をしてください
 
-```
+```c
 #define SENSOR_PIN 0 //analog pin
 #define PROBE_INTERVAL 5000 //msec
 
@@ -630,9 +642,11 @@ Arduino UNO R3は 9Vの電池(006P)で動作させることが可能です
 
 検証中です
 
-### Appendix: python2.7 におけるデコード
+### Appendix: 各言語におけるデコード
 
-Base64 デコード
+#### Python 2.7
+
+Base64デコード
 
 ```
 import base64
@@ -643,4 +657,34 @@ HEX文字列デコード
 
 ```
 raw_data = '7b2274223a33312e33307d'.decode('hex')
+```
+
+#### Perl
+
+Base64デコード
+
+```
+use MIME::Base64;
+$raw_data = decode_base64($base64ed_str)
+```
+
+HEX文字列デコード
+
+```
+$raw_data =  pack("H*", "7b2274223a33312e33307d")
+```
+
+#### Ruby
+
+Base64デコード
+
+```
+require 'base64'
+raw_data = Base64.decode64(base64ed_str)
+```
+
+HEX文字列デコード
+
+```
+raw_data = ["7b2274223a33312e33307d"].pack("H*")
 ```
