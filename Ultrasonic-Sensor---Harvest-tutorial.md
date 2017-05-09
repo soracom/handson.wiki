@@ -95,6 +95,29 @@ pi@raspberrypi:~ $ python hcsr04.py
 (nothing)
 ```
 
+# Visualize sensor data with SORACOM Harvest
+## What is SORACOM Harvest
+SORACOM Harvest (Harvest) is a service to collect and accumulate data from IoT devices.
+By using mobile communication provided by SORACOM Air, sensor data, position information, etc. can be easily accumulated on the "SORACOM" platform on the cloud without troubles through mobile communication.
+
+### Features of Harvest
+#### Easy data collection and accumulation
+
+By using Harvest, customers can easily realize a series of flows from sending, storing, and visualizing data without having to separately prepare a server or storage if there is an IoT device and SORACOM Air. It realizes visualization of data of IoT device even if the application is not ready.
+
+![](https://soracom.io/img/fig_harvest01.png)
+
+The protocol supports HTTP, TCP, UDP.
+Devices can input data to the cloud service with just these simple implementations.
+
+Data will be stored for 40 days. If you want to do more full-scale data collection and analysis, you can transfer data to other clouds and storage at arbitrary timing and build your own data analysis infrastructure yourself.
+
+#### Data visualizatio!
+
+The accumulated data can be checked from the user console, graph and transmitted message.
+
+![](https://soracom.io/img/fig_harvest02.png)
+
 # Appendix
 1. Raspberry Pi GPIO pin layout
 
