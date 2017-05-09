@@ -44,6 +44,8 @@ Connect to RPi 5V Power with red cable.
 
 ![RPi](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_rpi.jpg)
 
+### RPi GPIO pin layout can be found in [appendix](#appendix)
+
 # Test sensor
 We have a [script](https://soracom-files.s3.amazonaws.com/handson/hcsr04.py) written in Python.
 To download and test it on RPi, enter following command in the terminal.
