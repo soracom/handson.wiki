@@ -70,15 +70,15 @@ distance: 47.2 cm
 ```
 
 ## Troubleshoot
-- If you see following error, download did not succeed. Please re-download the script by curl command again.
+### If you see following error, download did not succeed. Please re-download the script by curl command again.
 
-### pattern 1
+#### pattern 1
 ```
 pi@raspberrypi:~ $ python hcsr04.py
 python: can't open file 'hcsr04.py': [Errno 2] No such file or directory
 ```
 
-### pattern 2
+#### pattern 2
 ```
 pi@raspberrypi:~ $ python hcsr04.py
   File "hcsr04.py", line 1
@@ -87,9 +87,9 @@ pi@raspberrypi:~ $ python hcsr04.py
 SyntaxError: invalid syntax
 ```
 
-### Please try to copy and paste from the document than to type what you see in your eyes.
+#### Please try to copy and paste from the document than to type what you see in your eyes.
 
-- If it does not display anything, please stop(Ctrl+C) and make sure your wiring is correct.
+### If it does not display anything, please stop(Ctrl+C) and make sure your wiring is correct.
 ```
 pi@raspberrypi:~ $ python hcsr04.py
 (nothing)
