@@ -118,6 +118,8 @@ The accumulated data can be checked from the user console, graph and transmitted
 
 ![](https://soracom.io/img/fig_harvest02.png)
 
+For further information, please refer to [developers site](https://dev.soracom.io/en/start/harvest/)
+
 # Appendix
 1. Raspberry Pi GPIO pin layout
 
