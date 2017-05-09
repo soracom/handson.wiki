@@ -28,6 +28,8 @@ If the measured time was t (sec), distance to object can be obtained by followin
 
 The sensor has 4 pins. Connect those to RPi in following order.
 
+![](http://soracom-files.s3.amazonaws.com/handson/ultrasonic_hcsr04.png)
+
 1. GND (0V Ground)
 Connect to RPi Ground
 
