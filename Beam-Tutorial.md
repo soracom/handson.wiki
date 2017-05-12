@@ -1,3 +1,6 @@
+# Objective
+In this tutorial, you can learn how to transmit data from your device to IoT backend service in secure manner but easy handling and device friendly way.
+
 # Preparation
 - RPi connected with SORACOM Air
 
