@@ -43,7 +43,7 @@ Currently, Beam supports the following protocol conversions.
 | UDP | HTTP(S) |
 
 # How to use Beam
-To use Beam, you need to specify a group(called ) to a SIM, then put configuration into the group.
+To use Beam, you need to specify a group to a SIM, then put configuration into the group.
 
 In this section, we will create a group with HTTP to HTTPS setting.
 
