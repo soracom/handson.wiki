@@ -41,3 +41,122 @@ Currently, Beam supports the following protocol conversions.
 |:-----------:|:------------:|
 | TCP | HTTP(S) |
 | UDP | HTTP(S) |
+
+# How to use Beam
+To use Beam, you need to specify a group(called ) to a SIM, then put configuration into the group.
+
+In this section, we will create a group with HTTP to HTTPS setting.
+
+## Create a Group 
+First of all, you need to create a group if you did not create one already. 
+
+Open "Menu" in top/left corner, and select "Groups". In the "Groups" screen, you can create a group by clicking on "+ Add" button. You are asked to give it a name, which can be anything you want (like "Handson" or something).
+
+## Configure Group
+Click on the group name in the list to open group detail. You may see several service names.
+
+Click on "SORACOM Beam" to open the Beam configuration section. 
+
+Click on "+" button to show entry point list, then choose HTTP entry point.
+
+"SORACOM Beam - HTTP configuration" dialog comes up and you need to fill information.
+
+- Configuration name : this can be anything but let's input "HTTP to HTTPS"
+
+- Entry point -> Path : specify "/"
+
+- Destination -> Host name : specify "beamtest.soracom.io" (this is our test server for Beam)
+- Destination -> Port number : keep it blank or specify "443" (You can skip "Port number" if you use default port for HTTPS, which is 443/tcp)
+- Destination -> Path : specify "/"
+
+It should be like this.
+
+![](http://soracom-files.s3.amazonaws.com/handson/beam_01.png)
+
+scroll down to the bottom and click on "Save".
+
+## Change group of your SIM
+Go back to "SIM Management" from upper/left corner "Menu", then choose the SIM RPi is using and from "Actions" menu, click on "Change group".
+
+You are asked which group to associate, click on ▼ to show dropdown list and choose the group you created.
+
+Lastly, click "Update" to apply.
+
+## Test from RPi
+Now You are all set. Login to the RPi and type following command.
+
+### Command
+```
+curl https://beamtest.soracom.io
+curl http://beam.soracom.io:8888
+```
+
+### Result
+```
+pi@raspberrypi:~ $ curl https://beamtest.soracom.io
+Hello Unknown Client...
+
+== HTTP Headers ==
+
+
+pi@raspberrypi:~ $ curl http://beam.soracom.io:8888
+Hello Unknown Client...
+
+== HTTP Headers ==
+
+```
+
+You can see the same result as HTTPS request when accessing beam via HTTP protocol. So, if the device is not capable to access HTTPS server, beam can proxy it as a SSL accelerator.
+
+## Use SIM authentication info
+Your RPi connected to SORACOM Air is already authenticated by SORACOM. SORACOM can add some information of your SIM card upon accessing target server. 
+
+Go back to "Group" setting by clicking on group name of SIM, then open SORACOM Beam and click "..." button on the right.
+
+You can see "Header manipulations" in the bottom. Turn on "IMSI header", "IMEI header", "Signature header", then press [+] button next to "Pre-Shared Key".
+
+"Credentials set ID" and "Description" can be anything. Type in "topsecret" in "Pre-Shared Key".
+
+> "topsecret" is the password we already set in Beam test server.
+
+Then, click "Register" to get back to "HTTP configuration", click on "Save" to apply setting.
+
+Execute following command on RPi.
+
+### Command
+```
+curl http://beam.soracom.io:8888
+```
+
+### Result
+```
+pi@raspberrypi:~ $ curl http://beam.soracom.io:8888
+Hello SORACOM Beam Client 89423xxxxxxxxxx !
+
+== HTTP Headers ==
+HTTP_X_SORACOM_IMEI = 35636xxxxxxxxxx
+HTTP_X_SORACOM_IMSI = 89423xxxxxxxxxx
+HTTP_X_SORACOM_SIGNATURE = ccafbf350fffd01f5f4fd0dac0b34da80870864b54c621c97c1125ba30f1e4a7
+HTTP_X_SORACOM_SIGNATURE_VERSION = 20151001
+HTTP_X_SORACOM_TIMESTAMP = 1494662049112
+
+= Signature Verification =
+Pre shared key = topsecret
+
+stringToSign:
+x-soracom-imei=35636xxxxxxxxxxx-soracom-imsi=89423xxxxxxxxxxx-soracom-timestamp=1494662049112
+
+calculated_signature:
+SHA256('topsecret'+stringToSign) = ccafbf350fffd01f5f4fd0dac0b34da80870864b54c621c97c1125ba30f1e4a7
+
+provided_signature:
+ccafbf350fffd01f5f4fd0dac0b34da80870864b54c621c97c1125ba30f1e4a7
+
+signature:
+Match!
+```
+
+Output may have changed. Beam test server knows this request is from the SIM card with IMSI(89423xxxxxxxxxx).
+Server can know this information by checking HTTP_X_SORACOM_IMSI header.
+
+To prevent fraud access, you can check signature. The server can calculate it from "Pre-Shared Key" and IMSI and IMEI and timestamp. If the signature matches, you can prove this access is actually from the SIM card.
