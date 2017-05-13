@@ -110,6 +110,7 @@ Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 0.0.0.0         10.64.64.64     0.0.0.0         UG    0      0        0 ppp0
 0.0.0.0         192.168.1.1     0.0.0.0         UG    303    0        0 wlan0
+0.0.0.0         10.64.64.64     0.0.0.0         UG    1024   0        0 ppp0
 10.64.64.64     0.0.0.0         255.255.255.255 UH    0      0        0 ppp0
 169.254.0.0     0.0.0.0         255.255.0.0     U     304    0        0 wwan0
 192.168.1.0     0.0.0.0         255.255.255.0   U     303    0        0 wlan0
