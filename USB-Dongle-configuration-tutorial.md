@@ -81,11 +81,12 @@ $ route -n
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 0.0.0.0         192.168.1.1     0.0.0.0         UG    303    0        0 wlan0
+0.0.0.0         10.64.64.64     0.0.0.0         UG    1024   0        0 ppp0
 10.64.64.64     0.0.0.0         255.255.255.255 UH    0      0        0 ppp0
 169.254.0.0     0.0.0.0         255.255.0.0     U     304    0        0 wwan0
 192.168.1.0     0.0.0.0         255.255.255.0   U     303    0        0 wlan0
 ```
-ppp0 interface will be used only when destination IP is '10.64.64.64'.
+wlan0 interface will be used because of the priority (the order).
 
 Download and install Soracom ppp route metric script:
 ```
@@ -113,7 +114,8 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 169.254.0.0     0.0.0.0         255.255.0.0     U     304    0        0 wwan0
 192.168.1.0     0.0.0.0         255.255.255.0   U     303    0        0 wlan0
 ```
-Notice that new ppp0 routing is added to the table. The table indicate that ppp0 interface will be used for any destination IPs.
+Notice that new ppp0 routing is now higher priority (order) in the table. 
+The ppp0 interface will be used for any destination IPs.
 
 Please open another terminal to the Pi and run the following script to confirm the Pi is connected via ppp0 interface over SORACOM network:
 ```
