@@ -43,6 +43,8 @@ Currently, Beam supports the following protocol conversions.
 | UDP | HTTP(S) |
 
 # How to use Beam (HTTP to HTTPS)
+![](https://soracom-files.s3.amazonaws.com/handson/beam_http2https_01.png)
+
 To use Beam, you need to specify a group to a SIM, then put configuration into the group.
 
 In this section, we will create a group with HTTP to HTTPS setting.
@@ -71,7 +73,7 @@ Click on "+" button to show entry point list, then choose HTTP entry point.
 
 It should be like this.
 
-![](http://soracom-files.s3.amazonaws.com/handson/beam_01.png)
+![](![](https://soracom-files.s3.amazonaws.com/handson/beam_http2https_02.png))
 
 scroll down to the bottom and click on "Save".
 
@@ -162,6 +164,8 @@ Server can know this information by checking HTTP_X_SORACOM_IMSI header.
 To prevent fraud access, you can check signature. The server can calculate it from "Pre-Shared Key" and IMSI and IMEI and timestamp. If the signature matches, you can prove this access is actually from the SIM card.
 
 # Using protocol conversion (TCP to HTTPS)
+![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_01.png)
+
 If your device is not capable to handle HTTP(S) but still want to send data safely and process on a HTTP(S) based system, Beam will proxy the data.
 
 Let's try TCP to HTTPS conversion.
@@ -186,7 +190,7 @@ Click on "+" button to show entry point list, then choose "TCP to HTTP/HTTPS" en
 
 It should be like this.
 
-![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_01.png)
+![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_02.png)
 
 ## Test from RPi
 You can use nc(netcat) program to send data in raw TCP socket. Specify beam endpoint and port to connect.
