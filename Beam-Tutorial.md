@@ -164,7 +164,7 @@ Server can know this information by checking HTTP_X_SORACOM_IMSI header.
 To prevent fraud access, you can check signature. The server can calculate it from "Pre-Shared Key" and IMSI and IMEI and timestamp. If the signature matches, you can prove this access is actually from the SIM card.
 
 # Using protocol conversion (TCP to HTTPS)
-![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_01.png)
+![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_00.png)
 
 If your device is not capable to handle HTTP(S) but still want to send data safely and process on a HTTP(S) based system, Beam will proxy the data.
 
