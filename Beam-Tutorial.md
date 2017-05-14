@@ -200,7 +200,7 @@ foobar (or anything you want to submit)
 
 ### Result
 ```
-$ nc beam.soracom.io 23080
+pi@raspberrypi:~ $ nc beam.soracom.io 23080
 foobar
 200 Access Authorized: {"payload"=>"Zm9vYmFyCg=="} => foobar
 
@@ -208,3 +208,6 @@ foobar
 ```
 
 The server authenticated your SIM by checking signature, and received your data in base64 encoded format, and decoded content matches the original data you sent.
+
+# Clean-up
+Since Beam configuration itself will not cause any charge, you can keep them as is for free. But if you still want to remove resources, you can delete entry point configuration or group itself.
