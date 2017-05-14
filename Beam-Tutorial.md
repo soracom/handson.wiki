@@ -42,7 +42,7 @@ Currently, Beam supports the following protocol conversions.
 | TCP | HTTP(S) |
 | UDP | HTTP(S) |
 
-# How to use Beam
+# How to use Beam (HTTP to HTTPS)
 To use Beam, you need to specify a group to a SIM, then put configuration into the group.
 
 In this section, we will create a group with HTTP to HTTPS setting.
@@ -160,3 +160,51 @@ Output may have changed. Beam test server knows this request is from the SIM car
 Server can know this information by checking HTTP_X_SORACOM_IMSI header.
 
 To prevent fraud access, you can check signature. The server can calculate it from "Pre-Shared Key" and IMSI and IMEI and timestamp. If the signature matches, you can prove this access is actually from the SIM card.
+
+# Using protocol conversion (TCP to HTTPS)
+If your device is not capable to handle HTTP(S) but still want to send data safely and process on a HTTP(S) based system, Beam will proxy the data.
+
+Let's try TCP to HTTPS conversion.
+
+## Add Configuration
+- Open "Groups" and click on the group name.
+
+Click on "SORACOM Beam" to open the Beam configuration section. 
+
+Click on "+" button to show entry point list, then choose "TCP to HTTP/HTTPS" entry point.
+
+"SORACOM Beam - TCP to HTTP/HTTPS configuration" dialog comes up and you need to fill information.
+
+- Configuration name : this can be anything but let's input "TCP to HTTPS"
+
+- Destination -> Host name : specify "beamtest.soracom.io" (this is our test server for Beam)
+- Destination -> Port number : keep it blank or specify "443" (You can skip "Port number" if you use default port for HTTPS, which is 443/tcp)
+- Destination -> Path : specify "/"
+
+- Header manipulations -> IMSI header/IMEI header/Signature header : all ON
+- Header manipulations -> Pre-Shared Key : choose the same key you created in HTTP to HTTPS part.
+
+It should be like this.
+
+![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_01.png)
+
+## Test from RPi
+You can use nc(netcat) program to send data in raw TCP socket. Specify beam endpoint and port to connect.
+
+### Command
+```
+nc beam.soracom.io 23080
+foobar (or anything you want to submit)
+(Ctrl+C to exit) 
+```
+
+### Result
+```
+$ nc beam.soracom.io 23080
+foobar
+200 Access Authorized: {"payload"=>"Zm9vYmFyCg=="} => foobar
+
+^C
+```
+
+The server authenticated your SIM by checking signature, and received your data in base64 encoded format, and decoded content matches the original data you sent.
