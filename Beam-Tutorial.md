@@ -43,8 +43,6 @@ Currently, Beam supports the following protocol conversions.
 | UDP | HTTP(S) |
 
 # How to use Beam (HTTP to HTTPS)
-![](https://soracom-files.s3.amazonaws.com/handson/beam_http2https_01.png)
-
 To use Beam, you need to specify a group to a SIM, then put configuration into the group.
 
 In this section, we will create a group with HTTP to HTTPS setting.
@@ -112,6 +110,8 @@ You can see the same result as HTTPS request when accessing beam via HTTP protoc
 
 ## Use SIM authentication info
 Your RPi connected to SORACOM Air is already authenticated by SORACOM. SORACOM can add some information of your SIM card upon accessing target server. 
+
+![](https://soracom-files.s3.amazonaws.com/handson/beam_http2https_01.png)
 
 Go back to "Group" setting by clicking on group name of SIM, then open SORACOM Beam and click "..." button on the right.
 
