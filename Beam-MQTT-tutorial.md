@@ -8,6 +8,10 @@ You can learn how to control your device remotely and safely by using SORACOM Be
 - Resistor
 - 2 x Jumper wires
 
+# What is MQTT
+## Basics
+## Install and test client (MQTT.fx) on PC
+
 # What is SORACOM Beam
 SORACOM Beam (“Beam”) is a service that enables you to offload the high-load processes resulting from device encryptions into the cloud and to set up their destination. By using Beam, you can easily manage your IoT devices anytime and anywhere through the cloud. You do not need to directly set up large numbers of devices.
 
@@ -33,5 +37,23 @@ Currently, Beam supports the following encryption offloading.
 | MQTT | MQTTS |
 | TCP | TCPS |
 
+In this tutorial, we will use MQTT to MQTTS offloading.
+
+# Connect RPi to MQTT using Beam
+> publish / subscriber via Beam
+## Configure Beam setting for MQTT
+## install mosquitto-clients
+## use mosquitto_pub/sub commands
+
 # Test LED with RPi
-> TODO: add pictures and code here.
+Now, let's test LED with RPi.
+
+## Turn LED on (using 3.3v and GND pin)
+## Turn LED on/off (using GPIO command?)
+## Bling LED using (using Python code)
+
+# Controlling LED via Beam MQTT
+## Install MQTT library for Python
+## Code to control LED
+
+# Cleanup
