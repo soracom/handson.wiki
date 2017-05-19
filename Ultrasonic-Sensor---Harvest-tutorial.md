@@ -45,7 +45,7 @@ Connect to RPi 5V Power with red cable.
 ![Sensor](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_sensor.jpg)
 
 ![RPi](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_rpi.jpg)
-
+### Caution: There is 1 pin open on the left (no pin for 3v and 5v power)
 ### RPi GPIO pin layout can be found in [appendix](#appendix)
 
 # Test sensor
