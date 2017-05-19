@@ -123,15 +123,15 @@ Please open another terminal to the Pi and run the following script to confirm t
 curl ifconfig.io
 ```
 ```
-35.156.119.204
+xxx.xxx.xxx.xxx
 ```
 look up this IP address:
 
 ```
-host 35.156.119.204
+host xxx.xxx.xxx.xxx
 ```
 ```
-204.119.156.35.in-addr.arpa domain name pointer ec2-35-156-119-204.eu-central-1.compute.amazonaws.com.
+xxx.xxx.xxx.xxx.in-addr.arpa domain name pointer ec2-xxx-xxx-xxx-xxx.eu-central-1.compute.amazonaws.com.
 ```
 If you see the IP is coming from amazonaws.com, you are connected via SORACOM.
 
