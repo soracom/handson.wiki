@@ -19,7 +19,7 @@ _Tip: If you are not familiar with Linux Command Line. This is a good list of cm
 
 
 ```
-$ sudo apt-get update && sudo apt-get install network-manager
+sudo apt-get update && sudo apt-get install network-manager
 ```
 ```
 ...
@@ -40,7 +40,7 @@ Processing triggers for systemd (215-17+deb8u7) ...
 
 Once Network Manager has been installed, create the 3G Dongle connection
 ```
-$ sudo nmcli con add type gsm ifname "*" con-name soracom apn soracom.io user sora password sora
+sudo nmcli con add type gsm ifname "*" con-name soracom apn soracom.io user sora password sora
 ```
 ```
 Connection 'soracom' (3cbecb73-2f6c-48f9-819a-3e233408d4a0) successfully added.
@@ -49,13 +49,13 @@ Connection 'soracom' (3cbecb73-2f6c-48f9-819a-3e233408d4a0) successfully added.
 Reboot the Pi
 
 ```
-$ sudo reboot
+sudo reboot
 ```
 Once the Pi has rebooted, plug in your USB Dongle and you should get a ppp0 interface. 
 (This is your Cellular connection)
 
 ```
-$ ifconfig ppp0
+ifconfig ppp0
 ```
 ```
 ppp0 Link encap:Point-to-Point Protocol
@@ -75,7 +75,7 @@ To solve this we update the default route metric by creating a Network Manager s
 
 First, run the `route -n` command to see current Kernel IP routing table:
 ```
-$ route -n
+route -n
 ```
 ```
 Kernel IP routing table
@@ -90,20 +90,20 @@ wlan0 interface will be used because of the priority (the order).
 
 Download and install Soracom ppp route metric script:
 ```
-$ sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
+sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
 ```
 Make sure it is executable
 ```
-$ sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
+sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
 ```
 
 This new script will run every time you reconnect a Dongle or reboot your pi, with it, you’ll be able to connect to it via Ethernet or Wifi while at the same time use Cellular as your default connectivity. Run it manually or otherwise reboot to activate it
 ```
-$ sudo /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric ppp0 up
+sudo /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric ppp0 up
 ```
 After running the script, run `route -n` to see the routing table:
 ```
-$ route -n
+route -n
 ```
 ```
 Kernel IP routing table
@@ -120,7 +120,7 @@ The ppp0 interface will be used for any destination IPs.
 
 Please open another terminal to the Pi and run the following script to confirm the Pi is connected via ppp0 interface over SORACOM network:
 ```
-$ curl ifconfig.io
+curl ifconfig.io
 ```
 ```
 35.156.119.204
@@ -128,7 +128,7 @@ $ curl ifconfig.io
 look up this IP address:
 
 ```
-$ host 35.156.119.204
+host 35.156.119.204
 ```
 ```
 204.119.156.35.in-addr.arpa domain name pointer ec2-35-156-119-204.eu-central-1.compute.amazonaws.com.
