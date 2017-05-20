@@ -9,8 +9,79 @@ You can learn how to control your device remotely and safely by using SORACOM Be
 - 2 x Jumper wires
 
 # What is MQTT
+quoted from [MQTT](http://mqtt.org/)
+
+> MQTT is a machine-to-machine (M2M)/"Internet of Things" connectivity protocol. It was designed as an extremely lightweight publish/subscribe messaging transport. It is useful for connections with remote locations where a small code footprint is required and/or network bandwidth is at a premium. For example, it has been used in sensors communicating to a broker via satellite link, over occasional dial-up connections with healthcare providers, and in a range of home automation and small device scenarios. It is also ideal for mobile applications because of its small size, low power usage, minimised data packets, and efficient distribution of information to one or many receivers.
+
 ## Basics
+You need to know following keywords to understand hwo MQTT works.
+
+- Message
+Data on MQTT is called "Message".
+
+- Broker
+MQTT server is called as "Broker". It authenticates and accepts connections from MQTT clients and exchange data called "Message"s between.
+
+- Topic
+MQTT messages are sent to a group called "Topic".
+
+- Publish/Subscribe
+MQTT clients can communicate MQTT Broker in two ways. One is "Publish" and the other is "Subscribe". Clients can "Publish" data to specific "Topic". Clients can listen to a "Topic" or multiple "Topic"s by using wildcard meta character "#". For example, If a client listen to "foo/#", it can get message from "Topic" "foo/bar", "foo/baz".
+
 ## Install and test client (MQTT.fx) on PC
+We will use GUI MQTT client "MQTT.fx" to send/receive messages.
+
+### Download and Install
+open [http://mqttfx.jensd.de/index.php/download](http://mqttfx.jensd.de/index.php/download) and find the link to the latest version (1.4.1 as of May 20th 2017), download installer file for your PC (Windows/Mac/Linux).
+
+Once you download and open the app, you will see a window like this.
+![mqtt.fx](_imgs_mqtt/mqtt_fx.png)
+
+> For Mac, you need to approve to open it in System Preferences / Security and Privacy.
+
+### Configure server profile
+We have a server to test with. Click on the gear mark next to "Connect" button.
+
+You need to click on "+" in the bottom/left corner and fill in information of test server.
+
+#### Connetion Profile
+- Profile Name: beamtest
+- Broker Address: beamtest.soracom.io
+- Broker Port: 8883
+- Client Id: (anything, leave it as-is)
+
+#### User Credentials
+- User Name: beamuser
+- Password: passwd
+
+#### SSL/TLS
+- Enable SSL/TLS: ☑️ checked, select "CA signed server certificate"
+- Protocol: TLS v1.2
+
+Then save setting by clicking on OK
+
+### Connect to test server
+Now you can connect to the server by clicking "Connect" button.
+
+When the indicator in upper/right corner turns to green, it could connect to the servrer.
+
+### Subscribe a topic
+Click on "Subscribe" button and fill in some topic name like "test"(it can be anything). Now it is ready to receive messages.
+
+![Subscribe](_imgs_mqtt/mqtt_fx_subscribe.png)
+
+### Publish a message
+Click on "Publish" button, input topic name you choose(i.e. "test") to input box, input something like "THIS IS TEST!" in the textarea, then click "Publish".
+
+![Publish](_imgs_mqtt/mqtt_fx_publish.png)
+
+Click on "Subscribe" and you will see the message you just sent.
+
+![Receive](_imgs_mqtt/mqtt_fx_subscribe2.png)
+
+> It may take a while to receive.
+
+Now you understand how MQTT is working!
 
 # What is SORACOM Beam
 SORACOM Beam (“Beam”) is a service that enables you to offload the high-load processes resulting from device encryptions into the cloud and to set up their destination. By using Beam, you can easily manage your IoT devices anytime and anywhere through the cloud. You do not need to directly set up large numbers of devices.
