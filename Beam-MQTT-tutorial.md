@@ -204,7 +204,7 @@ Publish to a topic (As you configured it in Beam, IMSI will be appended to topci
 ### command
 on terminal 2
 ```
-mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest'  -m "hello Beam MQTT world"`
+mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest'  -m "hello Beam MQTT world"
 ```
 
 ### result
