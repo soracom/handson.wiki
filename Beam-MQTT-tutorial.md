@@ -217,9 +217,7 @@ pi@raspberrypi:~ $ echo 0 > /sys/class/gpio/gpio4/value         # turn it to LOW
 So, if you put 0 and 1 in turn, it should be blinking. Let's try to do this with following command.
 
 ### command
-```
-while [ 1 ] ; do echo 1 > /sys/class/gpio/gpio4/value ; sleep 1 ; echo 0 > /sys/class/gpio/gpio4/value ; sleep 1 ; done
-```
+`while [ 1 ] ; do echo 1 > /sys/class/gpio/gpio4/value ; sleep 1 ; echo 0 > /sys/class/gpio/gpio4/value ; sleep 1 ; done`
 
 ### result
 ```
