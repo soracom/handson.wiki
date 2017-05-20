@@ -50,10 +50,30 @@ Now, let's test LED with RPi.
 
 ## Turn LED on (using 3.3v and GND pin)
 ## Turn LED on/off (using GPIO command?)
-## Bling LED using (using Python code)
+## Blink LED using (using Python code)
 
 # Controlling LED via Beam MQTT
-## Install MQTT library for Python
-## Code to control LED
+## Install node.js and MQTT test app
+```
+curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+sudo apt install nodejs
+
+mkdir beam_mqtt
+cd beam_mqtt
+curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/app.js
+curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/packages.json
+npm i
+```
+## Start the app to control LED
+`node app.js`
+
+## On you computer, you can now remotely control your LED
+## Turn LED on
+`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "on" -u beamuser -P passwd`
+## Turn LED off
+`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "off" -u beamuser -P passwd`
+## Blink LED using
+`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "blink" -u beamuser -P passwd`
+
 
 # Cleanup
