@@ -126,7 +126,7 @@ Currently, Beam supports the following encryption offloading.
 In this tutorial, we will use MQTT to MQTTS offloading.
 
 # Connect RPi to MQTT using Beam
-> publish / subscriber via Beam
+In this section, we will try MQTT ovet Beam togther with command line MQTT client called mosquitto.
 
 ## Configure Soracom metadata and Beam setting for MQTT
 
