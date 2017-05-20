@@ -169,7 +169,7 @@ sudo apt install nodejs
 mkdir beam_mqtt
 cd beam_mqtt
 curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/app.js
-curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/packages.json
+curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/package.json
 npm i
 ```
 ## Start the app to control LED
