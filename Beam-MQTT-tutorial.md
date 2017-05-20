@@ -144,9 +144,11 @@ In the Options, make sure you enable "Append IMSI to topic"
 For this tutorial, we will leave client cert OFF
 
 ## install mosquitto-clients
+Before starting, make sure you unplug your USB Dongle, that way you'll use WiFi rather than 3G data to install packages
 Now that you have configured your Beam MQTT entry point, we will install command line MQTT client to test and make sure everything has been configured correctly:
 `sudo apt-get update && sudo apt-get install mosquitto-clients`
 ## use mosquitto_pub/sub commands
+Now that your sofware has been installed, you can connect your USB dongle again
 Find out your RPi IMSI: `curl http://metadata.soracom.io/v1/subscriber.imsi`
 Subscribe to a topic: 
 `mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/<IMSI>"`
@@ -162,6 +164,7 @@ Now, let's test LED with RPi.
 
 # Controlling LED via Beam MQTT
 ## Install node.js and MQTT test app
+Before starting, make sure you unplug your USB Dongle, that way you'll use WiFi rather than 3G data to install packages
 ```
 curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
 sudo apt install nodejs
@@ -172,6 +175,8 @@ curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/app.js
 curl -O https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/package.json
 npm i
 ```
+now that you've installed the software, you can plugin your USB dongle again
+
 ## Start the app to control LED
 `node app.js`
 
