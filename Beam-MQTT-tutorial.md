@@ -127,9 +127,24 @@ In this tutorial, we will use MQTT to MQTTS offloading.
 
 # Connect RPi to MQTT using Beam
 > publish / subscriber via Beam
-## Configure Beam setting for MQTT
+## Configure Soracom metadata and Beam setting for MQTT
+Go to Soracom console, on the top left menu select Group
+You can then select the group you created previously.
+In the basic setttings, open up Soracom Air for Cellular and switch on Metadata Service. This will expose a http interface on http://metadata.soracom.io/v1/ which allows you to get various metadata items attached to your SIM card.
+
+Once you have enabled metadata, scroll down to Soracom Beam and add a new endpoint, click on the + sign and select "MQTT entry point", create an entry point with the following settings:
+Protocol: MQTTs
+Hostname: beamtest.soracom.io
+Port Number: 8883
+Username: beamuser
+Password: passwd
+
+In the Options, make sure you enable "Append IMSI to topic"
+
+For this tutorial, we will leave client cert OFF
 
 ## install mosquitto-clients
+Now that you have configured your Beam MQTT entry point, we will install command line MQTT client to test and make sure everything has been configured correctly:
 `sudo apt-get update && sudo apt-get install mosquitto-clients`
 ## use mosquitto_pub/sub commands
 Find out your RPi IMSI: `curl http://metadata.soracom.io/v1/subscriber.imsi`
