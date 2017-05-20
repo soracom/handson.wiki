@@ -25,10 +25,15 @@ MQTT server is called as "Broker". It authenticates and accepts connections from
 - Topic
 MQTT messages are sent to a group called "Topic".
 
-- Publish/Subscribe
-MQTT clients can communicate MQTT Broker in two ways. One is "Publish" and the other is "Subscribe". Clients can "Publish" data to specific "Topic". Clients can listen to a "Topic" or multiple "Topic"s by using wildcard meta character "#". For example, If a client listen to "foo/#", it can get message from "Topic" "foo/bar", "foo/baz".
+MQTT clients can communicate MQTT Broker in two ways. One is "Publish" and the other is "Subscribe".
 
-## Install and test client (MQTT.fx) on PC
+- Publish
+Clients can "Publish" data to specific "Topic".
+
+- Subscribe
+Clients can listen to a "Topic" or multiple "Topic"s by using wildcard meta character "#". For example, If a client listen to "foo/#", it can get message from "Topic" "foo/bar", "foo/baz" at the same time.
+
+## Install and test client (MQTT.fx) on your PC
 We will use GUI MQTT client "MQTT.fx" to send/receive messages.
 
 ### Download and Install
@@ -40,9 +45,13 @@ Once you download and open the app, you will see a window like this.
 > For Mac, you need to approve to open it in System Preferences / Security and Privacy.
 
 ### Configure server profile
-We have a server to test with. Click on the gear mark next to "Connect" button.
+We have a server to test with. To connect the server, click on the gear mark next to "Connect" button.
+
+![open config](_imgs_mqtt/mqtt_fx_config.png)
 
 You need to click on "+" in the bottom/left corner and fill in information of test server.
+
+![add config](_imgs_mqtt/mqtt_fx_config_0.png)
 
 #### Connetion Profile
 - Profile Name: beamtest
@@ -50,13 +59,19 @@ You need to click on "+" in the bottom/left corner and fill in information of te
 - Broker Port: 8883
 - Client Id: (anything, leave it as-is)
 
+![profile](_imgs_mqtt/mqtt_fx_config_1.png)
+
 #### User Credentials
 - User Name: beamuser
 - Password: passwd
 
+![credentials](_imgs_mqtt/mqtt_fx_config_2.png)
+
 #### SSL/TLS
 - Enable SSL/TLS: ☑️ checked, select "CA signed server certificate"
 - Protocol: TLS v1.2
+
+![ssl/tls](_imgs_mqtt/mqtt_fx_config_3.png)
 
 Then save setting by clicking on OK
 
