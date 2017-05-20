@@ -244,6 +244,7 @@ now that you've installed the software, you can plugin your USB dongle again
 
 ## Start the app to control LED
 `node app.js`
+The app will periodically post RPi performance data to MQTT topic "imsi_out/<IMSI>" and also subscribe to messages on "imsi_in/<IMSI>" to control your LED
 
 ## On you computer, you can now remotely control your LED
 ## Turn LED on
