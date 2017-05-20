@@ -246,11 +246,13 @@ The app will periodically post RPi performance data to MQTT topic "imsi_out/<IMS
 
 ## On you computer, you can now remotely control your LED
 ## Turn LED on
-`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "on" -u beamuser -P passwd`
+Send "on" message to your device with topic 'imsi_in/<IMSI>' to switch on the LED
+
 ## Turn LED off
-`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "off" -u beamuser -P passwd`
+Send "off" message to your device with topic 'imsi_in/<IMSI>' to switch off the LED
+
 ## Blink LED using
-`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'imsi_in/295057330042739'  -m "blink" -u beamuser -P passwd`
+Send "blink" message to your device with topic 'imsi_in/<IMSI>' to let the LED blink
 
 
 # Cleanup
