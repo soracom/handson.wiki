@@ -180,6 +180,8 @@ pi@raspberrypi:~ $ curl -v -d "Hello Harvest!" harvest.soracom.io
 
 ![](http://soracom-files.s3.amazonaws.com/handson/ultrasonic_harvest2.png)
 
+### Notice: You need to scroll down to the bottom to check this message
+
 # Send sensor data to Harvest
 Now, it is time to send more interesting data. Download another python script and run it.
 > You need to install python-requests package
