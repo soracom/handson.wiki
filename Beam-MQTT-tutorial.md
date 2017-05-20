@@ -129,7 +129,12 @@ In this tutorial, we will use MQTT to MQTTS offloading.
 > publish / subscriber via Beam
 ## Configure Beam setting for MQTT
 ## install mosquitto-clients
+`sudo apt-get update && sudo apt-get install mosquitto-clients`
 ## use mosquitto_pub/sub commands
+Subscribe to a topic
+`mosquitto_sub -h beamtest.soracom.io -p 1883 -t "beamtest/<IP>" -u beamuser -P passwd`
+Publish to a topic
+`mosquitto_pub -h beamtest.soracom.io -p 1883 -t 'beamtest/<IP>'  -m "hello MQTT world" -u beamuser -P passwd`
 
 # Test LED with RPi
 Now, let's test LED with RPi.
