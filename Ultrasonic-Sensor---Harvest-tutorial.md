@@ -128,15 +128,21 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 
 1. Open existing or create a new SIM group
 - From the "Menu" of upper/left corner in SORACOM User Console, choose "Groups".
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_001.PNG)
+
 - Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_002.PNG)
 
 2. Enable Harvest
 - Click on "SORACOM Harvest" to open setting and change toggle switch to "ON", then press "Save".
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_003.PNG)
 - Press "OK to confirmation dialog.
 
 3. Attach the group to SIM
 - Go back to SIM Management menu from the upper/left "Menu".
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_004.PNG)
 - Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_005.PNG)
 
 # Send test data to Harvest
 
