@@ -162,19 +162,62 @@ sudo apt-get update && sudo apt-get install mosquitto-clients
 
 ## use mosquitto_pub/sub commands
 Now that your sofware has been installed, you can connect your USB dongle again  
-Find out your RPi IMSI: `curl http://metadata.soracom.io/v1/subscriber.imsi`  
+
+You need to have 2 terminals, one is for publish, the other is for subscribe. Please open another ssh terminal. We will call terminal 1 and 2.
+
+Find out your RPi IMSI:
+
+### command
+on terminal 1
+```
+curl http://metadata.soracom.io/v1/subscriber.imsi
+imsi=$(curl http://metadata.soracom.io/v1/subscriber.imsi)
+echo $imsi
+```
+
+### result
+on terminal 1
+```
+pi@raspberrypi:~ $ curl http://metadata.soracom.io/v1/subscriber.imsi
+29505xxxxxxxxxx
+pi@raspberrypi:~ $ imsi=$(curl http://metadata.soracom.io/v1/subscriber.imsi)
+pi@raspberrypi:~ $ echo $imsi
+29505xxxxxxxxxx
+```
+
 Subscribe to a topic:
 
 ### command
+on terminal 1
 ```
-mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/<IMSI>"
+mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/$imsi"
+```
+
+### result
+on terminal 1
+```
+pi@raspberrypi:~ $ mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/$imsi"
 ```
 
 Publish to a topic (As you configured it in Beam, IMSI will be appended to topci when you send a message):
 
 ### command
+on terminal 2
 ```
 mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest'  -m "hello Beam MQTT world"`
+```
+
+### result
+on terminal 2
+```
+pi@raspberrypi:~ $ mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest' -m "hello Beam MQTT world"
+pi@raspberrypi:~ $
+```
+
+on terminal 1
+```
+pi@raspberrypi:~ $ mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/$imsi"
+hello Beam MQTT world
 ```
 
 # Test LED with RPi
@@ -263,7 +306,56 @@ npm i
 now that you've installed the software, you can plugin your USB dongle again
 
 ## Start the app to control LED
-`node app.js`
+Start node application to control LED.
+
+### command
+```
+node app.js
+```
+
+### result
+```
+pi@raspberrypi:~/beam_mqtt $ node app.js
+[DEV] Loading MQTT client
+
+              ..;;ttLLCCCCCCLLtt;;..              
+          ..11CCCCCCCCCCCCCCCCCCCCCC11..          
+        ::LLCCCCCCttii::,,::iittCCCCCCLL::        
+      ::CCCCCC11..              ..11CCCCCC::      
+    ::CCCCCCCCttii::..              ::LLCCCC::    
+  ..LLCCCCCCCCCCCCCCCCffii::..        ,,LLCCLL..  
+  11CCCC::,,;;ttLLCCCCCCCCCCCCff11::..  ::CCCC11  
+..CCCC11          ,,;;11LLCCCCCCCCCCCC..  11CCCC..
+iiCCCC,,                  ..::11LLCCCC..  ,,CCCCii
+ttCCff                          ;;CCCC..    ffCCff
+LLCCii                          ;;CCCC..    iiCCLL
+CCCC;;                        ,,11CCCC..    ;;CCCC
+CCCC::                ,,iittLLCCCCCCCC..    ::CCCC
+CCCC;;      ..::iittCCCCCCCCCCCCCCffii      ;;CCCC
+LLCCii    ;;CCCCCCCCCCCCLLttii,,            iiCCLL
+ttCCff    ..LLCCCCtt;;,,          ::        ffCCff
+iiCCCC,,    iiCCCC,,          ,,::tt,,..  ,,CCCCii
+..CCCC11    ..LLCCtt          ;;LLCCtt..  11CCCC..
+  11CCCC::    iiCCCC,,          LLff;;  ::CCCC11  
+  ..LLCCLL,,  ..LLCCtt  ..tt11..,,  ::,,LLCCLL..  
+    ::CCCCLL::  iiCCCC::ffCCCC;;    ::LLCCCC::    
+      ::CCCCCC11,,LLCCCCCCCC11  ..11CCCCCC::      
+        ,,LLCCCCCCLLCCCCCCffiittCCCCCCLL::        
+          ..11LLCCCCCCCCCCCCCCCCCCLL11..          
+              ..;;ttLLCCCCCCLLtt;;..              
+
+  ___  ___  _ __ __ _  ___ ___  _ __ ___  
+ / __|/ _ \| '__/ _` |/ __/ _ \| '_ ` _ \
+ \__ \ (_) | | | (_| | (_| (_) | | | | | |
+ |___/\___/|_|  \__,_|\___\___/|_| |_| |_|
+
+[DEV] successfully sent data to Soracom Harvest
+[DEV] Device IMSI is: 29505xxxxxxxxxx
+
+[DEV] Connected to Beam MQTT
+[DEV] Subscribe to MQTT topic: imsi_in/29505xxxxxxxxxx
+```
+
 The app will periodically post RPi performance data to MQTT topic "imsi_out/<IMSI>" and also subscribe to messages on "imsi_in/<IMSI>" to control your LED
 
 ## On you computer, you can now remotely control your LED
@@ -272,15 +364,30 @@ Send "on" message to your device with topic 'imsi_in/<IMSI>' to switch on the LE
 
 ![LED ON](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_ON.png)
 
+```
+[DEV] Received MQTT message on topic: imsi_in/295057330042739 with message on
+[DEV] switching LED on
+```
+
 ## Turn LED off
 Send "off" message to your device with topic 'imsi_in/<IMSI>' to switch off the LED
 
 ![LED OFF](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_OFF.png)
 
+```
+[DEV] Received MQTT message on topic: imsi_in/295057330042739 with message off
+[DEV] switching LED off
+```
+
 ## Blink LED using
 Send "blink" message to your device with topic 'imsi_in/<IMSI>' to let the LED blink
 
 ![LED BLINK](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_BLINK.png)
+
+```
+[DEV] Received MQTT message on topic: imsi_in/295057330042739 with message blink
+[DEV] switching LED blink mode
+```
 
 # Cleanup
 Since Beam configuration itself will not cause any charge, you can keep them as is for free. But if you still want to remove resources, you can delete entry point configuration or group itself.
