@@ -127,33 +127,55 @@ In this tutorial, we will use MQTT to MQTTS offloading.
 
 # Connect RPi to MQTT using Beam
 > publish / subscriber via Beam
+
 ## Configure Soracom metadata and Beam setting for MQTT
-Go to Soracom console, on the top left menu select Group
-You can then select the group you created previously.
-In the basic setttings, open up Soracom Air for Cellular and switch on Metadata Service. This will expose a http interface on http://metadata.soracom.io/v1/ which allows you to get various metadata items attached to your SIM card.
+
+Go to Soracom console, on the top left menu select Group.
+
+You can then select the group you created previously.  
+In the basic setttings, open up Soracom Air for Cellular and switch on Metadata Service. This will expose a http interface on `http://metadata.soracom.io/v1/subscriber` which allows you to get various metadata items attached to your SIM card.
+
+![Metadata configuration](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/Soracom_metadata.jpeg)
 
 Once you have enabled metadata, scroll down to Soracom Beam and add a new endpoint, click on the + sign and select "MQTT entry point", create an entry point with the following settings:
-Protocol: MQTTs
-Hostname: beamtest.soracom.io
-Port Number: 8883
-Username: beamuser
-Password: passwd
+
+- Protocol: MQTTs
+- Hostname: beamtest.soracom.io
+- Port Number: 8883
+- Username: beamuser
+- Password: passwd
 
 In the Options, make sure you enable "Append IMSI to topic"
 
 For this tutorial, we will leave client cert OFF
 
+![Beam configuration](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/Beam_MQQTs_configuration.png)
+
 ## install mosquitto-clients
 Before starting, make sure you unplug your USB Dongle, that way you'll use WiFi rather than 3G data to install packages
 Now that you have configured your Beam MQTT entry point, we will install command line MQTT client to test and make sure everything has been configured correctly:
-`sudo apt-get update && sudo apt-get install mosquitto-clients`
+
+### command
+```
+sudo apt-get update && sudo apt-get install mosquitto-clients
+```
+
 ## use mosquitto_pub/sub commands
-Now that your sofware has been installed, you can connect your USB dongle again
-Find out your RPi IMSI: `curl http://metadata.soracom.io/v1/subscriber.imsi`
-Subscribe to a topic: 
-`mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/<IMSI>"`
+Now that your sofware has been installed, you can connect your USB dongle again  
+Find out your RPi IMSI: `curl http://metadata.soracom.io/v1/subscriber.imsi`  
+Subscribe to a topic:
+
+### command
+```
+mosquitto_sub -h beam.soracom.io -p 1883 -t "beamtest/<IMSI>"
+```
+
 Publish to a topic (As you configured it in Beam, IMSI will be appended to topci when you send a message):
-`mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest'  -m "hello Beam MQTT world"`
+
+### command
+```
+mosquitto_pub -h beam.soracom.io -p 1883 -t 'beamtest'  -m "hello Beam MQTT world"`
+```
 
 # Test LED with RPi
 Now, let's test LED with RPi.
@@ -248,11 +270,17 @@ The app will periodically post RPi performance data to MQTT topic "imsi_out/<IMS
 ## Turn LED on
 Send "on" message to your device with topic 'imsi_in/<IMSI>' to switch on the LED
 
+![LED ON](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_ON.png)
+
 ## Turn LED off
 Send "off" message to your device with topic 'imsi_in/<IMSI>' to switch off the LED
+
+![LED OFF](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_OFF.png)
 
 ## Blink LED using
 Send "blink" message to your device with topic 'imsi_in/<IMSI>' to let the LED blink
 
+![LED BLINK](https://soracom-files.s3.amazonaws.com/handson/beam_mqtt/LED_BLINK.png)
 
 # Cleanup
+Since Beam configuration itself will not cause any charge, you can keep them as is for free. But if you still want to remove resources, you can delete entry point configuration or group itself.
