@@ -158,9 +158,74 @@ Publish to a topic (As you configured it in Beam, IMSI will be appended to topci
 # Test LED with RPi
 Now, let's test LED with RPi.
 
+You will use GPIO (General Purpose Input/Output) pins to control LED.
+Please refer following picture for pin layout.
+
+![GPIO](_imgs_mqtt/gpio_pins.png)
+
 ## Turn LED on (using 3.3v and GND pin)
-## Turn LED on/off (using GPIO command?)
-## Blink LED using (using Python code)
+You can use a RPi like a battery or power supply. It has plus (5v and 3.3v) and minus (GND) pins.
+Plug a LED and resistor like below.
+
+- Attach LED to breadboard. Longer pin is for plus, shorter is minus.
+- Bend feet of resistor and attach it to the breadboard, one is to LED minus (shorter) pin.
+- Connect black cable to the other foot of resistor and RPi pin 6 (GND).
+- Connect green cable to the longer foot of LED and RPi pin 3 (3.3V)
+
+![LED1](_imgs_mqtt/led1.png)
+
+> If LED does not turn on, you may have something wrong. Maybe you can try to make LED feet reverse.
+
+## Turn LED on/off by command
+Next, we will control LED from RPi.
+
+Login to RPi using ssh, then type following command.
+
+### command
+```
+echo 4 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio4/direction
+echo 1 > /sys/class/gpio/gpio4/value
+```
+
+### result
+```
+pi@raspberrypi:~ $ echo 4 > /sys/class/gpio/export              # initialize GPIO4
+pi@raspberrypi:~ $ echo out > /sys/class/gpio/gpio4/direction   # use GPIO4 as Output
+pi@raspberrypi:~ $ echo 1 > /sys/class/gpio/gpio4/value         # turn it to HIGH(1)
+```
+
+Then, change pin of green cable from Pin 1 (3.3v) to Pin 7 (GPIO4).
+
+![LED2](_imgs_mqtt/led2.png)
+
+The LED should be ON. If not, please check the commands and retry.
+
+Type following command to turn LED off.
+
+### command
+```
+echo 0 > /sys/class/gpio/gpio4/value
+```
+
+### result
+```
+pi@raspberrypi:~ $ echo 0 > /sys/class/gpio/gpio4/value         # turn it to LOW(0)
+```
+
+## Blink LED
+So, if you put 0 and 1 in turn, it should be blinking. Let's try to do this with following command.
+
+### command
+```
+while [ 1 ] ; do echo 1 > /sys/class/gpio/gpio4/value ; sleep 1 ; echo 0 > /sys/class/gpio/gpio4/value ; sleep 1 ; done
+```
+
+### result
+```
+pi@raspberrypi:~ $ while [ 1 ] ; do echo 1 > /sys/class/gpio/gpio4/value ; sleep 1 ; echo 0 > /sys/class/gpio/gpio4/value ; sleep 1 ; done
+(Ctrl+C to stop)
+```
 
 # Controlling LED via Beam MQTT
 ## Install node.js and MQTT test app
