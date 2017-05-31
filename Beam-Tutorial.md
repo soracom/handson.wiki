@@ -126,6 +126,10 @@ You can see "Header manipulations" in the bottom. Turn on "IMSI header", "IMEI h
 
 > "topsecret" is the password we already set in Beam test server.
 
+
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_beam_003.PNG)
+
+
 Then, click "Register" to get back to "HTTP configuration", click on "Save" to apply setting.
 
 Execute following command on RPi.
@@ -195,7 +199,12 @@ Click on "+" button to show entry point list, then choose "TCP to HTTP/HTTPS" en
 
 It should be like this.
 
-![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_02.png)
+![](![](https://soracom-files.s3.amazonaws.com/handson/beam_tcp2https_02.png))
+
+
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_beam_004.PNG)
+
+
 
 ## Test from RPi
 You can use nc(netcat) program to send data in raw TCP socket. Specify beam endpoint and port to connect.
@@ -213,7 +222,7 @@ pi@raspberrypi:~ $ nc beam.soracom.io 23080
 foobar
 200 Access Authorized: {"payload"=>"Zm9vYmFyCg=="} => foobar
 
-^C
+
 ```
 
 The server authenticated your SIM by checking signature, and received your data in base64 encoded format, and decoded content matches the original data you sent.
