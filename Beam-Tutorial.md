@@ -52,6 +52,8 @@ First of all, you need to create a group if you did not create one already.
 
 Open "Menu" in top/left corner, and select "Groups". In the "Groups" screen, you can create a group by clicking on "+ Add" button. You are asked to give it a name, which can be anything you want (like "Handson" or something).
 
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_beam_001.PNG)
+
 ## Configure Group
 Click on the group name in the list to open group detail. You may see several service names.
 
@@ -71,14 +73,17 @@ Click on "+" button to show entry point list, then choose HTTP entry point.
 
 It should be like this.
 
-![](![](https://soracom-files.s3.amazonaws.com/handson/beam_http2https_02.png))
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_beam_002.PNG)
 
-scroll down to the bottom and click on "Save".
+Scroll down to the bottom and click on "Save".
 
 ## Change group of your SIM
 Go back to "SIM Management" from upper/left corner "Menu", then choose the SIM RPi is using and from "Actions" menu, click on "Change group".
 
 You are asked which group to associate, click on ▼ to show dropdown list and choose the group you created.
+
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_harvest_005.PNG)
+
 
 Lastly, click "Update" to apply.
 
