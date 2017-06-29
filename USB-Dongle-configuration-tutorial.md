@@ -58,8 +58,19 @@ Reboot the Pi
 ```
 sudo reboot
 ```
-Once the Pi has rebooted, plug in your USB Dongle and you should get a ppp0 interface. 
+
+The Pi will be rebooted and your current SSH terminal will be disconnected. 
+
+Please reconnect to the Pi using assigned IP address (id/pwd = pi/raspberry).
+
+plug in your USB Dongle and you should get a ppp0 interface. 
 (This is your Cellular connection)
+
+When it is connected via 3G, the USB dongle shows solid blue light.
+
+
+![Image](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_img_usb001.jpg)
+
 
 
 ## Command
