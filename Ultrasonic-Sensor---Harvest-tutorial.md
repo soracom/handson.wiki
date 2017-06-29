@@ -46,12 +46,14 @@ Connect to RPi 5V Power with red cable.
 
 ### RPi GPIO pin layout can be found in [appendix](#appendix)
 
-### Picture Image
+### Picture Image of RPi 2/3
 ![Sensor](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_sensor.jpg)
 
 ![RPi](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_rpi.jpg)
 ### Caution: There is 1 pin open on the left (no pin for 3v and 5v power)
 
+### Picture Image of RPi Zero
+![RPi Zero](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_img_sensor001.jpg)
 
 # Test sensor
 We have a [script](https://soracom-files.s3.amazonaws.com/handson/hcsr04.py) written in Python.
