@@ -62,6 +62,9 @@ Arduino IDE から **ファイル > スケッチ例 > 01.Basics > Blink** を選
 
 ![コンパイルとArduinoへの書き込み](_imgs_lora/arduino-ide-compile-and-transfer.png)
 
+初めて Arduino を使う場合や、これまで使っていたのと違う機種の Arduino を使う場合は、書き込み時にエラーが発生するかもしれません。
+その場合は「ツール」メニューから、「ボード」と「ポート」を正しく選択してください。
+
 ### 3. Arduino 上のLEDを確認する
 
 LEDが1秒毎に点滅し始めれば成功です
