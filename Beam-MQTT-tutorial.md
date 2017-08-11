@@ -37,7 +37,7 @@ Clients can listen to a "Topic" or multiple "Topic"s by using wildcard meta char
 We will use GUI MQTT client "MQTT.fx" to send/receive messages.
 
 ### Download and Install
-open [http://mqttfx.jensd.de/index.php/download](http://mqttfx.jensd.de/index.php/download) and find the link to the latest version (1.4.1 as of May 20th 2017), download installer file for your PC (Windows/Mac/Linux).
+open [http://mqttfx.jensd.de/index.php/download](http://mqttfx.jensd.de/index.php/download) and find the link to the latest version (1.5.0 as of August 2017), download installer file for your PC (Windows/Mac/Linux).
 
 Once you download and open the app, you will see a window like this.
 ![mqtt.fx](_imgs_mqtt/mqtt_fx.png)
@@ -57,7 +57,7 @@ You need to click on "+" in the bottom/left corner and fill in information of te
 - Profile Name: beamtest
 - Broker Address: beamtest.soracom.io
 - Broker Port: 8883
-- Client Id: (anything, leave it as-is)
+- Client Id: click on Generate to generate your unique ID
 
 ![profile](_imgs_mqtt/mqtt_fx_config_1.png)
 
