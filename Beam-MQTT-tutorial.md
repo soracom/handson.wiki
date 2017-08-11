@@ -57,7 +57,7 @@ You need to click on "+" in the bottom/left corner and fill in information of te
 - Profile Name: beamtest
 - Broker Address: beamtest.soracom.io
 - Broker Port: 8883
-- Client Id: click on Generate to generate your unique ID
+- Client ID: click on Generate to generate your unique ID
 
 ![profile](_imgs_mqtt/mqtt_fx_config_1.png)
 
