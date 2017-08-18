@@ -26,9 +26,8 @@ If the measured time was t (sec), distance to object can be obtained by followin
 ### Please connect Power(red) cable at the end
 ### If the sensor gets hot or it smells burnt, unplug all connectors from RPi
 
-
 The sensor has 4 pins. Connect those to RPi in following order.
-(See the picture image after the diagram if not clear)
+(See the picture image and the diagram if not clear)
 
 1. GND (0V Ground)
 Connect to RPi Ground
@@ -42,18 +41,24 @@ Connect to RPi GPIO3 with yellow cable
 4. VCC (5V Power Input)
 Connect to RPi 5V Power with red cable.
 
-![Wiring](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring.png)
+### Picture Image of RPi 3 Model B 
 
-### RPi GPIO pin layout can be found in [appendix](#appendix)
-
-### Picture Image of RPi 2/3
 ![Sensor](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_sensor.jpg)
 
 ![RPi](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring_rpi.jpg)
 ### Caution: There is 1 pin open on the left (no pin for 3v and 5v power)
 
-### Picture Image of RPi Zero
+### Picture Image of RPi Zero W
+
 ![RPi Zero](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_img_sensor001.jpg)
+
+
+### Diagram
+
+![Wiring](https://soracom-files.s3.amazonaws.com/handson/ultrasonic_wiring.png)
+
+### RPi GPIO pin layout can be found in [appendix](#appendix)
+
 
 # Test sensor
 We have a [script](https://soracom-files.s3.amazonaws.com/handson/hcsr04.py) written in Python.
