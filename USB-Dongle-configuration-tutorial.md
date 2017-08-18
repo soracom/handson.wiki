@@ -8,9 +8,22 @@ Establish 3G connectivity from Raspberry Pi using USB Dongle (MS 2131) with SORA
 
 
 # Step 1: Insert SORACOM Air SIM to USB Dongle (MS 2131)
-Slide the front cover to remove it from your dongle. Put your SIM card into the card slot (as shown in the image below). Replace the front cover and slide it back into place. 
+
+Slide the front cover to remove it from your dongle. 
+
+![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideout.png)
+
+Cut SIM Card into Standard SIM. (Please be careful not to cut into the smaller size)
+
+![SIM Card](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/sim_brake_in.png)
+
+Put your SIM card into the card slot (as shown in the image below). 
+
+![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideIn.png)
 
 ![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_tutorial_dongle01.jpg)
+
+Replace the front cover and slide it back into place. 
 
 # Step 2: Configure Raspberry Pi for USB Dongle
 Log into your Raspberry Pi and install network-manager package
