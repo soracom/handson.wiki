@@ -240,11 +240,11 @@ You can enable Auto refresh feature by click on toggle switch. Then, place your 
 ![](http://soracom-files.s3.amazonaws.com/handson/ultrasonic_harvest3.png)
 
 # Cleanup!
-As noted when enabling Harvest, your SIM card is charged for Harvest. To avoid unexpected charge, Please turn off the Harvest from the group setting, or you can change SIM group assigned to the SIM.
+As noted when enabling Harvest, your SIM card is charged for Harvest. To avoid unexpected charges*, Please turn off the Harvest from the group setting, or you can change SIM group assigned to the SIM.
 
 ![](http://soracom-files.s3.amazonaws.com/handson/ultrasonic_harvest4.png)
 
-### SORACOM Harvest Pricing 
+### *SORACOM Harvest Pricing 
 > Write request: Up to 2000 requests per day, 0.05 USD per day per SIM
 > If it exceeds 2000 times in one day, 0.00004 USD per request
 
