@@ -355,13 +355,13 @@ You should see your ID and PAC followed by a message confirming that your data h
 As required by Sigfox, the Arduino will then wait for 12 minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 10 seconds.
 
 
-#Step 7: Visualise data with Soracom Harvest
+# Step 7: Visualise data with Soracom Harvest
 now that you've transmitted data, you can see it in Soracom Harvest
 Go to the Sigfox page, select your device and click on Action > Harvest Data
 
 You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
 
-#Step 8: Activate data parser to automatically split between Humdity and Temprature data
+# Step 8: Activate data parser to automatically split between Humdity and Temprature data
 As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
 The principle for the sensor we created is the following
 0 to 9,999 is the temperature value
