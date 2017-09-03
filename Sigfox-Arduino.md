@@ -128,10 +128,9 @@ int ic;
 void setup() {
   // Init debug Serial port
   Serial.begin(115200);
-  delay(12000);
 
-  // Wait for 2 min to see if Serial is connected, otherwise run the standard Sigfox-Soracom Sensor code
-  for(i=0; i<120; i++){
+  // Wait for 12 min to see if Serial is connected, otherwise run the standard Sigfox-Soracom Sensor code
+  for(i=0; i<720; i++){
     for(ic=0; ic<40; ic++){
       digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
       delay(50);                       // wait for a second
@@ -231,7 +230,7 @@ void loop() {
   if(Serial) Serial.println("");
   if(Serial) Serial.println("Sending humidity and temperature values to Sigfox-Soracom:");
   ATRC(); // Required by FCC
-  ATsendsigfoxint(soraint);
+  ATsendsigfoxlong(soraint);
   if(Serial) Serial.print("Module send command result: ");
   ReadWisolTx();
 
@@ -324,7 +323,7 @@ void ATRC(){
   delay(100);
 }
 
-void ATsendsigfoxint(long data)
+void ATsendsigfoxlong(long data)
 {
   //To transmit the wisol modules need to have the byte complete
   // on the int to string conversion if number is 3 digit the function will not
