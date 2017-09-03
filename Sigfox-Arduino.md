@@ -103,6 +103,11 @@ Re-program your device with the following code:
 ```
 /*
  * Soracom Sigfox Workshop
+ * 
+ * Requirements:
+ *  https://github.com/adafruit/DHT-sensor-library
+ *  
+ *  
  */
 #include <DHT.h>
 
@@ -118,11 +123,23 @@ Re-program your device with the following code:
 
 DHT dht(DHTPIN, DHTTYPE);
 int i;
+int ic;
 
 void setup() {
   // Init debug Serial port
   Serial.begin(115200);
-  while (!Serial) {};
+  delay(12000);
+
+  // Wait for 2 min to see if Serial is connected, otherwise run the standard Sigfox-Soracom Sensor code
+  for(i=0; i<120; i++){
+    for(ic=0; ic<40; ic++){
+      digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+      delay(50);                       // wait for a second
+      digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+      delay(50);
+    }
+    if(Serial) break;
+  }
 
   // Init Sigfox Modem Serial port
   Serial1.begin(9600);
@@ -134,16 +151,16 @@ void setup() {
   dht.begin();
 
   // Print Module ID and PAC
-  Serial.println("Your Wisol module ID and PAC");
-  Serial.print("ID: ");
+  if(Serial) Serial.println("Your Wisol module ID and PAC");
+  if(Serial) Serial.print("ID: ");
   ATgetid();
   ReadWisol();
-  Serial.print("PAC: ");
+  if(Serial) Serial.print("PAC: ");
   ATgetpac();
   ReadWisol();
-  Serial.println("");
+  if(Serial) Serial.println("");
 
-  Serial.println("");
+  if(Serial) Serial.println("");
 }
 
 // the loop function runs over and over again forever
@@ -154,17 +171,17 @@ void loop() {
   // Reading temperature or humidity takes about 250 milliseconds!
   // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
   float h = dht.readHumidity();
-  int hi = dht.readHumidity()*10; // we send humidity with 4 digits
+  long hi = dht.readHumidity()*100; // we send humidity with 4 digits
   // Read temperature as Celsius (the default)
   float t = dht.readTemperature();
-  int ti = dht.readTemperature()*10; // we send humidity with max 3 digits
+  long ti = dht.readTemperature()*100; // we send humidity with max 3 digits
   // Read temperature as Fahrenheit (isFahrenheit = true)
   float f = dht.readTemperature(true);
-  int fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
+  long fi = dht.readTemperature(true)*100; // we send humidity max 4 digits
 
   // Check if any reads failed and exit early (to try again).
   if (isnan(h) || isnan(t) || isnan(f)) {
-    Serial.println("Failed to read from DHT sensor!");
+    if(Serial) Serial.println("Failed to read from DHT sensor!");
     return;
   }
 
@@ -173,57 +190,59 @@ void loop() {
   // Compute heat index in Celsius (isFahreheit = false)
   float hic = dht.computeHeatIndex(t, h, false);
 
-  Serial.print("Humidity: ");
-  Serial.print(h);
-  Serial.print(" %\t");
-  Serial.print("Temperature: ");
-  Serial.print(t);
-  Serial.print(" *C ");
-  Serial.print(f);
-  Serial.print(" *F\t");
-  Serial.print("Heat index: ");
-  Serial.print(hic);
-  Serial.print(" *C ");
-  Serial.print(hif);
-  Serial.println(" *F");
+  if(Serial) Serial.print("Humidity: ");
+  if(Serial) Serial.print(h);
+  if(Serial) Serial.print(" %\t");
+  if(Serial) Serial.print("Temperature: ");
+  if(Serial) Serial.print(t);
+  if(Serial) Serial.print(" *C ");
+  if(Serial) Serial.print(f);
+  if(Serial) Serial.print(" *F\t");
+  if(Serial) Serial.print("Heat index: ");
+  if(Serial) Serial.print(hic);
+  if(Serial) Serial.print(" *C ");
+  if(Serial) Serial.print(hif);
+  if(Serial) Serial.println(" *F");
 
   // Normalising Data and preparing it to send to Sigfox-Soracom
   // Temperature can be negative and we assume they wouldn't be over 90 C (900) / 194 F (1940)
   //  as our sensor isn't used in extreme environment
-  //  therefor if values are negative, we add 4096
+  //  therefor if values are negative, we add 500
   if(ti<0){
-    ti = ti+4096;
+    ti = ti+500;
   }
   if(fi<0){
-    fi = fi+4096;
+    fi = fi+500;
   }
   // As Humidity wouldn't be under 25% (Las Vegas goes as low as 30%), we will always get
   //  a number higher than 1000 and therefor do not need to process it
   
   // Compiling final Sigfox data
-  int soraint;
+  long soraint;
   if(FAHRENHEIT){
     soraint = fi;
   }else{
     soraint = ti;
   }
 
-  Serial.println("");
-  Serial.println("Sending temperature data to Sigfox-Soracom:");
+  if(Serial) Serial.println("");
+  if(Serial) Serial.println("Sending temperature data to Sigfox-Soracom:");
   ATsendsigfoxint(soraint);
-  Serial.print("Module send command result: ");
+  if(Serial) Serial.print("Module send command result: ");
   ReadWisolTx();
 
-  Serial.println("");
-  Serial.println("");
+  if(Serial) Serial.println("");
+  if(Serial) Serial.println("");
 
 
   // Wait for 10mins before sending next Sigfox message
-  for(i=0; i<300; i++){
-    digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-    delay(1000);                       // wait for a second
-    digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-    delay(1000);
+  for(i=0; i<60; i++){
+    for(ic=0; ic<10; ic++){
+      digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+      delay(500);                       // wait for a second
+      digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+      delay(500);
+    }
 
     float h = dht.readHumidity();
     float t = dht.readTemperature();
@@ -231,7 +250,7 @@ void loop() {
 
     // Check if any reads failed and exit early (to try again).
     if (isnan(h) || isnan(t) || isnan(f)) {
-      Serial.println("Failed to read from DHT sensor!");
+      if(Serial) Serial.println("Failed to read from DHT sensor!");
       return;
     }
 
@@ -240,25 +259,25 @@ void loop() {
     // Compute heat index in Celsius (isFahreheit = false)
     float hic = dht.computeHeatIndex(t, h, false);
 
-    Serial.print("Humidity: ");
-    Serial.print(h);
-    Serial.print(" %\t");
-    Serial.print("Temperature: ");
-    Serial.print(t);
-    Serial.print(" *C ");
-    Serial.print(f);
-    Serial.print(" *F\t");
-    Serial.print("Heat index: ");
-    Serial.print(hic);
-    Serial.print(" *C ");
-    Serial.print(hif);
-    Serial.println(" *F");
+    if(Serial) Serial.print("Humidity: ");
+    if(Serial) Serial.print(h);
+    if(Serial) Serial.print(" %\t");
+    if(Serial) Serial.print("Temperature: ");
+    if(Serial) Serial.print(t);
+    if(Serial) Serial.print(" *C ");
+    if(Serial) Serial.print(f);
+    if(Serial) Serial.print(" *F\t");
+    if(Serial) Serial.print("Heat index: ");
+    if(Serial) Serial.print(hic);
+    if(Serial) Serial.print(" *C ");
+    if(Serial) Serial.print(hif);
+    if(Serial) Serial.println(" *F");
     
-    Serial.print("Will send next Sigfox-Soracom message in ");
-    Serial.print((300-i)*2);
-    Serial.println(" seconds");
-    Serial.println("");
-    Serial.println("");
+    if(Serial) Serial.print("Will send next Sigfox-Soracom message in ");
+    if(Serial) Serial.print((60-i)*20);
+    if(Serial) Serial.println(" seconds");
+    if(Serial) Serial.println("");
+    if(Serial) Serial.println("");
   }
 }
 
@@ -306,40 +325,26 @@ void ATRC()
   delay(100);
 }
 
-void ATsendsigfoxint(int data)
+void ATsendsigfoxint(long data)
 {
   //To transmit the wisol modules need to have the byte complete
   // on the int to string conversion if number is 3 digit the function will not
   //add the 0 on the left for example 258 decimal is 102 on HEX, but the module with  give you 
   // a parse error if you try to send AT$SF=102.. the correct way is AT$SF=0102
   // on the switch function  we detect the lenght of the conversion and add the zeroes to the left.
-  
-  String Sigfox="AT$SF="; 
-  String tempdata=String(data,HEX);
 
-  switch(tempdata.length())
-  {
-    case 1:
-            Sigfox+="000"+String(data,HEX);
-            break;
-    case 2:
-            Sigfox+="00"+String(data,HEX);
-            break;
-    case 3:
-            Sigfox+="0"+String(data,HEX);
-            break;
-    case 4:
-            Sigfox+=String(data,HEX);
-            break;
-    default:
-            // no match
-            break;
-      
+  Serial1.print("AT$SF=");
+
+  if((data,HEX) < 1000){
+    Serial1.print("0");
+  }else if(data < 100){
+    Serial1.print("00");
+  }else if(data < 10){
+    Serial1.print("000");
   }
-  
-  Serial.println("Data to send to sigfox "+Sigfox);
-  
-  Serial1.println(Sigfox);
+
+  Serial1.println(data,HEX);
+
   delay(100);
 
 }
