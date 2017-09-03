@@ -114,8 +114,8 @@ Re-program your device with the following code:
 #define DHTPIN            12         // Pin which is connected to the DHT sensor.
 
 // Uncomment the type of sensor in use:
-//#define DHTTYPE           DHT11     // DHT 11 
-#define DHTTYPE           DHT22     // DHT 22 (AM2302)
+#define DHTTYPE           DHT11     // DHT 11 
+//#define DHTTYPE           DHT22     // DHT 22 (AM2302)
 //#define DHTTYPE           DHT21     // DHT 21 (AM2301)
 
 //Set to 1 if you would like temperature in Fahrenheit
@@ -174,10 +174,10 @@ void loop() {
   long hi = dht.readHumidity()*100; // we send humidity with 4 digits
   // Read temperature as Celsius (the default)
   float t = dht.readTemperature();
-  long ti = dht.readTemperature()*100; // we send humidity with max 3 digits
+  long ti = dht.readTemperature()*10; // we send humidity with max 3 digits
   // Read temperature as Fahrenheit (isFahrenheit = true)
   float f = dht.readTemperature(true);
-  long fi = dht.readTemperature(true)*100; // we send humidity max 4 digits
+  long fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
 
   // Check if any reads failed and exit early (to try again).
   if (isnan(h) || isnan(t) || isnan(f)) {
@@ -207,12 +207,12 @@ void loop() {
   // Normalising Data and preparing it to send to Sigfox-Soracom
   // Temperature can be negative and we assume they wouldn't be over 90 C (900) / 194 F (1940)
   //  as our sensor isn't used in extreme environment
-  //  therefor if values are negative, we add 500
+  //  therefor if values are negative, we add 4096
   if(ti<0){
-    ti = ti+500;
+    ti = ti+4096;
   }
   if(fi<0){
-    fi = fi+500;
+    fi = fi+4096;
   }
   // As Humidity wouldn't be under 25% (Las Vegas goes as low as 30%), we will always get
   //  a number higher than 1000 and therefor do not need to process it
@@ -225,8 +225,12 @@ void loop() {
     soraint = ti;
   }
 
+  // Adding in humidity data
+  soraint = hi*10000+soraint;
+
   if(Serial) Serial.println("");
-  if(Serial) Serial.println("Sending temperature data to Sigfox-Soracom:");
+  if(Serial) Serial.println("Sending humidity and temperature values to Sigfox-Soracom:");
+  ATRC(); // Required by FCC
   ATsendsigfoxint(soraint);
   if(Serial) Serial.print("Module send command result: ");
   ReadWisolTx();
@@ -235,8 +239,8 @@ void loop() {
   if(Serial) Serial.println("");
 
 
-  // Wait for 10mins before sending next Sigfox message
-  for(i=0; i<60; i++){
+  // Wait for 12 mins before sending next values to Sigfox-Soracom
+  for(i=0; i<72; i++){
     for(ic=0; ic<10; ic++){
       digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
       delay(500);                       // wait for a second
@@ -244,19 +248,17 @@ void loop() {
       delay(500);
     }
 
+    // While we wait, print Humidity and Temperature values to the serial console if it is attached
     float h = dht.readHumidity();
     float t = dht.readTemperature();
     float f = dht.readTemperature(true);
 
-    // Check if any reads failed and exit early (to try again).
     if (isnan(h) || isnan(t) || isnan(f)) {
       if(Serial) Serial.println("Failed to read from DHT sensor!");
       return;
     }
 
-    // Compute heat index in Fahrenheit (the default)
     float hif = dht.computeHeatIndex(f, h);
-    // Compute heat index in Celsius (isFahreheit = false)
     float hic = dht.computeHeatIndex(t, h, false);
 
     if(Serial) Serial.print("Humidity: ");
@@ -274,7 +276,7 @@ void loop() {
     if(Serial) Serial.println(" *F");
     
     if(Serial) Serial.print("Will send next Sigfox-Soracom message in ");
-    if(Serial) Serial.print((60-i)*20);
+    if(Serial) Serial.print((72-i)*10);
     if(Serial) Serial.println(" seconds");
     if(Serial) Serial.println("");
     if(Serial) Serial.println("");
@@ -286,8 +288,7 @@ String ReadWisol(){
    delay(200);
    if (Serial1.available()>0){
       while(Serial1.available()>0){
-        //We read from the sigfox module and put what it was read on the pc serial port
-        Serial.write(Serial1.read());
+        if(Serial){ Serial.write(Serial1.read()); }else{ Serial1.read(); }
       }
     }
 }
@@ -300,8 +301,7 @@ String ReadWisolTx(){
    delay(200);
    if (Serial1.available()>0){
      while(Serial1.available()>0){
-       //We read from the sigfox module and put what it was read on the pc serial port
-       Serial.write(Serial1.read());
+       if(Serial){ Serial.write(Serial1.read()); }else{ Serial1.read(); }
      }
    }
 }
@@ -318,8 +318,7 @@ void ATgetpac(){
   delay(100);
 }
 
-void ATRC()
-{
+void ATRC(){
   delay(5);
   Serial1.println("AT$RC");// writing AT command
   delay(100);
@@ -353,7 +352,7 @@ void ATsendsigfoxint(long data)
 Once your Arduino Micro has been programmed, open up the Arduino console to start your device
 
 You should see your ID and PAC followed by a message confirming that your data has been transmitted.
-As required by Sigfox, the Arduino will then wait for 10minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 2 seconds.
+As required by Sigfox, the Arduino will then wait for 12 minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 10 seconds.
 
 
 #Step 7: Visualise data with Soracom Harvest
@@ -361,3 +360,18 @@ now that you've transmitted data, you can see it in Soracom Harvest
 Go to the Sigfox page, select your device and click on Action > Harvest Data
 
 You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
+
+#Step 8: Activate data parser to automatically split between Humdity and Temprature data
+As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
+The principle for the sensor we created is the following
+0 to 9,999 is the temperature value
+10,000,000 to 99,990,000 is humidity value
+here's an example of how you can parse the data
+`39700263` becomes `3970 0263` which we process as follow `3970/100 0263/10 = 39.70 26.30`
+
+To set this up, go to the Soarcom console, then Menu and select the Sigfox devices Group page
+In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `temp:8:int:4:/10 humid:4:int:4:/100`
+
+Click Save and you're done.
+
+The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.
