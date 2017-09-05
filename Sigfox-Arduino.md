@@ -149,16 +149,6 @@ void setup() {
   // Initialize DHT Sensor
   dht.begin();
 
-  // Print Module ID and PAC
-  if(Serial) Serial.println("Your Wisol module ID and PAC");
-  if(Serial) Serial.print("ID: ");
-  ATgetid();
-  ReadWisol();
-  if(Serial) Serial.print("PAC: ");
-  ATgetpac();
-  ReadWisol();
-  if(Serial) Serial.println("");
-
   if(Serial) Serial.println("");
 }
 
@@ -217,20 +207,35 @@ void loop() {
   //  a number higher than 1000 and therefor do not need to process it
   
   // Compiling final Sigfox data
-  long soraint;
+  int sorats;
+  String sorat;
   if(FAHRENHEIT){
-    soraint = fi;
+    sorats = fi;
   }else{
-    soraint = ti;
+    sorats = ti;
+  }
+  // We normalize the data
+  if(sorats < 10){
+    sorat = "000"+String(sorats);
+  }else if(sorats < 100){
+    sorat = "00"+String(sorats);
+  }else if(sorats < 1000){
+    sorat = "0"+String(sorats);
+  }else{
+    sorat = String(sorats);
   }
 
-  // Adding in humidity data
-  soraint = hi*10000+soraint;
-
   if(Serial) Serial.println("");
-  if(Serial) Serial.println("Sending humidity and temperature values to Sigfox-Soracom:");
+  if(Serial) Serial.print("Sending humidity and temperature values to Sigfox-Soracom: ");
+  if(Serial) Serial.print("temperature:");
+  if(Serial) Serial.print(sorat);
+  if(Serial) Serial.print(" humidity:");
+  if(Serial) Serial.println(hi);
   ATRC(); // Required by FCC
-  ATsendsigfoxlong(soraint);
+  Serial1.print("AT$SF=");
+  ATsendsigfoxHEX(String(hi));
+  ATsendsigfoxHEX(String(sorat));
+  Serial1.println("");
   if(Serial) Serial.print("Module send command result: ");
   ReadWisolTx();
 
@@ -323,28 +328,59 @@ void ATRC(){
   delay(100);
 }
 
-void ATsendsigfoxlong(long data)
+void ATsendsigfoxint(int data)
 {
   //To transmit the wisol modules need to have the byte complete
   // on the int to string conversion if number is 3 digit the function will not
   //add the 0 on the left for example 258 decimal is 102 on HEX, but the module with  give you 
   // a parse error if you try to send AT$SF=102.. the correct way is AT$SF=0102
   // on the switch function  we detect the lenght of the conversion and add the zeroes to the left.
+  
+  String Sigfox="AT$SF="; 
+  String tempdata=String(data,HEX);
 
-  Serial1.print("AT$SF=");
-
-  if((data,HEX) < 1000){
-    Serial1.print("0");
-  }else if(data < 100){
-    Serial1.print("00");
-  }else if(data < 10){
-    Serial1.print("000");
+  switch(tempdata.length())
+  {
+    case 1:
+            Sigfox+="000"+String(data,HEX);
+            break;
+    case 2:
+            Sigfox+="00"+String(data,HEX);
+            break;
+    case 3:
+            Sigfox+="0"+String(data,HEX);
+            break;
+    case 4:
+            Sigfox+=String(data,HEX);
+            break;
+    default:
+            // no match
+            break;
   }
-
-  Serial1.println(data,HEX);
-
+  
+  Serial.println("Data to send to sigfox "+Sigfox);
+  
+  Serial1.println(Sigfox);
   delay(100);
-
+}
+void ATsendsigfoxHEX(String data)
+{
+  // Function used to send a String to Sigfox-Soracom
+  // This function does not perform init and completion of message
+  //  it is useful when you'd like to send different pieces of data
+  int messageLength = data.length();
+  if(messageLength > 12) Serial.println("Message too long, only first 12 bytes will be sent");
+  for (int i = 0; i < messageLength; i++) { Serial1.print(data.charAt(i), HEX); }
+}
+void ATsendsigfox(String data)
+{
+  // Function used to send a String to Sigfox-Soracom
+  Serial1.print("AT$SF=");
+  int messageLength = data.length();
+  if(messageLength > 12) Serial.println("Message too long, only first 12 bytes will be sent");
+  for (int i = 0; i < messageLength; i++) { Serial1.print(data.charAt(i), HEX); }
+  Serial1.println("");
+  delay(100);
 }
 ```
 
