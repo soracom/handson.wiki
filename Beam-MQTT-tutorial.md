@@ -295,13 +295,13 @@ pi@raspberrypi:~ $ while [ 1 ] ; do echo 1 > /sys/class/gpio/gpio4/value ; sleep
 Before starting, make sure you unplug your USB Dongle, that way you'll use WiFi rather than 3G data to install packages
 ```
 cd ~
-wget http://nodejs.org/dist/v4.2.4/node-v4.2.4-linux-armv6l.tar.gz
+wget http://nodejs.org/dist/v8.4.0/node-v8.4.0-linux-armv6l.tar.gz
 cd /usr/local
-sudo tar xzvf ~/node-v4.2.4-linux-armv6l.tar.gz --strip=1
+sudo tar xzvf ~/node-v8.4.0-linux-armv6l.tar.gz --strip=1
 sudo apt-get remove --purge npm node nodejs
 sudo npm install -g npm
 cd ~
-rm node-v4.2.4-linux-armv6l.tar.gz
+rm node-v8.4.0-linux-armv6l.tar.gz
 
 mkdir beam_mqtt
 cd beam_mqtt
