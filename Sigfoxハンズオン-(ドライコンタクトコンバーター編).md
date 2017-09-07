@@ -154,7 +154,7 @@ SigfoxデバイスをSORACOM Harvestが有効なSigfoxグループに所属さ�
 
 SORACOM Harvest のJSONが表示されているデータ読み方です
 
-```json
+```java
 {
     "device": "50XXXX",  /* SigfoxデバイスID */
     "time": "1504584891", /* 基地局での受信時間(UNIX Epoch) */
