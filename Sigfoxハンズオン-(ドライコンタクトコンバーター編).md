@@ -10,6 +10,10 @@
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vRxWaSgM7EpHqGfEWv72SiVtsEL6sTf0AkL1IP2ULY_ibUr2dFtIGkO3TqoMhIA8KipnMpMfYjTXuen/pub?w=960&amp;h=720">
 
+### 手順
+
+手順は以下の通りに進めていきます
+
 1. SORACOM WebコンソールでSigfoxデバイスを確認する
 2. DCCと磁気式リードスイッチを接続する
 3. SORACOM Harvestで可視化
