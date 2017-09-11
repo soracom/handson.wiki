@@ -28,7 +28,7 @@ Please be especially careful with the placement of red and black wires as a mist
 You can wire everything as follow:
 ![Arduino_Wisol_DHT11_Breadboard](_imgs_sigfox/Adruino_Micro_SeaSlugLabs_Sigfox_DHT11_bb.png)
 
-# Step 3: Find your device PAC code and register it with Soracom
+# Step 4: Find your device PAC code and register it with Soracom
 Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.
 We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC
 
@@ -90,15 +90,23 @@ void ATgetpac(){
 }
 ```
 
-#Step 4: Register your module on Soracom interface
+# Step 5: Register your module on Soracom console
 Go to the Soracom console, click on the menu, open up Sigfox page.
 Register your module using your ID and PAC.
 
-#Step 5: Create a devices group and activate Harvest service
+- From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device".
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist001.png)
+
+- Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist004.png)
+
+# Step 6: Create a devices group and activate Harvest service
 In Soracom console, click on the menu, open up Sigfox Group page.
 Create a group and in that group, activate Harvest
 
-#Step 6: Re-program your Arduino Micro to read and transmit sensor data
+# Step 7: Re-program your Arduino Micro to read and transmit sensor data
 Now that your device has been registered, it can transmit data.
 
 Re-program your device with the following code:
@@ -394,7 +402,7 @@ You should see your ID and PAC followed by a message confirming that your data h
 As required by Sigfox, the Arduino will then wait for 12 minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 10 seconds.
 
 
-# Step 7: Visualise data with Soracom Harvest
+# Step 8: Visualise data with Soracom Harvest
 now that you've transmitted data, you can see it in Soracom Harvest.
 
 ## Enable Harvest
@@ -430,7 +438,7 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
 
 
-# Step 8: Activate data parser to automatically split between Humdity and Temprature data
+# Step 9: Activate data parser to automatically split between Humdity and Temprature data
 As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
 The principle for the sensor we created is the following
 0 to 9,999 is the temperature value
