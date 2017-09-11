@@ -10,7 +10,9 @@ You will how to program an Arduino board to read sensor data, send and visualise
 - 9 x Jumper wires
 
 # Step 1: Download and install Arduino IDE
+
 You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
+
 
 - Download Page
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_arduino_001.jpg)
