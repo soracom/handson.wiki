@@ -13,19 +13,19 @@ You will how to program an Arduino board to read sensor data, send and visualise
 You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
 
 # Step 2: Install additional library
-We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can install as follow
-In Arduino IDE Click on Sketch > Include Library > Manage Libraries
-There you can search for DHT and should the Adafruit DHT library
-Click on it and install it
-Then you can search for Adafruit Unified Sensor Library
-Click on it and install it
+We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can install as follow  
+In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
+There you can search for DHT and should the Adafruit DHT library  
+Click on it and install it  
+Then you can search for Adafruit Unified Sensor Library  
+Click on it and install it  
 
 
 # Step 3: Wire your Arduino, Sensor and Wisol Sigfox module. Connect Antenna to module.
-You will now wire your Arduino Micro together with DHT11 sensor and Wisol Sigfox module.
-Please be especially careful with the placement of red and black wires as a mistake could break the electronics.
+You will now wire your Arduino Micro together with DHT11 sensor and Wisol Sigfox module.  
+Please be especially careful with the placement of red and black wires as a mistake could break the electronics.  
 
-You can wire everything as follow:
+You can wire everything as follow:  
 ![Arduino_Wisol_DHT11_Breadboard](_imgs_sigfox/Adruino_Micro_SeaSlugLabs_Sigfox_DHT11_bb.png)
 
 - Picture image [Top]
