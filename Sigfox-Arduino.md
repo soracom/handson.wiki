@@ -168,7 +168,7 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 
 - Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005a.png)
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005_group.png)
 
 
 
