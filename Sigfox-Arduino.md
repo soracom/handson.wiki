@@ -395,10 +395,40 @@ As required by Sigfox, the Arduino will then wait for 12 minutes before transmit
 
 
 # Step 7: Visualise data with Soracom Harvest
-now that you've transmitted data, you can see it in Soracom Harvest
-Go to the Sigfox page, select your device and click on Action > Harvest Data
+now that you've transmitted data, you can see it in Soracom Harvest.
+
+## Enable Harvest
+To use Harvest, you need to enable Harvest in the Basic settings of Group by following steps.
+
+1. Open existing or create a new Sigfox Device group
+- From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device Groups".
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest001.png)
+
+
+- Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest002.png)
+
+
+2. Enable Harvest
+- Click on "SORACOM Harvest" to open setting and change toggle switch to "ON", then press "Save".
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest003.png)
+
+- Press "OK to confirmation dialog.
+
+3. Attach the group to Sigfox device
+- Go back to Sigfox devices from the upper/left "Menu".
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest004.png)
+
+- Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
 
 You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
+
 
 # Step 8: Activate data parser to automatically split between Humdity and Temprature data
 As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
