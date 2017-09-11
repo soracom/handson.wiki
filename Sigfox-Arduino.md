@@ -12,6 +12,10 @@ You will how to program an Arduino board to read sensor data, send and visualise
 # Step 1: Download and install Arduino IDE
 You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
 
+- Download Page
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_arduino_001.jpg)
+
+
 # Step 2: Wire your Arduino, Sensor and Wisol Sigfox module. Connect Antenna to module.
 You will now wire your Arduino Micro together with DHT11 sensor and Wisol Sigfox module.  
 Please be especially careful with the placement of red and black wires as a mistake could break the electronics.  
