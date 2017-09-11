@@ -443,4 +443,7 @@ In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Pars
 
 Click Save and you're done.
 
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest006.png)
+
+
 The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.
