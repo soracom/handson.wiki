@@ -9,8 +9,11 @@ You will how to program an Arduino board to read sensor data, send and visualise
 - Wisol Sigfox Module Breakout
 - 9 x Jumper wires
 
+
 - Picture image
+
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_device_001.png)
+
 
 # Step 1: Download and install Arduino IDE
 
