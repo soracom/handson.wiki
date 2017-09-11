@@ -28,6 +28,18 @@ Please be especially careful with the placement of red and black wires as a mist
 You can wire everything as follow:
 ![Arduino_Wisol_DHT11_Breadboard](_imgs_sigfox/Adruino_Micro_SeaSlugLabs_Sigfox_DHT11_bb.png)
 
+- Picture image [Top]
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_001.jpg)
+
+- Picture image [Right]
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_002.jpg)
+
+- Picture image [Left]
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_003.jpg)
+
 # Step 4: Find your device PAC code and register it with Soracom
 Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.
 We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC
