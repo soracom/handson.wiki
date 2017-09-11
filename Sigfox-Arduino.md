@@ -168,9 +168,7 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 
 - Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
-
-You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005a.png)
 
 
 
@@ -495,7 +493,10 @@ now that you've transmitted data, you can see it in Soracom Harvest.
 
 
 - Harvest Screen:
+
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest007.png)
+
+You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
 
 
 # Step 9: Activate data parser to automatically split between Humdity and Temprature data
