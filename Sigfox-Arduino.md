@@ -489,6 +489,14 @@ As required by Sigfox, the Arduino will then wait for 12 minutes before transmit
 # Step 8: Visualise data with Soracom Harvest
 now that you've transmitted data, you can see it in Soracom Harvest.
 
+- Check the checkbox on Sigfox Device and click 'Actions' -> 'Harvest Data'
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
+
+
+- Harvest Screen:
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest007.png)
+
 
 # Step 9: Activate data parser to automatically split between Humdity and Temprature data
 As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
