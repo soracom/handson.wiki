@@ -12,16 +12,7 @@ You will how to program an Arduino board to read sensor data, send and visualise
 # Step 1: Download and install Arduino IDE
 You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
 
-# Step 2: Install additional library
-We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can install as follow  
-In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
-There you can search for DHT and should the Adafruit DHT library  
-Click on it and install it  
-Then you can search for Adafruit Unified Sensor Library  
-Click on it and install it  
-
-
-# Step 3: Wire your Arduino, Sensor and Wisol Sigfox module. Connect Antenna to module.
+# Step 2: Wire your Arduino, Sensor and Wisol Sigfox module. Connect Antenna to module.
 You will now wire your Arduino Micro together with DHT11 sensor and Wisol Sigfox module.  
 Please be especially careful with the placement of red and black wires as a mistake could break the electronics.  
 
@@ -40,11 +31,11 @@ You can wire everything as follow:
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_003.jpg)
 
-# Step 4: Find your device PAC code and register it with Soracom
-Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.
-We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC
-
-Upload the following code on your Arduino Micro:
+# Step 3: Find your device PAC code and register it with Soracom
+Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.  
+We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC  
+  
+Upload the following code on your Arduino Micro:  
 ```
 /*
  * Soracom Sigfox Workshop
@@ -102,26 +93,35 @@ void ATgetpac(){
 }
 ```
 
-# Step 5: Register your module on Soracom console
-Go to the Soracom console, click on the menu, open up Sigfox page.
-Register your module using your ID and PAC.
-
-- From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device".
+# Step 4: Register your module on Soracom console
+Go to the Soracom console, click on the menu, open up Sigfox page.  
+Register your module using your ID and PAC.  
+  
+- From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device".  
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist001.png)
 
-- Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.
+- Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.  
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist004.png)
 
-# Step 6: Create a devices group and activate Harvest service
-In Soracom console, click on the menu, open up Sigfox Group page.
-Create a group and in that group, activate Harvest
+# Step 5: Create a devices group and activate Harvest service
+In Soracom console, click on the menu, open up Sigfox Group page.  
+Create a group and in that group, activate Harvest  
+
+# Step 6: Install additional library
+We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can install as follow  
+In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
+There you can search for DHT and should the Adafruit DHT library  
+Click on it and install it  
+Then you can search for Adafruit Unified Sensor Library  
+Click on it and install it  
+
 
 # Step 7: Re-program your Arduino Micro to read and transmit sensor data
-Now that your device has been registered, it can transmit data.
+Now that your device has been registered, it can transmit data.  
 
-Re-program your device with the following code:
+Re-program your device with the following code:  
 
 ```
 /*
