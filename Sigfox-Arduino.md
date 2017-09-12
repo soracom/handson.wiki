@@ -105,6 +105,24 @@ void ATgetpac(){
 }
 ```
 
+
+## How to verify and uploading code to Arduino
+Before run 'verify' and 'upload' the code, make sure the right 'board' is selected.
+
+- Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/Genuino Micro'.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_001.png)
+
+- Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/Genuino Micro)'.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_002.png)
+
+- Run 'verify' and then 'upload'. Open 'Serial Monitor' to view the output.
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_003.png)
+
+
+
 # Step 4: Register your module on Soracom console
 Go to the Soracom console, click on the menu, open up Sigfox page.  
 Register your module using your ID and PAC.  
@@ -150,19 +168,24 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 
 - Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
-
-You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005_group.png)
 
 
 
 # Step 6: Install additional library
 We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can install as follow  
-In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
-There you can search for DHT and should the Adafruit DHT library  
-Click on it and install it  
-Then you can search for Adafruit Unified Sensor Library  
-Click on it and install it  
+
+- In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_004.png)
+
+- There you can search for 'DHT' and should the 'Adafruit DHT library'. Click on it and install it  
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_005.png)
+
+- also, search for 'Adafruit Unified Sensor' and should the 'Adafruit Unified Sensor Library'. Click on it and install it  
+  
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_006.png)
 
 
 # Step 7: Re-program your Arduino Micro to read and transmit sensor data
@@ -430,6 +453,17 @@ As required by Sigfox, the Arduino will then wait for 12 minutes before transmit
 
 # Step 8: Visualise data with Soracom Harvest
 now that you've transmitted data, you can see it in Soracom Harvest.
+
+- Check the checkbox on Sigfox Device and click 'Actions' -> 'Harvest Data'
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
+
+
+- Harvest Screen:
+
+![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest007.png)
+
+You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
 
 
 # Step 9: Activate data parser to automatically split between Humdity and Temprature data
