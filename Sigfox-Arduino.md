@@ -469,10 +469,14 @@ You can activate automatic reload and you will now see your temperature data com
 # Step 9: Activate data parser to automatically split between Humdity and Temprature data
 As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.    
 The principle for the sensor we created is the following  
+0 to 9,999 is the humidity value  
 0 to 9,999 is the temperature value  
-10,000,000 to 99,990,000 is humidity value  
-here's an example of how you can parse the data  
-`39000260` becomes `3900 0260` which we process as follow `3900/100 02600/10 = 39 26`  
+Sigfox network expect the data in HEX format, and so the following values are transmitted:  
+3900 becomes 0f3c  
+0260 becomes 00b0  
+  
+`0f3c00b0` becomes `39000260` which we process as follow `3900/100 02600/10 = 39 26`
+To achieve the decoding, we'll use the following Binary Parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`
   
 To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page  
 In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
@@ -483,3 +487,9 @@ Click Save and you're done.
 
 
 The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.  
+  
+You can read more information about the Binary Parser on our developers website at:  
+https://dev.soracom.io/en/docs/binary_parser/
+
+# Step 10: What's next
+Now that you've setup your device to talk to Sigfox-Soracom, you can start to leverage additional services like Soracom Beam which lets you forward data to HTTPs endpoint and Soracom Funnel which lets you forward data to Cloud services such as AWS IoT and Kinesis.
