@@ -322,8 +322,10 @@ void loop() {
   }
 
   if(Serial) Serial.println("");
-  if(Serial) Serial.print("Sending humidity and temperature values to Sigfox-Soracom: ");
-  if(Serial) Serial.print("temperature:");
+  if(Serial) Serial.println("Sending humidity and temperature values to Sigfox-Soracom: ");
+  if(Serial) Serial.print("Humidity: ");
+  if(Serial) Serial.println(hi);
+  if(Serial) Serial.print("Temperature: ");
   if(Serial) Serial.println(sorat);
   // Sending data to Sigfox-Soracom
   ATRC(); // Required by FCC
