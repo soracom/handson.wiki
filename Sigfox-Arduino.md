@@ -474,8 +474,8 @@ The principle for the sensor we created is the following
 0 to 9,999 is the humidity value  
 0 to 9,999 is the temperature value  
 Sigfox network expect the data in HEX format, and so the following values are transmitted:  
-3900 becomes 0f3c  
-0260 becomes 00b0  
+`3900` becomes `0f3c`  
+`0260` becomes `00b0`  
   
 `0f3c00b0` becomes `39000260` which we process as follow `3900/100 02600/10 = 39 26`  
 To achieve the decoding, we'll use the following Binary Parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
