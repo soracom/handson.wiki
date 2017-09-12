@@ -12,7 +12,7 @@ You will how to program an Arduino board to read sensor data, send and visualise
 
 - Picture image
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_device_001.png)
+![screenshot](_imgs_sigfox//g_sigfox_device_001.png)
 
 
 # Step 1: Download and install Arduino IDE
@@ -21,7 +21,7 @@ You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
 
 
 - Download Page
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_arduino_001.jpg)
+![screenshot](_imgs_sigfox/g_arduino_001.jpg)
 
 
 # Step 2: Wire your Arduino, Sensor and Wisol Sigfox module.
@@ -33,15 +33,15 @@ You can wire everything as follow:
 
 - Picture image [Top]
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_001.jpg)
+![screenshot](_imgs_sigfox//g_sigfox_001.jpg)
 
 - Picture image [Right]
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_002.jpg)
+![screenshot](_imgs_sigfox//g_sigfox_002.jpg)
 
 - Picture image [Left]
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_003.jpg)
+![screenshot](_imgs_sigfox//g_sigfox_003.jpg)
 
 # Step 3: Find your device PAC code and register it with Soracom
 Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.  
@@ -111,15 +111,15 @@ Before run 'verify' and 'upload' the code, make sure the right 'board' is select
 
 - Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/Genuino Micro'.  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_001.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_001.png)
 
 - Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/Genuino Micro)'.  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_002.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_002.png)
 
 - Run 'verify' and then 'upload'. Open 'Serial Monitor' to view the output.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_003.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_003.png)
 
 
 
@@ -129,11 +129,11 @@ Register your module using your ID and PAC.
   
 - From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device".  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist001.png)
+![screenshot](_imgs_sigfox/g_sigfox_regist001.png)
 
 - Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_regist004.png)
+![screenshot](_imgs_sigfox/g_sigfox_regist004.png)
 
 # Step 5: Create a devices group and activate Harvest service
 In Soracom console, click on the menu, open up Sigfox Group page.  
@@ -146,29 +146,29 @@ To use Harvest, you need to enable Harvest in the Basic settings of Group by fol
 1. Open existing or create a new Sigfox Device group
 - From the "Menu" of upper/left corner in SORACOM User Console, choose "Sigfox Device Groups".
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest001.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest001.png)
 
 
 - Click on the group you want to configure, or push "+ Add" button to create a new group then click on it.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest002.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest002.png)
 
 
 2. Enable Harvest
 - Click on "SORACOM Harvest" to open setting and change toggle switch to "ON", then press "Save".
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest003.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest003.png)
 
 - Press "OK to confirmation dialog.
 
 3. Attach the group to Sigfox device
 - Go back to Sigfox devices from the upper/left "Menu".
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest004.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest004.png)
 
 - Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005_group.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest005_group.png)
 
 
 
@@ -177,15 +177,15 @@ We will use the Adafruit DHT and Adafruit Unified Sensor libraries which you can
 
 - In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_004.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_004.png)
 
 - There you can search for 'DHT' and should the 'Adafruit DHT library'. Click on it and install it  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_005.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_005.png)
 
 - also, search for 'Adafruit Unified Sensor' and should the 'Adafruit Unified Sensor Library'. Click on it and install it  
   
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_006.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_006.png)
 
 
 # Step 7: Re-program your Arduino Micro to read and transmit sensor data
@@ -456,12 +456,12 @@ now that you've transmitted data, you can see it in Soracom Harvest.
 
 - Check the checkbox on Sigfox Device and click 'Actions' -> 'Harvest Data'
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest005.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest005.png)
 
 
 - Harvest Screen:
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest007.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest007.png)
 
 You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.  
 
@@ -483,7 +483,7 @@ In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Pars
   
 Click Save and you're done.  
 
-![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest006.png)
+![screenshot](_imgs_sigfox/g_sigfox_harvest006.png)
 
 
 The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.  
