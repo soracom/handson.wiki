@@ -477,8 +477,8 @@ Sigfox network expect the data in HEX format, and so the following values are tr
 3900 becomes 0f3c  
 0260 becomes 00b0  
   
-`0f3c00b0` becomes `39000260` which we process as follow `3900/100 02600/10 = 39 26`
-To achieve the decoding, we'll use the following Binary Parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`
+`0f3c00b0` becomes `39000260` which we process as follow `3900/100 02600/10 = 39 26`  
+To achieve the decoding, we'll use the following Binary Parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
   
 To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page  
 In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
