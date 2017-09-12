@@ -178,7 +178,6 @@ Re-program your device with the following code:
  *  https://github.com/adafruit/DHT-sensor-library
  *  https://github.com/adafruit/Adafruit_Sensor
  *  
- *  
  */
 #include <DHT.h>
 
@@ -220,24 +219,38 @@ void setup() {
   // Initialize DHT Sensor
   dht.begin();
 
+
+  // Print Module ID and PAC
+  if(Serial) Serial.println("Your Wisol module ID and PAC");
+  if(Serial) Serial.print("ID: ");
+  ATgetid();
+  ReadWisol();
+  if(Serial) Serial.print("PAC: ");
+  ATgetpac();
+  ReadWisol();
+  if(Serial) Serial.println("");
+
+
   if(Serial) Serial.println("");
 }
 
 // the loop function runs over and over again forever
-void loop() { 
+void loop() {
+  // buffer for our Sigfox-Soracom data
+  char sigbuf[12];
   // Wait a few seconds between measurements.
-  delay(2000);
+  delay(5000);
 
   // Reading temperature or humidity takes about 250 milliseconds!
   // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
   float h = dht.readHumidity();
-  long hi = dht.readHumidity()*100; // we send humidity with 4 digits
+  int hi = dht.readHumidity()*100; // we send humidity with 4 digits
   // Read temperature as Celsius (the default)
   float t = dht.readTemperature();
-  long ti = dht.readTemperature()*10; // we send humidity with max 3 digits
+  int ti = dht.readTemperature()*10; // we send humidity with max 3 digits
   // Read temperature as Fahrenheit (isFahrenheit = true)
   float f = dht.readTemperature(true);
-  long fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
+  int fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
 
   // Check if any reads failed and exit early (to try again).
   if (isnan(h) || isnan(t) || isnan(f)) {
@@ -278,37 +291,26 @@ void loop() {
   //  a number higher than 1000 and therefor do not need to process it
   
   // Compiling final Sigfox data
-  int sorats;
-  String sorat;
+  int sorat;
   if(FAHRENHEIT){
-    sorats = fi;
+    sorat = fi;
   }else{
-    sorats = ti;
-  }
-  // We normalize the data
-  if(sorats < 10){
-    sorat = "000"+String(sorats);
-  }else if(sorats < 100){
-    sorat = "00"+String(sorats);
-  }else if(sorats < 1000){
-    sorat = "0"+String(sorats);
-  }else{
-    sorat = String(sorats);
+    sorat = ti;
   }
 
   if(Serial) Serial.println("");
   if(Serial) Serial.print("Sending humidity and temperature values to Sigfox-Soracom: ");
   if(Serial) Serial.print("temperature:");
-  if(Serial) Serial.print(sorat);
-  if(Serial) Serial.print(" humidity:");
-  if(Serial) Serial.println(hi);
+  if(Serial) Serial.println(sorat);
+  // Sending data to Sigfox-Soracom
   ATRC(); // Required by FCC
   Serial1.print("AT$SF=");
-  ATsendsigfoxHEX(String(hi));
-  ATsendsigfoxHEX(String(sorat));
-  Serial1.println("");
+  sprintf(sigbuf, "%04x", hi);
+  Serial1.print(sigbuf);
+  sprintf(sigbuf, "%04x", sorat);
+  Serial1.println(sigbuf);
   if(Serial) Serial.print("Module send command result: ");
-  ReadWisolTx();
+  if(Serial) ReadWisolTx();
 
   if(Serial) Serial.println("");
   if(Serial) Serial.println("");
@@ -359,7 +361,7 @@ void loop() {
 }
 
 //Get data from Wisol Module
-String ReadWisol(){
+void ReadWisol(){
    delay(200);
    if (Serial1.available()>0){
       while(Serial1.available()>0){
@@ -368,17 +370,26 @@ String ReadWisol(){
     }
 }
 
-String ReadWisolTx(){
-   delay(200);
-   while(Serial1.available()==0){
-       // we loop in here until the sigfox transmission ends.
-   }
-   delay(200);
-   if (Serial1.available()>0){
-     while(Serial1.available()>0){
-       if(Serial){ Serial.write(Serial1.read()); }else{ Serial1.read(); }
-     }
-   }
+void ReadWisolTx(){
+  String status = "";
+  char output;
+  
+  delay(200);
+  while (!Serial1.available()){
+     for(ic=0; ic<10; ic++){
+      digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+      delay(50);                       // wait for a second
+      digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+      delay(50);
+    }
+  }
+  while(Serial1.available()){
+    output = (char)Serial1.read();
+    status += output;
+    delay(10);
+  }
+  if(Serial) Serial.println(status);
+  delay(200);
 }
 
 void ATgetid(){
@@ -399,50 +410,6 @@ void ATRC(){
   delay(100);
 }
 
-void ATsendsigfoxint(int data)
-{
-  //To transmit the wisol modules need to have the byte complete
-  // on the int to string conversion if number is 3 digit the function will not
-  //add the 0 on the left for example 258 decimal is 102 on HEX, but the module with  give you 
-  // a parse error if you try to send AT$SF=102.. the correct way is AT$SF=0102
-  // on the switch function  we detect the lenght of the conversion and add the zeroes to the left.
-  
-  String Sigfox="AT$SF="; 
-  String tempdata=String(data,HEX);
-
-  switch(tempdata.length())
-  {
-    case 1:
-            Sigfox+="000"+String(data,HEX);
-            break;
-    case 2:
-            Sigfox+="00"+String(data,HEX);
-            break;
-    case 3:
-            Sigfox+="0"+String(data,HEX);
-            break;
-    case 4:
-            Sigfox+=String(data,HEX);
-            break;
-    default:
-            // no match
-            break;
-  }
-  
-  Serial.println("Data to send to sigfox "+Sigfox);
-  
-  Serial1.println(Sigfox);
-  delay(100);
-}
-void ATsendsigfoxHEX(String data)
-{
-  // Function used to send a String to Sigfox-Soracom
-  // This function does not perform init and completion of message
-  //  it is useful when you'd like to send different pieces of data
-  int messageLength = data.length();
-  if(messageLength > 12) Serial.println("Message too long, only first 12 bytes will be sent");
-  for (int i = 0; i < messageLength; i++) { Serial1.print(data.charAt(i), HEX); }
-}
 void ATsendsigfox(String data)
 {
   // Function used to send a String to Sigfox-Soracom
@@ -471,10 +438,10 @@ The principle for the sensor we created is the following
 0 to 9,999 is the temperature value
 10,000,000 to 99,990,000 is humidity value
 here's an example of how you can parse the data
-`39700263` becomes `3970 0263` which we process as follow `3970/100 0263/10 = 39.70 26.30`
+`39000260` becomes `3970 0260` which we process as follow `3900/100 02600/10 = 39 26`
 
-To set this up, go to the Soarcom console, then Menu and select the Sigfox devices Group page
-In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `temp:8:int:4:/10 humid:4:int:4:/100`
+To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page
+In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`
 
 Click Save and you're done.
 
