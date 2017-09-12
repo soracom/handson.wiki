@@ -3,11 +3,11 @@ You will how to program an Arduino board to read sensor data, send and visualise
 
 
 # Preparation
-- Arduino Micro
-- Solder-less Breadboard
-- DHT11 Temperature and Humidity Sensor
-- Wisol Sigfox Module Breakout
-- 9 x Jumper wires
+- Arduino Micro  
+- Solder-less Breadboard  
+- DHT11 Temperature and Humidity Sensor  
+- Wisol Sigfox Module Breakout  
+- 9 x Jumper wires  
 
 
 - Picture image
@@ -46,7 +46,7 @@ You can wire everything as follow:
 # Step 3: Find your device PAC code and register it with Soracom
 Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.  
 We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC  
-  
+    
 Upload the following code on your Arduino Micro:  
 ```
 /*
@@ -107,13 +107,13 @@ void ATgetpac(){
 
 
 ## How to verify and uploading code to Arduino
-Before run 'verify' and 'upload' the code, make sure the right 'board' is selected.
+Before run 'verify' and 'upload' the code, make sure the right 'board' is selected.  
 
-- Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/Genuino Micro'.
+- Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/Genuino Micro'.  
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_001.png)
 
-- Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/Genuino Micro)'.
+- Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/Genuino Micro)'.  
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_sketch_002.png)
 
@@ -445,14 +445,14 @@ void ATsendsigfox(String data)
 }
 ```
 
-Once your Arduino Micro has been programmed, open up the Arduino console to start your device
+Once your Arduino Micro has been programmed, open up the Arduino console to start your device  
 
-You should see your ID and PAC followed by a message confirming that your data has been transmitted.
-As required by Sigfox, the Arduino will then wait for 12 minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 10 seconds.
+You should see your ID and PAC followed by a message confirming that your data has been transmitted.  
+As required by Sigfox, the Arduino will then wait for 12 minutes before transmitting additional data, meanwhile its LED will blink and it will show you the current Humidity and Temperature every 10 seconds.  
 
 
 # Step 8: Visualise data with Soracom Harvest
-now that you've transmitted data, you can see it in Soracom Harvest.
+now that you've transmitted data, you can see it in Soracom Harvest.  
 
 - Check the checkbox on Sigfox Device and click 'Actions' -> 'Harvest Data'
 
@@ -463,23 +463,23 @@ now that you've transmitted data, you can see it in Soracom Harvest.
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest007.png)
 
-You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.
+You can activate automatic reload and you will now see your temperature data coming in every 10mins for as long as your Arduino Micro is running.  
 
 
 # Step 9: Activate data parser to automatically split between Humdity and Temprature data
-As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.
-The principle for the sensor we created is the following
-0 to 9,999 is the temperature value
-10,000,000 to 99,990,000 is humidity value
-here's an example of how you can parse the data
-`39000260` becomes `3970 0260` which we process as follow `3900/100 02600/10 = 39 26`
-
-To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page
-In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`
-
-Click Save and you're done.
+As you now have data coming to Harvest, you can setup a "Binary data parser" which can transform your data on the fly.    
+The principle for the sensor we created is the following  
+0 to 9,999 is the temperature value  
+10,000,000 to 99,990,000 is humidity value  
+here's an example of how you can parse the data  
+`39000260` becomes `3900 0260` which we process as follow `3900/100 02600/10 = 39 26`  
+  
+To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page  
+In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
+  
+Click Save and you're done.  
 
 ![screenshot](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_sigfox_harvest006.png)
 
 
-The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.
+The next Sigfox-Soracom value that comes in will be automatically parsed and your Harvest graph will now reflect that change.  
