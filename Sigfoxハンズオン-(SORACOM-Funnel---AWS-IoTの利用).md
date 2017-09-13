@@ -52,6 +52,7 @@ SORACOM Webコンソールから Sigfoxグループ `sigfox_demo0` の設定画�
 
 * 転送先サービス: *AWS IoT*
 * 転送先 URL: `https://[AWS IoT カスタムエンドポイント]/sigfox_dcc/#{deviceId}`
+    * 注意: 上記URLにおいて `#{deviceId}` は、そのままの文字列で入力してください
 * 送信データ形式: *JSON*
 
 ![](_img_sigfox_funnel_awsiot/console-soracom-funnel-sigfox.png)
