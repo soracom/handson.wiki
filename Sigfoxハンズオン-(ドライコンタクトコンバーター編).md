@@ -42,9 +42,9 @@
 
 # ハンズオン
 
-## 1. SORACOM WebコンソールでSigfoxデバイスを確認する
+## 1. [SORACOM Webコンソール](https://console.soracom.io)でSigfoxデバイスを確認する
 
-**Menu** > **Sigfox デバイス管理** で、Sigfoxデバイスが登録されているか確認します
+[SORACOM Webコンソール](https://console.soracom.io)にログインしたあと、**Menu** > **Sigfox デバイス管理** で、Sigfoxデバイスが登録されているか確認します
 
 ![](_img_sigfox_dcc/sigfox-devices.png)
 
