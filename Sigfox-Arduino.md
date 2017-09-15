@@ -495,3 +495,19 @@ https://dev.soracom.io/en/docs/binary_parser/
 
 # Step 10: What's next
 Now that you've setup your device to talk to Sigfox-Soracom, you can start to leverage additional services like Soracom Beam which lets you forward data to HTTPs endpoint and Soracom Funnel which lets you forward data to Cloud services such as AWS IoT and Kinesis.
+
+# Final Step
+Congratulations. You have completed this scenario.
+Before you return the Sigfox IoT Starter Kit, please terminate your Sigfox device from your account.
+
+## How to terminate the Sigfox Device.
+
+- Go back to Sigfox devices from the upper/left "Menu".
+
+![screenshot](_imgs_sigfox/g_sigfox_harvest004.png)
+
+- Click on SIM to mark checkbox, choose "Change group" from "Actions" dropdown menu.
+
+![](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_handson_sigfox_action_terminate.png)
+
+
