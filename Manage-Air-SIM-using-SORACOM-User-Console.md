@@ -31,8 +31,4 @@ Tip:  ICCID is 19-digit number and PUK is 8-digit number, located behind the SIM
 
 Once it is registered, the SIM status will be displayed as "**Ready**” on the SIM management screen. Since your session is not yet established, it should show as “**Offline**”.
 
-Note that the SIM’s status can be changed at any time by the user to “**Active**”, “**Suspended**”, or “**Terminated**”.
-
-<p> </p>
-
-Tips: Once a SIM is Terminated, it is truly terminated and can never again be set to Active status. If you want to discontinue service with the option to restore it in the future, please select “Suspend” instead of “Terminate.”
+Note that the SIM’s status can be changed at any time by the user to “**Active**”, “**Deactive**”, “**Suspended**”, or “**Terminated**”. All status except "Terminated" incur a basic fee. Once a SIM is Terminated, it is truly terminated and can **never again** be set to Active status.
