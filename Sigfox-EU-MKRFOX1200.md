@@ -47,7 +47,7 @@ We will now open Arduino IDE and install additional board and libraries support
 
 - In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
 
-![screenshot](_imgs_sigfox/g_eu_sigfox_lib_001.png)
+![screenshot](_imgs_sigfox/g_sigfox_sketch_004.png)
 
 - There you can search for 'Sigfox' and should the 'Arduino SigFox for MKRFox1200' library. Click on it and install it  
 
@@ -130,15 +130,15 @@ Before run 'verify' and 'upload' the code, make sure the right 'board' is select
 
 - Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/MKRFox1200'.  
 
-![screenshot](_imgs_sigfox/g_sigfox_sketch_001.png)
+![screenshot](_imgs_sigfox/g_eu_sigfox_sketch_001.png)
 
 - Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/MKRFox1200)'.  
 
-![screenshot](_imgs_sigfox/g_sigfox_sketch_002.png)
+![screenshot](_imgs_sigfox/g_eu_sigfox_sketch_002.png)
 
 - Run 'verify' and then 'upload'. Open 'Serial Monitor' to view the output.
 
-![screenshot](_imgs_sigfox/g_sigfox_sketch_003.png)
+![screenshot](_imgs_sigfox/g_eu_sigfox_sketch_003.png)
 
 
 
