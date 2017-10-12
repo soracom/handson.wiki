@@ -252,7 +252,7 @@ void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
 
   // Wait for 12 min to see if Serial is connected, otherwise run the standard Sigfox-Soracom Sensor code
-  for(i=0; i<720; i++){
+  for(i=0; i<72; i++){
     for(ic=0; ic<40; ic++){
       digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
       delay(50);                       // wait for a second
