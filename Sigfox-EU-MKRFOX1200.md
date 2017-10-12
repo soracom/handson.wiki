@@ -3,16 +3,15 @@ You will how to program an Arduino board to read sensor data, send and visualise
 
 
 # Preparation
-- Arduino Micro  
+- Arduino MKRFox1200  
 - Solder-less Breadboard  
 - DHT11 Temperature and Humidity Sensor  
-- Wisol Sigfox Module Breakout  
-- 9 x Jumper wires  
+- 3 x Jumper wires  
 
-
+  
 - Picture image
 
-![screenshot](_imgs_sigfox//g_sigfox_device_001.png)
+![screenshot](_imgs_sigfox//g_eu_sigfox_device_001.jpg)
 
 
 # Step 1: Download and install Arduino IDE
@@ -24,33 +23,62 @@ You can download it here [Arduino IDE](https://www.arduino.cc/en/main/software)
 ![screenshot](_imgs_sigfox/g_arduino_001.jpg)
 
 
-# Step 2: Wire your Arduino MKRFOX1200 and Sensor.
+# Step 2: Wire your Arduino MKRFox1200 and Sensor.
 You will now wire your Arduino Micro together with DHT11 sensor.  
 Please be especially careful with the placement of red and black wires as a mistake could break the electronics.  
 
 You can wire everything as follow:  
-![Arduino_Wisol_DHT11_Breadboard](_imgs_sigfox/Adruino_MKRFOX1200_Sigfox_DHT11_bb.png)
+![Adruino_MKRFox1200_Sigfox_DHT11_bb](_imgs_sigfox/Adruino_MKRFox1200_Sigfox_DHT11_bb.png)
 
 - Picture image [Top]
 
-![screenshot](_imgs_sigfox//g_sigfox_001.jpg)
+![screenshot](_imgs_sigfox//g_eu_sigfox_001.jpg)
 
 - Picture image [Right]
 
-![screenshot](_imgs_sigfox//g_sigfox_002.jpg)
+![screenshot](_imgs_sigfox//g_eu_sigfox_002.jpg)
 
 - Picture image [Left]
 
-![screenshot](_imgs_sigfox//g_sigfox_003.jpg)
+![screenshot](_imgs_sigfox//g_eu_sigfox_003.jpg)
 
-# Step 3: Find your device PAC code and register it with Soracom
-Now that your Arduino, Sensor and Module are all wired, you can connect it to your computer via USB.  
-We will now open Arduino IDE and program the Arduino Micro in order to read your Sigfox module ID and PAC  
+# Step 3.1: Install required Arduino Board and Libraries
+We will now open Arduino IDE and install additional board and libraries support  
+
+- In Arduino IDE Click on Sketch > Include Library > Manage Libraries  
+
+![screenshot](_imgs_sigfox/g_eu_sigfox_lib_001.png)
+
+- There you can search for 'Sigfox' and should the 'Arduino SigFox for MKRFox1200' library. Click on it and install it  
+
+![screenshot](_imgs_sigfox/g_eu_sigfox_lib_002.png)
+
+- now, search for 'Low Power' and should the 'Arduino Low Power' library. Click on it and install it  
+  
+![screenshot](_imgs_sigfox/g_eu_sigfox_lib_003.png)
+
+- finally, search for 'RTC' and should the 'RTCZero' library. Click on it and install it  
+  
+![screenshot](_imgs_sigfox/g_eu_sigfox_lib_004.png)
+
+Now that you have libraries installed, install MKRFox1200 board support  
+
+- In Arduino IDE Click on Tools > Board > Boards Manager  
+
+![screenshot](_imgs_sigfox/g_eu_sigfox_board_001.png)
+  
+- There you can search for 'MKR' and should the 'Arduino SAMD Boards' board. Click on it and install it  
+  
+![screenshot](_imgs_sigfox/g_eu_sigfox_board_002.png)
+  
+# Step 3.2: Find your device PAC code and register it with Soracom
+Now that your Arduino and Sensor are wired, you can connect it to your computer via USB.  
+We will now open Arduino IDE and program the Arduino MKRFox1200 in order to read your Sigfox module ID and PAC  
     
 Upload the following code on your Arduino Micro:  
 ```
 /*
- * Soracom MKRFOX1200 Sigfox Workshop
+ * Soracom MKRFox1200 Sigfox Workshop
  *  Find device's ID and PAC
  */
 
@@ -100,11 +128,11 @@ void loop() {
 ## How to verify and uploading code to Arduino
 Before run 'verify' and 'upload' the code, make sure the right 'board' is selected.  
 
-- Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/MKRFOX1200'.  
+- Go to 'Tools' in the menu, 'Get board info' and select 'Arduino/MKRFox1200'.  
 
 ![screenshot](_imgs_sigfox/g_sigfox_sketch_001.png)
 
-- Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/MKRFOX1200)'.  
+- Go to 'Tools' in the menu, 'Port' and select 'COMxx (Arduino/MKRFox1200)'.  
 
 ![screenshot](_imgs_sigfox/g_sigfox_sketch_002.png)
 
@@ -186,7 +214,7 @@ Re-program your device with the following code:
 
 ```
 /*
- * Soracom MKRFOX1200 Sigfox Workshop
+ * Soracom MKRFox1200 Sigfox Workshop
  *  DHT11 Sensor data
  *
  * Requirements:
@@ -281,13 +309,13 @@ void loop() {
   // Reading temperature or humidity takes about 250 milliseconds!
   // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
   float h = dht.readHumidity();
-  int hi = dht.readHumidity()*100; // we send humidity with 4 digits
+  short hi = dht.readHumidity()*100; // we send humidity with 4 digits
   // Read temperature as Celsius (the default)
   float t = dht.readTemperature();
-  int ti = dht.readTemperature()*10; // we send humidity with max 3 digits
+  short ti = dht.readTemperature()*10; // we send humidity with max 3 digits
   // Read temperature as Fahrenheit (isFahrenheit = true)
   float f = dht.readTemperature(true);
-  int fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
+  short fi = dht.readTemperature(true)*10; // we send humidity max 4 digits
 
   // Check if any reads failed and exit early (to try again).
   if (isnan(h) || isnan(t) || isnan(f)) {
@@ -357,15 +385,8 @@ void loop() {
   delay(1);
 
   SigFox.beginPacket();
-  //String str = "22";
-  //str.trim();
-  //SigFox.print(str);
-  
-  sprintf(sigbuf, "%04x", hi);
-  SigFox.print(sigbuf);
-  //SigFox.write(sigbuf);
-  sprintf(sigbuf, "%04x", sorat);
-  SigFox.print(sigbuf);
+  SigFox.write(hi);
+  SigFox.write(ti);
 
   int ret = SigFox.endPacket(true);  // send buffer to SIGFOX network and wait for a response
   if (ret > 0) {
@@ -469,10 +490,10 @@ Sigfox network expect the data in HEX format, and so the following values are tr
 `0260` becomes `00b0`  
   
 `0f3c00b0` becomes `39000260` which we process as follow `3900/100 02600/10 = 39 26`  
-To achieve the decoding, we'll use the following Binary Parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
+To achieve the decoding, we'll use the following Binary Parser format: `humid::uint:16:little-endian:7:/100 temp::uint:16:little-endian:7:/10`  
   
 To set this up, go to the Soracom console, then Menu and select the Sigfox devices Group page  
-In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid:0:uint:16:/100 temp:2:uint:16:/10`  
+In the Sigfox devices Group page open Soracom Air for Sigfox, enable Binary Parser Settings and add the following in the parser format: `humid::uint:16:little-endian:7:/100 temp::uint:16:little-endian:7:/10`
   
 Click Save and you're done.  
 
