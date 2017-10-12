@@ -28,7 +28,7 @@ You will now wire your Arduino Micro together with DHT11 sensor.
 Please be especially careful with the placement of red and black wires as a mistake could break the electronics.  
 
 You can wire everything as follow:  
-![Adruino_MKRFox1200_Sigfox_DHT11_bb](_imgs_sigfox/Adruino_MKRFox1200_Sigfox_DHT11_bb.png)
+![Adruino_MKRFox1200_Sigfox_DHT11_bb](_imgs_sigfox/Adruino_MKRFox1200_Sigfox_DHT11.png)
 
 - Picture image [Top]
 
