@@ -415,7 +415,7 @@ void loop() {
   SigFox.end();
 
   // Wait for 12 mins before sending next values to Sigfox-Soracom
-  for(i=0; i<720; i++){
+  for(i=0; i<72; i++){
     for(ic=0; ic<10; ic++){
       digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
       delay(500);                       // wait for a second
