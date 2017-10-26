@@ -78,6 +78,8 @@ DIPスイッチの設定を確認します。今回は図の通り、すべてOF
 
 磁気式リードスイッチの磁石側を近づけたり離したりすると、LEDが点灯し送信を行っている様子を見ることができます
 
+**※近づけたり離したりする動作は3秒以上経過してからにしてください。** Sigfoxネットワークへの送信が約1~2秒かかるため、その間のデータは無視されてしまいます。
+
 ![](_img_sigfox_dcc/working.gif)
 
 ※LEDの点灯は送信実行を表しており、送信の成功（もしくは失敗）を意味しているわけではありませんので、ご注意ください
@@ -86,15 +88,25 @@ DIPスイッチの設定を確認します。今回は図の通り、すべてOF
 
 SORACOM Harvestで可視化を行います
 
+## 「グループ」について
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTzfyEME7khZ4augfGtk7KkfUwHuZLQJqBx1kLuBqShcmvoJM2Nao9OR93JFr3WDCOmPizW9PxubNtj/pub?w=954&amp;h=605">
+
+SORACOM Air メタデータサービスや、SORACOM Beam等、高度な機能はグループに設定をします。そしてSIMやデバイスをグループに所属させることで、そのグループで有効になっているサービスを使うことができ、また解除することでSIMやデバイスにおける機能をOFFにすることができます。
+
+グループ自体の作成や維持費は無料です。SIMやデバイスがグループに所属しているだけなら原則は無料です。たとえばSORACOM Beam等は、実際の通信が発生したときのみ課金となります。ただし、SORACOM Harvest等のサービスは、実際の利用の有無にかかわらずSIMやデバイスがグループに所属しているだけで課金されるサービスもありますので、ご注意ください。
+
 ### Sigfoxグループを追加する
 
 **Menu** > **Sigfoxグループ** をクリックすると、Sigfoxグループ一覧が表示されます。この画面で **追加** をクリックします
+
+![](_img_sigfox_dcc/menu.png)
 
 ![](_img_sigfox_dcc/add-group0.png)
 
 ダイアログで下記の通り設定した後、 **グループ作成** をクリックします
 
-* グループ名: `sigfox_demo0`
+* グループ名: `sigfox_demo0` (二人一組で行う場合: もう一人の方は `sigfox_demo1` として作成し、今後のグループ名を読み替えてください)
 
 ![](_img_sigfox_dcc/add-group1.png)
 
@@ -129,7 +141,7 @@ Sigfoxグループの中から、 `sigfox_demo0` をクリックします
 
 ![](_img_sigfox_dcc/soracom-console-loragroup-harvest-confirm.png)
 
-### SigfoxデバイスをSigfoxデバイスに所属させる
+### SigfoxデバイスをSigfoxグループに所属させる
 
 **Menu** > **Sigfox デバイス管理** をクリックして、Sigfoxデバイス一覧を表示します
 
