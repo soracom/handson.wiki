@@ -844,8 +844,20 @@ TBD
 
 ## AWS IoT + IAM & Cognito
 
-TBD
+* IAM
+    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess`)
+    * *awsiot-dataaccess* の Access Key ID 発行
+    * *awsiot-dataaccess* へ *AWSIoTDataAccess* ポリシー割り当て
+* Cognito (AWS IoT Monitor を利用する場合のみ)
+    * AWS IoT と同じリージョンに対し ID プール作成
+        * 作成時に *認証されていない ID に対してアクセスを有効にする* を ON にする
+    * IAM に移動、先ほど作成した ID プールに割り当てられている *認証されていないロール* に対して *AWSIoTDataAccess* ポリシーを割り当て
+* AWS IoT
+    * [設定] でカスタムエンドポイントを入手
+    * 特に設定不要だが、CloudWatch Log は ON にしておいた方がトラブルシュートに役立ちます
 
 ## Amazon MQ
 
-TBD
+https://qiita.com/ma2shita/items/bfdd99a5b99c6baaba82
+
+EoT
