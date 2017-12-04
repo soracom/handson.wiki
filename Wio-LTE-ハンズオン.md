@@ -147,11 +147,14 @@ Wio LTE からのシリアルコンソールを読み書きするためのソフ
 Wio LTE を DFU(Device Firmware Upgrade) モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
 1. Terminal.app を起動する
-2. 下記コマンドライン(2行)を実行し Homebrew と libusb をインストールします
+2. 下記コマンドを1行づつを実行し Homebrew と libusb をインストールします
 
 ```
-$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-$ brew install libusb
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+```
+brew install libusb
 ```
 
 ※注意: 本手順を完了するためには [Xcode 最新版](https://itunes.apple.com/jp/app/xcode/id497799835?mt=12) が必要になります。あらかじめご準備ください
