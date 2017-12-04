@@ -154,7 +154,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 $ brew install libusb
 ```
 
-※注意: 本手順を完了するためには [Xcode](https://itunes.apple.com/jp/app/xcode/id497799835?mt=12) が必要になります。あらかじめご準備ください
+※注意: 本手順を完了するためには [Xcode 最新版](https://itunes.apple.com/jp/app/xcode/id497799835?mt=12) が必要になります。あらかじめご準備ください
 
 # ハンズオン
 
