@@ -553,7 +553,7 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
 3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
     * 接続先サービス: *AWS IoT*
-    * 転送先URL: **ハンズオン運営から入手 (awsiot-endpoint)**
+    * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
     * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
     * 送信データ形式: *JSON*
 4. 左上[Menu] > [SIM 管理]
