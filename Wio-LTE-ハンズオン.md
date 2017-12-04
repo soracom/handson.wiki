@@ -712,7 +712,7 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 #define MQTT_SERVER_HOST  "beam.soracom.io"
 #define MQTT_SERVER_PORT  (1883)
 
-#define ID                "handson1203-04"
+#define ID                "h1203-mqtt-01"
 #define OUT_TOPIC         "h1203/04/cloud"
 #define IN_TOPIC          "h1203/04/device"
 
