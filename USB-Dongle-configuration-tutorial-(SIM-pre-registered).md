@@ -4,28 +4,10 @@ Establish 3G connectivity from Raspberry Pi using USB Dongle (MS 2131) with SORA
 # Preparation
 - Raspberry Pi
 - USB Dongle (Huawei MS2131)
-- SORACOM Air SIM for Global (Ready/Active status)
+- SORACOM Air SIM for Global *already inserted for Workshop
 
 
-# Step 1: Insert SORACOM Air SIM to USB Dongle (MS 2131)
-
-Slide the front cover to remove it from your dongle. 
-
-![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideout.png)
-
-Cut SIM Card into Standard SIM. (Please be careful not to cut into the smaller size)
-
-![SIM Card](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/sim_brake_in.png)
-
-Put your SIM card into the card slot (as shown in the image below). 
-
-![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideIn.png)
-
-![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_tutorial_dongle01.jpg)
-
-Replace the front cover and slide it back into place. 
-
-# Step 2: Configure Raspberry Pi for USB Dongle
+# Step 1: Configure Raspberry Pi for USB Dongle
 Log into your Raspberry Pi and install network-manager package
 
 _Tip: If you are not familiar with Linux Command Line. This is a good list of cmd to remember: [Common Linux Command Line](https://www.raspberrypi.org/documentation/linux/usage/commands.md)_
@@ -191,4 +173,28 @@ xxx.xxx.xxx.xxx.in-addr.arpa domain name pointer ec2-xxx-xxx-xxx-xxx.eu-central-
 ```
 If you see the IP is coming from amazonaws.com, you are connected via SORACOM.
 
+<p> </p>
 Congratulations!!
+
+
+
+
+
+
+# Optional Step: How to insert SORACOM Air SIM to USB Dongle (MS 2131)
+
+Slide the front cover to remove it from your dongle. 
+
+![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideout.png)
+
+Cut SIM Card into Standard SIM. (Please be careful not to cut into the smaller size)
+
+![SIM Card](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/sim_brake_in.png)
+
+Put your SIM card into the card slot (as shown in the image below). 
+
+![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/dongle_image_slideIn.png)
+
+![Huawei USB Dongle MS2131](https://github.com/soracom/handson/blob/master/ultrasonic-sensor/image/g_tutorial_dongle01.jpg)
+
+Replace the front cover and slide it back into place. 
