@@ -158,7 +158,7 @@ You are all set now.
 
 
 
-## Optional Step: How to insert SORACOM Air SIM to USB Dongle (MS 2131)
+## Reference: How to insert SORACOM Air SIM to USB Dongle (MS 2131)
 
 Slide the front cover to remove it from your dongle. 
 
