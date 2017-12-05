@@ -149,39 +149,16 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 Notice that new ppp0 routing is now higher priority (order) in the table. 
 The ppp0 interface will be used for any destination IPs.
 
-Please open another terminal to the Pi and run the following script to confirm the Pi is connected via ppp0 interface over SORACOM network:
-
-## Command
-```
-curl ifconfig.io
-```
-
-## Results
-```
-xxx.xxx.xxx.xxx
-```
-look up this IP address:
-
-## Command
-```
-host xxx.xxx.xxx.xxx
-```
-
-## Results
-```
-xxx.xxx.xxx.xxx.in-addr.arpa domain name pointer ec2-xxx-xxx-xxx-xxx.eu-central-1.compute.amazonaws.com.
-```
-If you see the IP is coming from amazonaws.com, you are connected via SORACOM.
+<p> </p>
+You are all set now.
 
 <p> </p>
-Congratulations!!
 
 
 
 
 
-
-# Optional Step: How to insert SORACOM Air SIM to USB Dongle (MS 2131)
+## Optional Step: How to insert SORACOM Air SIM to USB Dongle (MS 2131)
 
 Slide the front cover to remove it from your dongle. 
 
