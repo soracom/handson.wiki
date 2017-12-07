@@ -51,113 +51,11 @@
 
 # 開発環境の準備
 
-Wio LTE を使うためには、開発環境の準備を行います
+Wio LTE を使うためには、開発環境の準備を行います  
+OS 毎に準備がありますので、下記を参照の上開発環境を準備してください
 
-* [Arduino IDE (バージョン1.8.5以上)](#arduino-ide)
-    * [Wio LTE を扱えるようにする定義のインストール](#%E3%83%9C%E3%83%BC%E3%83%89%E5%AE%9A%E7%BE%A9%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
-    * [Wio LTE ライブラリのインストール](#wio-lte-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
-* 依存するソフトウェア
-    * Windows のみ
-        * [WinUSB ドライバ](#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2windows--winusb-%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90)
-        * [Virtual COM Port ドライバ](#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2windows--virtual-com-port-%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90)
-        * [TeraTerm](#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2windows--teraterm)
-    * macOS のみ
-        * [libusb](#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2macos--libusb)
-
-## Arduino IDE
-
-Wio LTE の開発（ソースコード記述、コンパイル、バイナリファイル転送）には、Arduino IDEを利用します。 Arduino のサイトから [Arduino IDE をダウンロード](https://www.arduino.cc/en/main/software)し、表記に従ってインストールしてください
-
-**Windowsの方へ**
-
-Arduino IDE を初めて起動するときにファイアウォールのウィンドウが開くことがあります。この時は「プライベートネットワーク」「パブリックネットワーク」双方にチェックを付けてください
-
-![Arduino IDE ダウンロードの画面](https://dev.soracom.io/img/gs_wio-lte/step1-arduino-ide.png)
-
-## ボード定義のインストール
-
-Wio LTE を Arduino IDE で扱えるようにするための機能を追加します
-
-1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [環境設定]
-    * 下記URLを 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします  `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json`  
-    ※追加の様子:  
-    ![追加の様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/9.png)
-3. Arduino IDE の [ツール] > [ボード] > [ボードマネージャ]
-    * 一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-    ![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
-    ※ `seeed stm32` で検索すると見つけやすいです
-
-上記の手順の動画です
-
-[![Wio LTE のボード定義を Arduino IDE にインストール](http://img.youtube.com/vi/um75WzDJbfo/0.jpg)](http://www.youtube.com/watch?v=um75WzDJbfo)
-
-## Wio LTE ライブラリのインストール
-
-実際のプログラム（Arduino では スケッチと称します）で Wio LTE が使えるようにするライブラリを追加します
-
-1. Arduino IDE を起動する
-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
-    * 一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
-    ※ `wio lte` で検索すると見つけやすいです
-
-上記の手順の動画です
-
-[![Wio LTE ライブラリを Arduino IDE にインストール](http://img.youtube.com/vi/PEVwPkEnXkc/0.jpg)](http://www.youtube.com/watch?v=PEVwPkEnXkc)
-
-## 依存するソフトウェア(Windows) / WinUSB ドライバ
-
-Wio LTE を DFU(Device Firmware Upgrade) モード に切り替えてファイル書き込みを行う際に必要なドライバです
-
-1. [Zadigサイト](http://zadig.akeo.ie/) の Download にある **Zadig 2.3** をクリックして、zadig-2.3.exeをダウンロードします
-2. Wio LTE を DFUモード に切り替えます (切り替え方は後述)
-3. zadig-2.3.exe を起動する
-4. zadig-2.3.exe の [Options] > [List All Devices]
-5. **STM32 BOOTLOADER** を選んだ後、Driver欄の左を *STTub30* 、右を *WinUSB* に変更してから、Replace Driverをクリックします  
-   ![](https://github.com/SeeedJP/WioLTEforArduino/wiki/img/11.png)
-
-デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば成功です
-
-上記の手順の動画です
-
-[![Wio LTE のボード定義を Arduino IDE にインストール](http://img.youtube.com/vi/CS2_AUyjXdA/0.jpg)](http://www.youtube.com/watch?v=CS2_AUyjXdA)
-
-## 依存するソフトウェア(Windows) / Virtual COM Port ドライバ
-
-Wio LTE を通常モードで動作させた際に、Wio LTE にシリアルポートでアクセスするためのドライバです
-
-Virtual COM Port ドライバは [Github: SeeedJP/WioLTEforArduino - InstallVCOMDriver-ja](https://github.com/SeeedJP/WioLTEforArduino/wiki/InstallVCOMDriver-ja) の手順に従ってファイルの入手とインストールを行ってください
-
-上記の手順の動画です
-
-[![Virtual COM Port ドライバ](http://img.youtube.com/vi/RCPpMp2TXZc/0.jpg)](http://www.youtube.com/watch?v=RCPpMp2TXZc)
-
-## 依存するソフトウェア(Windows) / TeraTerm
-
-Wio LTE からのシリアルコンソールを読み書きするためのソフトウェアです
-
-検索エンジンで TeraTerm を探し、ダウンロードとインストールを行ってください
-
-上記手順の動画です
-
-[![TeraTerm のインストール](http://img.youtube.com/vi/cSFl0CDnleI/0.jpg)](http://www.youtube.com/watch?v=cSFl0CDnleI)
-
-## 依存するソフトウェア(macOS) / libusb
-
-Wio LTE を DFU(Device Firmware Upgrade) モード に切り替えてファイル書き込みを行う際に必要なドライバです
-
-1. Terminal.app を起動する
-2. 下記コマンドを1行づつを実行し Homebrew と libusb をインストールします
-
-```
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
-
-```
-brew install libusb
-```
-
-※注意: 本手順を完了するためには [Xcode 最新版](https://itunes.apple.com/jp/app/xcode/id497799835?mt=12) が必要になります。あらかじめご準備ください
+* [Windows 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8)
+* [macOS 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8)
 
 # ハンズオン
 
@@ -189,71 +87,24 @@ Wio LTE と 添付されている microUSB ケーブルで PC と接続してく
 ## Wio LTE の "通常モード" と "DFUモード"
 
 Wio LTE は２つのモードを持っています
+**この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
 
 * 書き込まれたプログラムを実行する「通常モード」
 * プログラムを書き込むことができる「DFUモード」
 
-**この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
+![フロー](https://docs.google.com/drawings/d/e/2PACX-1vQAcnymqWTTneRwnc9EFz21YvrmfCsIuV33yfqf1ODC_LKQR-6762CJDMclRIWC8BfUeDDLpC6KKs-2/pub?w=581&h=253)
 
 これらのモードの切り替えは Wio LTE 上の **RSTボタン** と **BOOTボタン** の組み合わせで行います  
 各ボタンの位置は下記のとおりです（ Wio LTE の表裏にボタンがあるため、横からみた図で確認ください）
 
 ![Wio LTE を横からみた図](https://docs.google.com/drawings/d/e/2PACX-1vRnhRiZC7-jRCqLaxJO6E7Bmq0_8BxornXgP1y6UHdYXhr6iBm_RNoV148oSzJKeHBYXRjYai9msQoz/pub?w=480&h=249)
 
-### 「通常モード」での動作のさせ方
+### Wio LTE の動作モードを変更する・確認する
 
-microUSBをPC等に接続して電源が供給されると Wio LTE は 通常モード で起動します  
-もしくは、起動中の Wio LTE の *RSTボタン* を押すと 通常モード に移行します
+Wio LTE の動作モードの確認の仕方は、環境構築の準備でご確認ください
 
-RSTボタンを利用した通常モードへの移行動画
-
-[![RSTボタンを利用した通常モードへの移行動画](http://img.youtube.com/vi/ytdyl4mCVFc/0.jpg)](http://www.youtube.com/watch?v=ytdyl4mCVFc)
-
-※動画ではmicroUSB接続をしていませんが、実際は接続した状態で行ってください
-
-### 「DFUモード」での動作のさせ方
-
-「通常モード」の Wio LTE に対して、下記操作を行います
-
-1. *BOOTボタン* を押し、 **押し続けてください**
-2. *RSTボタン* を押し、離します
-3. 押し続けていた *BOOTボタン* を離します
-
-DFUモードへの移行動画
-
-[![DFUモードへの移行動画](http://img.youtube.com/vi/5hgTU6tyIJ0/0.jpg)](http://www.youtube.com/watch?v=5hgTU6tyIJ0)
-
-※動画ではmicroUSB接続をしていませんが、実際は接続した状態で行ってください
-
-### 各モードの確認方法(Windows) の場合
-
-**通常モード**
-
-デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
-
-![Windows 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-win.png)
-
-**DFUモード**
-
-デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
-
-![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
-
-### 各モードの確認方法(macOS) の場合
-
-※macOSは表示が自動的に更新されません。Cmd + R 等で再表示するようにしてください
-
-**通常モード**
-
-システム情報の *USB* の一覧に **STM32 Virtual ComPort in FS Mode** が表示されていれば、通常モードで動作しています
-
-![macOS 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-macos.png)
-
-**DFUモード**
-
-システム情報の *USB* の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
-
-![macOS DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-macos.png)
+* [Windows で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
+* [macOS で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 
 ## ステップ 1: LED点灯
 
@@ -264,10 +115,12 @@ Wio LTE ライブラリに付属しているスケッチ例から、内臓のLED
 ![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
-3. Wio LTE を DFUモード にする
-4. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリック
-5. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
+2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
+    * ![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
+3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
+4. Wio LTE を PC を接続して DFUモード にする
+5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
 ```
 can't detach
 DFU end
@@ -277,7 +130,7 @@ DFU end
 Resetting USB to switch back to runtime mode
 DFU end
 ```
-6. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
 ### 確認
 
@@ -285,7 +138,7 @@ DFU end
 
 ![Wio LTE / LedSetRGB](https://dev.soracom.io/img/gs_wio-lte/wio-lte_led.gif)
 
-上記の手順の動画です
+上記の手順の動画です (画面は Windows ですが、 macOS でも同様の手順です)
 
 [![Wio LTE / LedSetRGB](http://img.youtube.com/vi/g9LiH_g-TuE/0.jpg)](http://www.youtube.com/watch?v=g9LiH_g-TuE)
 
@@ -304,12 +157,27 @@ DFU end
 変更後
 
 ```
-#define INTERVAL  (20)
+#define INTERVAL  (10)
 ```
 
 ※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
 
 ### トラブルシュート
+
+**[ファイル] > [スケッチ例] の中に "Wio LTE for Arduino" が表示されない**
+
+* 原因: "ボード" が "Wio Tracker LTE" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
+
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
+
+```
+exit status 1
+ボードArduino/Genuino Unoに対するコンパイル時にエラーが発生しました。
+```
+
+* 原因: "ボード" が "Wio Tracker LTE" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
@@ -318,9 +186,8 @@ No DFU capable USB device available
 DFU end
 ```
 
-* 状態: 書き込みに失敗しています
-    * 原因: Wio LTE が「通常モード」で書き込もうとした
-    * 対策: Wio LTE を「DFU モード」にしてから、再度「マイコンボードに書き込む」を実行してください
+* 原因: Wio LTE が「通常モード」で書き込もうとした
+* 対策: Wio LTE を「DFU モード」にしてから、再度「マイコンボードに書き込む」を実行してください
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
@@ -330,9 +197,21 @@ java.io.IOException: jssc.SerialPortException: ....
     ... 4 more もしくは ... 6 more
 ```
 
-* 状態: 書き込みに失敗しています
-    * 原因: おもに Windows でシリアルモニタ―を表示した後に発生します。シリアルポートの解放に失敗しています
-    * 対策: Arduino IDE 終了＆再度立ち上げてください。また Arduino IDE のシリアルモニターは使わずに TeraTerm を使うことで回避しやすくなります
+* 原因: おもに Windows でシリアルモニタ―を表示した後に発生します。シリアルポートの解放に失敗しています
+* 対策: Arduino IDE 終了＆再度立ち上げてください。また Arduino IDE のシリアルモニターは使わずに TeraTerm を使うことで回避しやすくなります
+
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
+
+```
+dyld: Library not loaded: /opt/local/lib/libusb-1.0.0.dylib
+  Referenced from: /Users/user1/Library/Arduino15/packages/Seeeduino/tools/stm32_dfu_upload_tool/1.0.0/macosx/dfu-util/dfu-util
+  Reason: image not found
+/Users/user1/Library/Arduino15/packages/Seeeduino/tools/stm32_dfu_upload_tool/1.0.0/macosx/dfu_upload: line 5: 15851 Abort trap: 6           $(dirname $0)/dfu-util/dfu-util -d $2 -a $1 -D $3 -s $4 -R
+DFU end
+```
+
+* 原因: macOS で libusb がインストールされていない
+* 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
 
 ## ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
 
@@ -398,10 +277,13 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 ### スケッチを作成する
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
-3. Wio LTE を DFUモード にする
-4. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリックします
-5. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+4. Wio LTE と PC を接続して DFUモード にする
+5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+7. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
 
 通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
 
@@ -472,12 +354,15 @@ Wio LTE の **D38** に取り付けてください
 ### スケッチを作成する
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
     * ステップ2の続きでも構いません
-3. スケッチの7行目の行頭 `//` を取り除きます(アンコメント) (変更例は後述)
-4. Wio LTE を DFUモード にする
-5. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリック
-6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント) (変更例は後述)
+5. Wio LTE と PC を接続して DFUモード にする
+6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+8. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
 
 通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
 
@@ -571,14 +456,17 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 ### スケッチを作成する
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
     * ステップ3 の続きでも構いません
-3. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
+4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
     * すでに変更済みの場合はスキップしてください。変更が必要場合はステップ2を参考にしてください
-4. スケッチの69行目の `harvest.soracom.io` と `8514` の2か所を `funnel.soracom.io` と `23080` へ変更します (変更例は後述)
-5. Wio LTE を DFUモード にする
-6. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリック
-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+5. スケッチの69行目の `harvest.soracom.io` と `8514` の2か所を `funnel.soracom.io` と `23080` へ変更します (変更例は後述)
+6. Wio LTE と PC を接続して DFUモード にする
+7. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+8. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+9. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
 
 通常モードで起動次第 SORACOM Funnel へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
 
@@ -600,14 +488,12 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 ### 確認
 
-AWS IoT 上でのデータ着信は、運営側で行います（ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます）  
-運営側で表示している AWS IoT のデータモニターツールに表示されます
+AWS IoT 上でのデータ着信は、運営側で行います  
+Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます
+
+正しく送信されていれば、運営側で表示している AWS IoT のデータモニターツールに表示されます
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
-
-#### 運営の方へ
-
-[AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) を使ったり、AWS IoT 管理画面のテストツールを使ってください
 
 ### トラブルシュート
 
@@ -623,20 +509,6 @@ AWS IoT 上でのデータ着信は、運営側で行います（ Wio LTE に挿
 
 * 原因: SORACOM Funnel が ON なグループに SIM が所属していない
     * 対策: SIM を SIM グループへ所属させるようにしてください
-
-#### 運営側の方へ
-
-* IAM 確認
-    * IAM アカウントに紐づいている Access Key ID
-    * IAM アカウントへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
-* AWS IoT 確認
-    * カスタムエンドポイント (リージョン違い等)
-    * トピック名
-* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) 使用時の確認
-    * Cognito と AWS IoT のリージョン
-    * ID プールの ID
-    * 認証されていないロールへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
-    * トピック名
 
 ## ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
 
@@ -681,16 +553,19 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 ### スケッチを作成する
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
-3. スケッチを下記の通りに変更します (変更例は後述)
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
+4. スケッチを下記の通りに変更します (変更例は後述)
     * 10行目: `hostname` を `beam.soracom.io` に変更
     * 13行目: `WioLTE` を **ハンズオン運営から入手した値 (mqtt-iid)** に変更
     * 14行目: `outTopic` を **ハンズオン運営から入手した値 (mqtt-pub-topic)** に変更
     * 15行目: `inTopic` を **ハンズオン運営から入手した値 (mqtt-sub-topic)** に変更
     * 17行目: `60000` を `5000` に変更
-4. Wio LTE を DFUモード にする
-5. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリック
-6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+5. Wio LTE を PC を接続して DFUモード にする
+6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+8. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
 
 通常モードで起動次第 SORACOM Beam へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
 
@@ -761,9 +636,8 @@ exit status 1
 ボードWio Tracker LTEに対するコンパイル時にエラーが発生しました。
 ```
 
-* 状態: 書き込みに失敗しています
-    * 原因: *PubSubClient* ライブラリが不足しています
-    * 対策: ステップ5 の本文を読み *PubSubClient* をインストールした後、再度書き込みを行ってください
+* 原因: *PubSubClient* ライブラリが不足しています
+* 対策: ステップ5 の本文を読み *PubSubClient* をインストールした後、再度書き込みを行ってください
 
 **(シリアルモニタ―で) `### Connecting to "soracom.io".` で止まってしまう**
 
@@ -775,14 +649,6 @@ exit status 1
 * 対策: 下記を実施してみてください
     1. (Wio LTE の電源が入ったままで) SORACOM Webコンソール上で、当該の SIM のセッションを切断
     2. Wio LTE を再起動 (RST ボタンなど)
-
-#### 運営側の方へ
-
-* Amazon MQ 確認
-    * エンドポイントアドレス
-    * ブローカに割り当てられた セキュリティグループの allow ポート番号
-    * ブローカ上のユーザ名/パスワード
-        * 変更時におけるブローカーの再起動
 
 ## おわりに
 
@@ -826,10 +692,12 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 作業としては「空っぽのスケッチ」を書き込むことで、初期化できます
 
 1. Arduino IDE を起動する
-2. Arduino IDE の [ファイル] > [新規ファイル]
-3. Wio LTE を DFUモード にする
-4. 新しく開いたウィンドウの 丸印に→ アイコン(マイコンボードに書き込む) をクリック
-5. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+3. Arduino IDE の [ファイル] > [新規ファイル]
+4. Wio LTE を PC を接続して DFUモード にする
+5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
 #### SIM の取り出し
 
@@ -862,5 +730,54 @@ TBD
 ## Amazon MQ
 
 https://qiita.com/ma2shita/items/bfdd99a5b99c6baaba82
+
+# 運営の方へ
+
+これらを準備
+
+* aws-accesskey-id
+* aws-secret-accesskey-id
+* endpoint-url
+* amazonmq-host
+* amazonmq-port
+* amazonmq-username
+* amazonmq-password
+* mqtt-iid
+* mqtt-pub-topic
+* mqtt-sub-topic
+* ws-host
+* ws-port
+* ws-username
+* ws-password
+* ws-sub-topic
+* ws-pub-topic
+
+## ステップ4
+
+[AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) を使ったり、AWS IoT 管理画面のテストツールを使ってください
+
+### トラブルシュート
+
+* IAM 確認
+    * IAM アカウントに紐づいている Access Key ID
+    * IAM アカウントへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
+* AWS IoT 確認
+    * カスタムエンドポイント (リージョン違い等)
+    * トピック名
+* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) 使用時の確認
+    * Cognito と AWS IoT のリージョン
+    * ID プールの ID
+    * 認証されていないロールへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
+    * トピック名
+
+## ステップ5
+
+### トラブルシュート
+
+* Amazon MQ 確認
+    * エンドポイントアドレス
+    * ブローカに割り当てられた セキュリティグループの allow ポート番号
+    * ブローカ上のユーザ名/パスワード
+        * 変更時におけるブローカーの再起動
 
 EoT
