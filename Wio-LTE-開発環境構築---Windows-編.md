@@ -35,6 +35,8 @@ Wio LTE は２つのモードを持っています
 * 書き込まれたプログラムを実行する「通常モード」
 * プログラムを書き込むことができる「DFUモード」 (DFU = Device Firmware Upgrade)
 
+![フロー](https://docs.google.com/drawings/d/e/2PACX-1vQAcnymqWTTneRwnc9EFz21YvrmfCsIuV33yfqf1ODC_LKQR-6762CJDMclRIWC8BfUeDDLpC6KKs-2/pub?w=581&h=253)
+## 
 **この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
 
 これらのモードの切り替えは Wio LTE 上の **RSTボタン** と **BOOTボタン** の組み合わせで行います  
