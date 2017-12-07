@@ -150,7 +150,8 @@ Wio LTE を Arduino IDE で扱えるようにするための機能を追加し�
     * 初めて起動するときにファイアウォールのウィンドウが開くことがあります  
       この時は「プライベートネットワーク」「パブリックネットワーク」双方にチェックを付けてください
 2. Arduino IDE の [ファイル] > [環境設定]
-    * 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします  `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json`  
+    * 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします  
+    `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json`  
     ※追加の様子:  
     ![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
 3. Arduino IDE の [ツール] > [ボード] > [ボードマネージャ]
