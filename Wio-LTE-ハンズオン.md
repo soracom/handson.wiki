@@ -114,22 +114,24 @@ Wio LTE ライブラリに付属しているスケッチ例から、内蔵のLED
 
 ![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
 
-## 1. Arduino IDE を起動する
+## スケッチを作成する
+
+### 1. Arduino IDE を起動する
 
 * Windowsの場合: スタートメニュー等から **Arduino** を起動します
 * macOSの場合: アプリケーションフォルダ等の中から **Arduino** を起動します
 
-## 2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
+### 2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
 
-## 3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
+### 3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
 
-## 4. Wio LTE を PC を接続して DFUモード にする
+### 4. Wio LTE を PC を接続して DFUモード にする
 
-## 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+### 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 
-## 6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
+### 6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
 
 ```
 DFU end
@@ -141,9 +143,9 @@ Resetting USB to switch back to runtime mode
 DFU end
 ```
 
-## 7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+### 7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-## 8. 確認
+### 8. 確認
 
 下図のように Wio LTE 内臓のLEDがカラフルに光ります  
 止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
@@ -154,7 +156,7 @@ DFU end
 
 [![Wio LTE / LedSetRGB](http://img.youtube.com/vi/g9LiH_g-TuE/0.jpg)](http://www.youtube.com/watch?v=g9LiH_g-TuE)
 
-## 9. やってみよう (LEDの変更周期)
+### 9. やってみよう (LEDの変更周期)
 
 スケッチ※を編集して LED の色が変わる周期を変えてみましょう  
 ※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
@@ -175,7 +177,7 @@ DFU end
 
 スケッチを変更したら、先ほどの 4 ～ 8 の手順を行って、LEDの発行色の周期が変わっていることを確認してみてください
 
-### うまく動かなかったら（トラブルシュート）
+## うまく動かなかったら（トラブルシュート）
 
 **[ファイル] > [スケッチ例] の中に "Wio LTE for Arduino" が表示されない**
 
@@ -226,7 +228,7 @@ DFU end
 * 原因: macOS で libusb がインストールされていない
 * 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
 
-## 【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
+# 【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
 
 Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
@@ -234,7 +236,7 @@ Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
 ![ステップ2 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQYbHwh3ec7Bfl7o8Hj3a6FvmnHJWfbeahOi0wsUn_BzhhC_-mX-sHmEV85-vFEdd5m6HQRAvh_lyrW/pub?w=371&h=247)
 
-### Wio LTE にアンテナを取り付ける
+## 1. Wio LTE にアンテナを取り付ける
 
 **※Wio LTE に microUSB ケーブルが付いていない状態で行ってください**
 
@@ -244,7 +246,7 @@ Wio LTE に 添付されているアンテナ2本を取り付けます
 
 ※アンテナは必ず2本取り付けてください
 
-### Wio LTE に SIM を取り付ける
+## 2. Wio LTE に SIM を取り付ける
 
 **※Wio LTE に microUSB ケーブルが付いていない状態で行ってください**
 
@@ -256,40 +258,48 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ![SIM が入っているかを確認](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert3.jpg)
 
-### SORACOM Harvest の設定をする
+## 3. SORACOM Harvest の設定をする
 
-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
-    * [追加] で、SIMグループを作成します (グループ名 `harvest` もしくは任意でかまいません)
-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Harvest の設定を ON にする
-3. 左上[Menu] > [SIM 管理]
-    * Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
-    * 先ほど作成した SIMグループ に所属させる
-
-以下、画面で解説します
+### 3-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
 ![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
-
 ![soracom-menu-sim-group](https://docs.google.com/drawings/d/e/2PACX-1vTqI-f2K8n-TuUvVEGPnmDcFxG2f87so3Qfe5K11sn0pXG8Q4v2lJX0UT9tjlH7sDQRb1FC7aFfckjb/pub?w=353&h=290)
+
+### 3-2. [追加] で、SIMグループを作成します (グループ名 `harvest` もしくは任意でかまいません)
 
 ![soracom-menu-sim-group-create](https://docs.google.com/drawings/d/e/2PACX-1vQ-wJ7Ixk-BQDtxXweBkhl-deBJzh3behOo_rQNNxm3gO73sKHEV_RvqO7cWrSKJT0AZltPaF_K0qPf/pub?w=381&h=315)
 
 ![soracom-menu-sim-group-create-dialog](https://docs.google.com/drawings/d/e/2PACX-1vRjDUj0AzCWEBNyy9GTqWf6jPANTk4WIEZcarMaYd9GhbM-_2AhBru9WglGRplqo0jUroC9rIq82G8h/pub?w=631&h=306)
 
+### 3-3. 先ほど作成した SIMグループ をクリックし、 SORACOM Harvest の設定を ON にして保存をクリック
+
 ![soracom-menu-sim-group-list](https://docs.google.com/drawings/d/e/2PACX-1vTpWazZ3_xwnViyK1XJXVo3Aa8BeqhLsdeE4v1SHsUNUhKQw-mS15ZovR4kEzNfhJZw2PYdGEcLB9Fr/pub?w=316&h=334)
 
 ![soracom-harvest-on](https://docs.google.com/drawings/d/e/2PACX-1vRjSkL7huwCXXSSknkDnuVbPqYSo9a-rJ0PInLFa-mmgBx1fhhHdVu339RbtSuAuhY2bcFlyMxsGWs1/pub?w=504&h=685)
 
+### 3-4. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM 管理]
+
 ![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-sim-mgr](https://docs.google.com/drawings/d/e/2PACX-1vTUi6LN6Hsctv4KdaZj8uOUFg_ZyROx73f1TzFq41KIlRzjUmE_bc2NR5UnS8cn15TD_S2s8FA-DHzA/pub?w=353&h=290)
+
+### 3-5. Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
 
 ![soracom-select-sim](https://docs.google.com/drawings/d/e/2PACX-1vQpULGXvkk5htY266aDd2iWJueVphdm8DFRVy_BF5JnWnZfBBLF19U42ni5lU6VxN5ucmwqKHx4ACjg/pub?w=526&h=489)
 
+### 3-6. 先ほど作成した SIMグループ に所属させる
+
 ![sim-group-select](https://docs.google.com/drawings/d/e/2PACX-1vR1DJQnKw0NVvv83qxiTiDkh0AYfF6u8g3En7EDQtt2M2OjCRzl_tmlB-02cyiLBHLwWHjpOshFKTAA/pub?w=643&h=334)
+
+以上で SORACOM Web コンソール上での作業は終了です
+
+下記のように Wio LTE に取り付けている SIM の "グループ" が、先ほど作った SIM グループ名になっていれば成功です
 
 ![sim-list](https://docs.google.com/drawings/d/e/2PACX-1vSjr7j-ld8piy6POBYX1r8Ib2nW1DLjwanI1bqDXS0VsWh6SFK8RXvfDop5X0hzg2Auq2aSvdH8eDPm/pub?w=520&h=464)
 
-### スケッチを作成する
+## 4. スケッチを作成する
 
-1. Arduino IDE を起動する
+### 1. Arduino IDE を起動する
+
 2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
     * なっていなければ一覧から "Wio Tracker LTE" を選んでください
 3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
