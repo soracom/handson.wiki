@@ -10,9 +10,9 @@
         * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限がかかっていない事
 * Wio LTE (本体、 電源兼シリアルコンソール用microUSBケーブル) / 1式
 
-# Wio LTE 基礎知識
+# Wio LTE 基礎
 
-## Wio LTE の電源ON/OFFの方法
+## 《知識》Wio LTE の電源ON/OFFの方法
 
 Wio LTE には電源スイッチがありませんので、下記作業で ON / OFF してください
 
@@ -28,7 +28,7 @@ microUSB ケーブルを抜きます。いきなり抜いて OK です
 
 ※シャットダウン処理は存在しません
 
-## Wio LTE の "通常モード" と "DFUモード"
+## 【作業】Wio LTE の "通常モード" と "DFUモード"
 
 Wio LTE は２つのモードを持っています  
 **この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
@@ -37,7 +37,7 @@ Wio LTE は２つのモードを持っています
 * プログラムを書き込むことができる「DFUモード」 (DFU = Device Firmware Upgrade)
 
 ![フロー](https://docs.google.com/drawings/d/e/2PACX-1vQAcnymqWTTneRwnc9EFz21YvrmfCsIuV33yfqf1ODC_LKQR-6762CJDMclRIWC8BfUeDDLpC6KKs-2/pub?w=581&h=253)
-## 
+
 
 これらのモードの切り替えは Wio LTE 上の **RSTボタン** と **BOOTボタン** の組み合わせで行います  
 各ボタンの位置は下記のとおりです（ Wio LTE の表裏にボタンがあるため、横からみた図で確認ください）
@@ -59,7 +59,7 @@ RSTボタンを利用した通常モードへの移行
 
 後述する「Virtual COM Port ドライバ」がインストールされていれば、デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
 
-「不明なデバイス」等になっている場合は「Virtual COM Port ドライバ」をインストールしてください
+「不明なデバイス」等になっている場合は、このページの後半で解説している「Virtual COM Port ドライバ」をインストールしてください
 
 ![Windows 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-win.png)
 
@@ -93,7 +93,7 @@ Wio LTE を使うためには、開発環境の準備を行います
     * Wio LTE を扱えるようにする定義のインストール
     * Wio LTE ライブラリのインストール
 
-## Virtual COM Port ドライバ
+## 1. Virtual COM Port ドライバ
 
 Wio LTE を通常モードで動作させた際に、Wio LTE にシリアルポートでアクセスするためのドライバです
 
@@ -106,75 +106,89 @@ Wio LTE を PC と接続してみてください
 
 ![Windows 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-win.png)
 
-## WinUSB ドライバ
+## 2. WinUSB ドライバ
 
 Wio LTE を DFU モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
-1. [Zadigサイト](http://zadig.akeo.ie/) の Download にある **Zadig 2.3** をクリックして、zadig-2.3.exeをダウンロードします
-2. Wio LTE を DFUモード に切り替えます
-3. zadig-2.3.exe を起動する
-4. zadig-2.3.exe の [Options] > [List All Devices]
-5. **STM32 BOOTLOADER** を選んだ後、Driver欄の左を *STTub30* 、右を *WinUSB* に変更してから、Replace Driverをクリックします  
-   ![](https://github.com/SeeedJP/WioLTEforArduino/wiki/img/11.png)
+### 2-1. [Zadigサイト](http://zadig.akeo.ie/) の Download にある **Zadig 2.3** をクリックして、zadig-2.3.exeをダウンロードします
 
-デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば成功です
+### 2-2. Wio LTE を DFUモード に切り替えます
 
-上記の手順の動画です
+DFUモードへの切り替え方は、このページの前半で確認してください
 
-[![Wio LTE のボード定義を Arduino IDE にインストール](http://img.youtube.com/vi/CS2_AUyjXdA/0.jpg)](http://www.youtube.com/watch?v=CS2_AUyjXdA)
+### 2-3. zadig-2.3.exe を起動する
 
-## TeraTerm
+### 2-4. zadig-2.3.exe の [Options] > [List All Devices]
+
+### 2-5. **STM32 BOOTLOADER** を選んだ後、Driver欄の左を *STTub30* 、右を *WinUSB* に変更してから、Replace Driverをクリックします  
+
+![](https://github.com/SeeedJP/WioLTEforArduino/wiki/img/11.png)
+
+### 2-6. デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば成功です
+
+![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
+
+## 3. TeraTerm
 
 Wio LTE からのシリアルコンソールを読み書きするためのソフトウェアです  
 ※Wio LTE 開発の際、Arduino IDE 標準搭載のシリアルモニターは動作が不安定になることがあるため、TeraTermを利用するようにしてください
 
 検索エンジンで TeraTerm を探し、ダウンロードとインストールを行ってください
 
-上記手順の動画です
-
-[![TeraTerm のインストール](http://img.youtube.com/vi/cSFl0CDnleI/0.jpg)](http://www.youtube.com/watch?v=cSFl0CDnleI)
-
-## Arduino IDE
+## 4. Arduino IDE
 
 Wio LTE の開発（ソースコード記述、コンパイル、バイナリファイル転送）には、Arduino IDEを利用します。 Arduino のサイトから [Arduino IDE をダウンロード](https://www.arduino.cc/en/main/software)し、表記に従ってインストールしてください
+
+### 4-1. ダウンロード
 
 ![Arduino IDE ダウンロードの画面](https://dev.soracom.io/img/gs_wio-lte/step1-arduino-ide.png)
 
 ![arduino-ide-download-justdownload](https://docs.google.com/drawings/d/e/2PACX-1vSxk2FHGBqwe5MmiLxMCaJsXfruEOcZH8I_evvvE6jOiuXOKvs2o9Sj7WvG5i7n_-dK8nhZcpd6stgp/pub?w=745&h=472)
 
-## ボード定義のインストール
+### 4-2. インストール
+
+* ダウンロードした EXE ファイルをダブルクリックしてセットアップを開始してください
+
+※スタートメニュー内の **Arduino** が「Arduino IDE」です。これをダブルクリックで Arduino IDE を起動することになります
+
+## 5. ボード定義のインストール
 
 Wio LTE を Arduino IDE で扱えるようにするための機能を追加します
 
-1. Arduino IDE を起動する
-    * 初めて起動するときにファイアウォールのウィンドウが開くことがあります  
-      この時は「プライベートネットワーク」「パブリックネットワーク」双方にチェックを付けてください
-2. Arduino IDE の [ファイル] > [環境設定]
-    * 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします  
-    `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json`  
-    ※追加の様子:  
-    ![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
-3. Arduino IDE の [ツール] > [ボード] > [ボードマネージャ]
-    * 一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-    ![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
-    ※ `seeed stm32` で検索すると見つけやすいです
+### 5-1. Arduino IDE を起動する
 
-上記の手順の動画です
+スタートメニュー内の **Arduino** をダブルクリックします
 
-[![Wio LTE のボード定義を Arduino IDE にインストール](http://img.youtube.com/vi/um75WzDJbfo/0.jpg)](http://www.youtube.com/watch?v=um75WzDJbfo)
+### 5-2. メニューの [Arduino] > [Preferences...]  
 
-## Wio LTE ライブラリのインストール
+![Preferences](http://drive.google.com/uc?export=view&id=14ohj6_a8k-ENlQKHelaalB_iid-W4Zg3)
+
+下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします
+
+```
+https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json
+```
+
+![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
+
+### 5-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
+
+一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
+※ `seeed stm32` で検索すると見つけやすいです
+
+![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
+
+## 6. Wio LTE ライブラリのインストール
 
 実際のプログラム（Arduino では スケッチと称します）で Wio LTE が使えるようにするライブラリを追加します
 
-1. Arduino IDE を起動する
-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
-    * 一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
-    ※ `wio lte` で検索すると見つけやすいです
+### 6-1. Arduino IDE を起動する
 
-上記の手順の動画です
+### 6-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
 
-[![Wio LTE ライブラリを Arduino IDE にインストール](http://img.youtube.com/vi/PEVwPkEnXkc/0.jpg)](http://www.youtube.com/watch?v=PEVwPkEnXkc)
+一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
+※ `wio lte` で検索すると見つけやすいです
 
-以上で環境構築は終了です  
+## 以上で環境構築は終了です  
+
 [Wio LTE ハンズオン](https://github.com/soracom/handson/wiki/Wio-LTE-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にお進みください
