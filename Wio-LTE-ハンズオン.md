@@ -31,7 +31,7 @@
     * Wi-Fi 接続可能
     * USB Type-A ポートが最低1つ以上あり、利用可能なこと
         * 電力供給が1A以上であること (USB 3.0対応していれば概ね安心です)
-    * OS: macOS(10.12 Sierra もしくは 10.13 High Sierra) もしくは Windows(8 もしくは 10)
+    * OS: macOS(10.11 El Capitan 以上) もしくは Windows(8.1 以上)
     * ブラウザ: Google Chrome
     * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限がかかっていない事
 * 有効なSORACOMアカウント / 1つ
