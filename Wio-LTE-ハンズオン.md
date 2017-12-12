@@ -7,10 +7,10 @@
 ## 手順
 
 * [開発環境の準備](#%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%81%AE%E6%BA%96%E5%82%99)
-* [ハンズオン](#%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)
-    * [Wio LTE ハードウェア解説](#wio-lte-%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E8%A7%A3%E8%AA%AC)
-    * [Wio LTE と 添付されている microUSB ケーブルで PC と接続](#wio-lte-%E3%81%A8-%E6%B7%BB%E4%BB%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B-microusb-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7-pc-%E3%81%A8%E6%8E%A5%E7%B6%9A)
-    * [Wio LTE の "通常モード" と "DFUモード"](#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
+* ハンズオン
+    * [Wio LTE ハードウェア解説](#%E7%9F%A5%E8%AD%98wio-lte-%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E8%A7%A3%E8%AA%AC)
+    * [Wio LTE と 添付されている microUSB ケーブルで PC と接続](#%E4%BD%9C%E6%A5%ADwio-lte-%E3%81%A8-%E6%B7%BB%E4%BB%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B-microusb-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7-pc-%E3%81%A8%E6%8E%A5%E7%B6%9A)
+    * [Wio LTE の "通常モード" と "DFUモード"](#%E7%9F%A5%E8%AD%98wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
     * [ステップ 1: LED点灯](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-led%E7%82%B9%E7%81%AF)
     * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E7%A8%BC%E5%83%8D%E6%99%82%E9%96%93%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
     * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
@@ -66,11 +66,11 @@ Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載�
 
 ![Wio LTE](https://soracom.jp/img/products_wio_lte.png)
 
-### 《知識》USB 電源・アンテナ・ Grove コネクタピンの番号
+### USB 電源・アンテナ・ Grove コネクタピンの番号
 
 ![Wio LTE 本体](https://docs.google.com/drawings/d/e/2PACX-1vSgTN46GBaOzqnnmg6tzc7S6UOvzefQhewbGrrRYCrn4RKz1_MMO77zPoCFisCRjztfmHYuac9VIQmN/pub?w=639&h=299)
 
-### 《知識》Grove IoT スターターキット for SORACOM
+### Grove IoT スターターキット for SORACOM
 
 「Grove IoT スターターキット for SORACOM」は、 Wio LTE 本体に加え、７つのセンサーと SORACOM Air SIM (日本向け) と SORACOM クーポンが一つにパッケージされたキットです
 
@@ -99,7 +99,7 @@ Wio LTE は２つのモードを持っています
 
 ![Wio LTE を横からみた図](https://docs.google.com/drawings/d/e/2PACX-1vRnhRiZC7-jRCqLaxJO6E7Bmq0_8BxornXgP1y6UHdYXhr6iBm_RNoV148oSzJKeHBYXRjYai9msQoz/pub?w=480&h=249)
 
-### 【作業】Wio LTE の動作モードを変更する・確認する
+### Wio LTE の動作モードを変更する・確認する
 
 Wio LTE の動作モードの確認の仕方は、環境構築の準備でご確認ください
 
