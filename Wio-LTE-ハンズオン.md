@@ -114,24 +114,24 @@ Wio LTE ライブラリに付属しているスケッチ例から、内蔵のLED
 
 ![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
 
-## スケッチを作成する
+## 1. スケッチを作成する
 
-### 1. Arduino IDE を起動する
+### 1-1. Arduino IDE を起動する
 
 * Windowsの場合: スタートメニュー等から **Arduino** を起動します
 * macOSの場合: アプリケーションフォルダ等の中から **Arduino** を起動します
 
-### 2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
+### 1-2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
 
-### 3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
+### 1-3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
 
-### 4. Wio LTE を PC を接続して DFUモード にする
+### 1-4. Wio LTE を PC を接続して DFUモード にする
 
-### 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+### 1-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 
-### 6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
+### 1-6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
 
 ```
 DFU end
@@ -143,9 +143,9 @@ Resetting USB to switch back to runtime mode
 DFU end
 ```
 
-### 7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+### 1-7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-### 8. 確認
+## 2. 確認
 
 下図のように Wio LTE 内臓のLEDがカラフルに光ります  
 
@@ -155,7 +155,7 @@ DFU end
 
 [![Wio LTE / LedSetRGB](http://img.youtube.com/vi/g9LiH_g-TuE/0.jpg)](http://www.youtube.com/watch?v=g9LiH_g-TuE)
 
-### 9. やってみよう (LEDの変更周期)
+## 3. やってみよう (LEDの変更周期)
 
 スケッチ※を編集して LED の色が変わる周期を変えてみましょう  
 ※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
@@ -176,7 +176,7 @@ DFU end
 
 スケッチを変更したら、先ほどの 4 ～ 8 の手順を行って、LEDの発行色の周期が変わっていることを確認してみてください
 
-## 10. Wio LTE の動作を止める
+## 4. Wio LTE の動作を止める
 
 止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
