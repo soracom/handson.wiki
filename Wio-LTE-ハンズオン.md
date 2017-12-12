@@ -340,7 +340,7 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 スケッチを編集して稼働時間の送信間隔を変えてみましょう
 
-スケッチ4行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 60000 (= 60秒) から変更し、マイコンボードに書き込んでみましょう
+    スケッチ4行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 60000 (= 60秒) から変更し、マイコンボードに書き込んでみましょう
 
 ```
 #define INTERVAL  (60000)
@@ -349,10 +349,8 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 ↓
 
 ```
-#define INTERVAL  (5000) /* 5 sec */
+#define INTERVAL  (5000)
 ```
-
-※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
 
 ## 7. Wio LTE の動作を止める
 
@@ -401,7 +399,7 @@ Wio LTE の **D38** に取り付けてください
 
 ※上記の通り新規に始めても、ステップ2の続きから始めても構いません
 
-## 2-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
+### 2-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
 
 変更前
 
@@ -417,7 +415,7 @@ Wio LTE の **D38** に取り付けてください
 
 ### 2-5. Wio LTE と PC を接続して DFUモード にする
 
-## 2-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+### 2-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 
 ### 2-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
@@ -425,14 +423,14 @@ Wio LTE の **D38** に取り付けてください
 
 ※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
 
-### 2-8. 確認
+## 3. 確認
 
 SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようになります  
 ※SORACOM Harvest の操作方法は ステップ2 で確認してください
 
 ![harvest-all-plot](https://docs.google.com/drawings/d/e/2PACX-1vSwebGsd_kOHhagej9sCP5WEVVYZt45KKKa_vgd343pLYyIMj95sFvdMtDtDSe3eixfDjJBizt3wlS5/pub?w=674&h=333)
 
-## 3. Wio LTE の動作を止める
+## 4. Wio LTE の動作を止める
 
 止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
