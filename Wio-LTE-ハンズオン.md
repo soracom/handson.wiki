@@ -148,7 +148,6 @@ DFU end
 ### 8. 確認
 
 下図のように Wio LTE 内臓のLEDがカラフルに光ります  
-止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
 ![Wio LTE / LedSetRGB](https://dev.soracom.io/img/gs_wio-lte/wio-lte_led.gif)
 
@@ -176,6 +175,10 @@ DFU end
 ```
 
 スケッチを変更したら、先ほどの 4 ～ 8 の手順を行って、LEDの発行色の周期が変わっていることを確認してみてください
+
+## 10. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
 ## うまく動かなかったら（トラブルシュート）
 
@@ -323,7 +326,6 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 ![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
 ![soracom-sim-mgr](https://docs.google.com/drawings/d/e/2PACX-1vTUi6LN6Hsctv4KdaZj8uOUFg_ZyROx73f1TzFq41KIlRzjUmE_bc2NR5UnS8cn15TD_S2s8FA-DHzA/pub?w=353&h=290)
 
-
 ### 5-2. Wio LTE に取り付けている SIM を SORACOM Webコンソール上で選択し [操作] > [データを確認]
 
 ![harvest-view](https://docs.google.com/drawings/d/e/2PACX-1vRGN09AF9n0GafAg8Ut9s8QYAmEd4h5Oj4fTYUQjqKEFXCj_aIRjyS3u5zpim0eqtnnh-csIl6sAHaU/pub?w=526&h=489)
@@ -352,7 +354,11 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
 
-### トラブルシュート
+## 7. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
 
 データが表示されない場合は、下記を確認してください
 
@@ -365,7 +371,7 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ※注意: Windows の Arduino IDE のシリアルモニタは、 Wio LTE 開発においては動作が不安定になることがあるため、Windows の方は TeraTerm を使用してください
 
-## ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
+# ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
 
 デジタル温湿度センサーのデータを SORACOM Harvest で可視化してみましょう
 
@@ -373,9 +379,9 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ![ステップ3 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vSWZW16P0NALgTq2O1w1MuAhlK_NagFV-HwU8NNa4Sui1mxDXUdK6Y4TSRfzrAgqDhd5IXPWTvgZjpG/pub?w=615&h=247)
 
-### Wio LTE にデジタル温湿度センサーを取り付ける
+## 1. Wio LTE にデジタル温湿度センサーを取り付ける
 
-**※Wio LTE に microUSB ケーブルが付いていない状態で行ってください**
+**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
 Grove デジタル温湿度センサーを Wio LTE に取り付けます
 
@@ -383,24 +389,19 @@ Wio LTE の **D38** に取り付けてください
 
 ![Wio LTE にデジタル温湿度センサーを取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vTZiJ7ep0q7IR2KoNJPnvHcTA_JMGEWTn5qwrlp8AC2YLAtETPRAGXss98LMKm061OlM76hDasUyIoS/pub?w=640&h=480)
 
-### スケッチを作成する
+## 2. スケッチを作成する
 
-1. Arduino IDE を起動する
-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
-    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
-    * ステップ2の続きでも構いません
-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント) (変更例は後述)
-5. Wio LTE と PC を接続して DFUモード にする
-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
-8. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
+### 2-1. Arduino IDE を起動する
 
-通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
+### 2-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
 
-※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
 
-**スケッチ7行目の変更例**
+### 2-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+
+※上記の通り新規に始めても、ステップ2の続きから始めても構いません
+
+## 2-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
 
 変更前
 
@@ -414,24 +415,41 @@ Wio LTE の **D38** に取り付けてください
 #define SENSOR_PIN    (WIOLTE_D38)
 ```
 
-### 確認
+### 2-5. Wio LTE と PC を接続して DFUモード にする
+
+## 2-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 2-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
+
+※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+
+### 2-8. 確認
 
 SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようになります  
-※SORACOM Harvest の操作は ステップ2 で確認してください
+※SORACOM Harvest の操作方法は ステップ2 で確認してください
 
 ![harvest-all-plot](https://docs.google.com/drawings/d/e/2PACX-1vSwebGsd_kOHhagej9sCP5WEVVYZt45KKKa_vgd343pLYyIMj95sFvdMtDtDSe3eixfDjJBizt3wlS5/pub?w=674&h=333)
 
-### トラブルシュート
+## 3. Wio LTE の動作を止める
 
-先に行った稼働時間表示が原因で、データのY軸が大きすぎて表示されない場合があります
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
-その場合は画面上で
+## うまく動かなかったら（トラブルシュート）
 
-* 凡例をクリックすることで当該のデータを非表示できる機能
-* 他の形式で表示する機能
-* 最大値/最小値の設定ができる機能
+**Wio LTE を通常モードで動かして1分経ってもデータが表示されない**
 
-これらを使ってみてください
+* 原因: セルラー通信に失敗している
+* 対策: RST ボタンを押して Wio LTE を再起動してください
+
+**SORACOM Harvest でデータ表示がされない**
+
+* 原因: ステップ2 で行った稼働時間のデータが原因で、データのY軸が大きすぎて表示されない場合があります
+* 対策: SORACOM Harvest 上で下記操作を行ってください
+    - 凡例をクリックすることで当該のデータを非表示できる機能
+    - 他の形式で表示する機能
+    - 最大値/最小値の設定ができる機能
 
 ![harvest-exclude-plot](https://docs.google.com/drawings/d/e/2PACX-1vRa8wgI9GtmrCNPLiKhwF6o-tkCTg4QBC3xUBY_nxK3urV4B0r0b5yEsSLWjIy88tJJKAwCQYJVcvGm/pub?w=634&h=300)
 
