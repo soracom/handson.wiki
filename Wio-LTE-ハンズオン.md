@@ -12,9 +12,9 @@
     * [Wio LTE と 添付されている microUSB ケーブルで PC と接続](#%E4%BD%9C%E6%A5%ADwio-lte-%E3%81%A8-%E6%B7%BB%E4%BB%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B-microusb-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7-pc-%E3%81%A8%E6%8E%A5%E7%B6%9A)
     * [Wio LTE の "通常モード" と "DFUモード"](#%E7%9F%A5%E8%AD%98wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
     * [ステップ 1: LED点灯](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-led%E7%82%B9%E7%81%AF)
-    * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E7%A8%BC%E5%83%8D%E6%99%82%E9%96%93%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
-    * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
-    * [ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-funnel-%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6-aws-iot-%E3%81%B8%E8%BB%A2%E9%80%81)
+    * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E7%A8%BC%E5%83%8D%E6%99%82%E9%96%93%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
+    * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
+    * [ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-funnel-%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6-aws-iot-%E3%81%B8%E8%BB%A2%E9%80%81)
     * [ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信](#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-5-soracom-beam-%E3%81%A8-amazon-mq-%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F-mqtt-pubsub-%E5%8F%8C%E6%96%B9%E5%90%91%E9%80%9A%E4%BF%A1)
     * [おわりに](#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB)
 
@@ -576,7 +576,7 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 * 原因: SORACOM Funnel が ON なグループに SIM が所属していない
     * 対策: SIM を SIM グループへ所属させるようにしてください
 
-# ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
+# 【作業】ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
 
 本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信の仕組みを学びます
 
