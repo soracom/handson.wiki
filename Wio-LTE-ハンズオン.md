@@ -59,18 +59,18 @@ OS 毎に準備がありますので、下記を参照の上開発環境を準�
 
 # ハンズオン
 
-## Wio LTE ハードウェア解説
+## 《知識》Wio LTE ハードウェア解説
 
 Wio LTE は Seeed Studio が開発・販売しているマイコンモジュールです  
 Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載されており、 Arduino IDE で素早くプロトタイピングができます
 
 ![Wio LTE](https://soracom.jp/img/products_wio_lte.png)
 
-### USB 電源・アンテナ・ Grove コネクタピンの番号
+### 《知識》USB 電源・アンテナ・ Grove コネクタピンの番号
 
 ![Wio LTE 本体](https://docs.google.com/drawings/d/e/2PACX-1vSgTN46GBaOzqnnmg6tzc7S6UOvzefQhewbGrrRYCrn4RKz1_MMO77zPoCFisCRjztfmHYuac9VIQmN/pub?w=639&h=299)
 
-### Grove IoT スターターキット for SORACOM
+### 《知識》Grove IoT スターターキット for SORACOM
 
 「Grove IoT スターターキット for SORACOM」は、 Wio LTE 本体に加え、７つのセンサーと SORACOM Air SIM (日本向け) と SORACOM クーポンが一つにパッケージされたキットです
 
@@ -78,13 +78,13 @@ Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載�
 
 ![Grove IoT スターターキット for SORACOM](https://docs.google.com/drawings/d/e/2PACX-1vT7i6svO5xJj56o0x1aUaW3qhkb4aCWynxSzbwVG3boCqe-TQooCC-qAm0Nfa3QBIb9YIum1G7Zkw-Z/pub?w=640&h=347)
 
-## Wio LTE と 添付されている microUSB ケーブルで PC と接続
+## 【作業】Wio LTE と 添付されている microUSB ケーブルで PC と接続
 
 Wio LTE と 添付されている microUSB ケーブルで PC と接続してください
 
 ![Wio LTE と PC を microUSBケーブルで取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vSgLUCOrN928URIfbcNC0VR4xwSBOCYm8ngs0d2edkWyu4ZC7VNoXjALvKOXv121zk3RZB2vF9J40fB/pub?w=640&h=480)
 
-## Wio LTE の "通常モード" と "DFUモード"
+## 《知識》Wio LTE の "通常モード" と "DFUモード"
 
 Wio LTE は２つのモードを持っています
 **この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
@@ -99,14 +99,14 @@ Wio LTE は２つのモードを持っています
 
 ![Wio LTE を横からみた図](https://docs.google.com/drawings/d/e/2PACX-1vRnhRiZC7-jRCqLaxJO6E7Bmq0_8BxornXgP1y6UHdYXhr6iBm_RNoV148oSzJKeHBYXRjYai9msQoz/pub?w=480&h=249)
 
-### Wio LTE の動作モードを変更する・確認する
+### 【作業】Wio LTE の動作モードを変更する・確認する
 
 Wio LTE の動作モードの確認の仕方は、環境構築の準備でご確認ください
 
 * [Windows で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 * [macOS で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 
-## ステップ 1: LED点灯
+# 【作業】ステップ 1: LED点灯
 
 Wio LTE ライブラリに付属しているスケッチ例から、内臓のLEDを点灯してみましょう
 
@@ -114,39 +114,52 @@ Wio LTE ライブラリに付属しているスケッチ例から、内臓のLED
 
 ![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
 
-1. Arduino IDE を起動する
-2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
-    * ![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
-3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
-4. Wio LTE を PC を接続して DFUモード にする
-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
+## 1. Arduino IDE を起動する
+
+* Windowsの場合: スタートメニュー等から **Arduino** を起動します
+* macOSの場合: アプリケーションフォルダ等の中から **Arduino** を起動します
+
+## 2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
+
+![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
+
+## 3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
+
+## 4. Wio LTE を PC を接続して DFUモード にする
+
+## 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+## 6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
+
 ```
-can't detach
 DFU end
+can't detach
 
    もしくは
 
 Resetting USB to switch back to runtime mode
 DFU end
 ```
-7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-### 確認
+## 7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-下図のように Wio LTE 内臓のLEDがカラフルに光ります
+## 8. 確認
+
+下図のように Wio LTE 内臓のLEDがカラフルに光ります  
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
 ![Wio LTE / LedSetRGB](https://dev.soracom.io/img/gs_wio-lte/wio-lte_led.gif)
 
-上記の手順の動画です (画面は Windows ですが、 macOS でも同様の手順です)
+ここまでの手順の動画です (画面は Windows ですが、 macOS でも同様の手順です)
 
 [![Wio LTE / LedSetRGB](http://img.youtube.com/vi/g9LiH_g-TuE/0.jpg)](http://www.youtube.com/watch?v=g9LiH_g-TuE)
 
-### やってみよう(LEDの変更周期)
+## 9. やってみよう (LEDの変更周期)
 
-スケッチ※を編集して LED の色が変わる周期を変えてみましょう
+スケッチ※を編集して LED の色が変わる周期を変えてみましょう  
+※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
 
-スケッチ3行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 50 から変更し、マイコンボードに書き込んでみましょう
+スケッチ3行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 50 から変更してみましょう
 
 変更前
 
@@ -160,9 +173,9 @@ DFU end
 #define INTERVAL  (10)
 ```
 
-※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
+スケッチを変更したら、先ほどの 4 ～ 8 の手順を行って、LEDの発行色の周期が変わっていることを確認してみてください
 
-### トラブルシュート
+### うまく動かなかったら（トラブルシュート）
 
 **[ファイル] > [スケッチ例] の中に "Wio LTE for Arduino" が表示されない**
 
@@ -213,7 +226,7 @@ DFU end
 * 原因: macOS で libusb がインストールされていない
 * 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
 
-## ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
+## 【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
 
 Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
