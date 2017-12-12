@@ -369,7 +369,7 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ※注意: Windows の Arduino IDE のシリアルモニタは、 Wio LTE 開発においては動作が不安定になることがあるため、Windows の方は TeraTerm を使用してください
 
-# ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
+# 【作業】ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
 
 デジタル温湿度センサーのデータを SORACOM Harvest で可視化してみましょう
 
@@ -453,7 +453,7 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 ![harvest-alt-plot](https://docs.google.com/drawings/d/e/2PACX-1vR_nFPgaTosGb5Ywy0KsNp6d7yP1MHkMcM6uUqT8fuw4WMdsSTn3fct1izl6MjEmeWLDq6yi3_5lnwW/pub?w=731&h=306)
 
-## ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送
+# 【作業】ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送
 
 本格的なデータ収集 IoT システムの構築として、クラウド側のデータ処理に AWS IoT を活用する構成を学びます
 
@@ -461,66 +461,70 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 ![ステップ4 overview](https://docs.google.com/drawings/d/e/2PACX-1vRkHbjrlzpsr2HX34VyZsQIdlx5m7_BjbA-k3tiHmhkLh9OqbzXvuVLiOY3M6ZPwezpwKcMyU8cxnUH/pub?w=997&h=275)
 
-### SORACOM へ認証情報を保管する
+## 1. SORACOM へ認証情報を保管する
 
-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [セキュリティ]
-    * [認証情報ストア] > [認証情報を登録] で 認証情報入力画面を開きます
-2. 認証情報を登録する画面では下記の通り入力し、保存してください
-    * 認証情報ID: `awsiot-dataaccess`
-    * 概要: `AWS IoT DataAccess`
-    * 種別: *AWS 認証情報* (これを選択すると、下記IDを入力するテキストボックスが増えます)
-    * AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
-    * AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
-
-以下、画面で解説します
+### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [セキュリティ]
 
 ![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
-
 ![soracom-menu-security](https://docs.google.com/drawings/d/e/2PACX-1vRjYW4eP-Cv1GTPmgGD01OEGiszvYmy1gmbsAQx50O6knq0UEPBozSQ8W3ezngFS6Z7B-8ArZkIXSWW/pub?w=344&h=334)
+
+### 1-2. [認証情報ストア] > [認証情報を登録] で 認証情報入力画面を開きます
 
 ![soracom-cred-store](https://docs.google.com/drawings/d/e/2PACX-1vRoPNOwuGigBjl6MNfqQpXZL1MFmgPeUuwFLNF3TTRDZMQJf1G-HdwukH5otE7tdHy0YM9MWXmLac6z/pub?w=624&h=309)
 
+### 1-3. 認証情報を登録する画面では下記の通り入力し、保存してください
+
+* 認証情報ID: `awsiot-dataaccess`
+* 概要: `AWS IoT DataAccess`
+* 種別: *AWS 認証情報* (これを選択すると、下記IDを入力するテキストボックスが増えます)
+* AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
+* AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
+
 ![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
 
-### SORACOM Funnel 設定
+## 2. SORACOM Funnel 設定
 
-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
-    * [追加] で、SIMグループを作成します (グループ名 `funnel` もしくは任意でかまいません)
-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
-    * 接続先サービス: *AWS IoT*
-    * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
-    * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
-    * 送信データ形式: *JSON*
-4. 左上[Menu] > [SIM 管理]
-    * Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
-    * 先ほど作成した SIMグループ に所属させる
+### 2-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
-以下、 SORACOM Funnel の設定を画面で説明します  
-※それ以外の操作は SORACOM Harvest と同じです。ステップ2 で確認してください）
+[追加] で、SIMグループを作成します (グループ名 `funnel` もしくは任意でかまいません)
+
+### 2-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
+
+### 2-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
+
+* 接続先サービス: *AWS IoT*
+* 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
+* 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
+* 送信データ形式: *JSON*
 
 ![soracom-funnel](https://docs.google.com/drawings/d/e/2PACX-1vQ1u87_1m7Mlk-t9G33ho7s8f_4-F8pIGjksjJxBFRhgYYVwJiBWAOVRr0_XWv5ehjU_4hqDvH7kXI_/pub?w=926&h=435)
 
-### スケッチを作成する
+### 2-4. 左上[Menu] > [SIM 管理]
 
-1. Arduino IDE を起動する
-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
-    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
-    * ステップ3 の続きでも構いません
-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
-    * すでに変更済みの場合はスキップしてください。変更が必要場合はステップ2を参考にしてください
-5. スケッチの69行目の `harvest.soracom.io` と `8514` の2か所を `funnel.soracom.io` と `23080` へ変更します (変更例は後述)
-6. Wio LTE と PC を接続して DFUモード にする
-7. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-8. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
-9. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
+* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
+* 先ほど作成した SIMグループ に所属させる
 
-通常モードで起動次第 SORACOM Funnel へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+## 3. スケッチを作成する
 
-※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+### 3-1. Arduino IDE を起動する
 
-**スケッチ69行目の変更例**
+### 3-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 3-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+
+※上記の通り新規に始めても、ステップ3 の続きから始めても構いません
+
+### 3-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
+
+7行目が下記の通りになっていることを確認してください。なっていない場合は先頭の `//` を取り除いて、下記と同じようにしてください
+
+```
+#define SENSOR_PIN    (WIOLTE_D38)
+```
+
+### 3-5. スケッチの69行目の `harvest.soracom.io` と `8514` の2か所を `funnel.soracom.io` と `23080` へ変更します
 
 変更前
 
@@ -534,7 +538,17 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
   connectId = Wio.SocketOpen("funnel.soracom.io", 23080, WIOLTE_UDP);
 ```
 
-### 確認
+### 3-6. Wio LTE と PC を接続して DFUモード にする
+
+### 3-7. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 3-8. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Funnel へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+
+※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+
+## 4. 確認
 
 AWS IoT 上でのデータ着信は、運営側で行います  
 Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます
@@ -543,7 +557,11 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
 
-### トラブルシュート
+## 4. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
 
 利用可能なツールは「シリアルモニター」「SORACOM Webコンソール上のSIMのログ」です  
 ※運営側は CloudWatch や AWS IoT ダッシュボードも利用できます
@@ -558,7 +576,7 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 * 原因: SORACOM Funnel が ON なグループに SIM が所属していない
     * 対策: SIM を SIM グループへ所属させるようにしてください
 
-## ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
+# ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
 
 本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信の仕組みを学びます
 
