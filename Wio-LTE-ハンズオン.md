@@ -340,7 +340,7 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 スケッチを編集して稼働時間の送信間隔を変えてみましょう
 
-    スケッチ4行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 60000 (= 60秒) から変更し、マイコンボードに書き込んでみましょう
+スケッチ4行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 60000 (= 60秒) から変更し、マイコンボードに書き込んでみましょう
 
 ```
 #define INTERVAL  (60000)
@@ -438,8 +438,8 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 **Wio LTE を通常モードで動かして1分経ってもデータが表示されない**
 
-* 原因: セルラー通信に失敗している
-* 対策: RST ボタンを押して Wio LTE を再起動してください
+* 原因: 電波状況などによりモバイル通信に失敗している
+* 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
 
 **SORACOM Harvest でデータ表示がされない**
 
@@ -582,60 +582,66 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 
 ![ステップ5 全体構成](https://docs.google.com/drawings/d/e/2PACX-1vTxdhoBwbZGPH5WKQp6_BPQTzDPCzLWDS7nR46xgsqHLRzH6o44YwmJeOXHnRAd0gAOcgN3bX-AFDE1/pub?w=920&h=244)
 
-### SORACOM Beam 設定
+## 1. SORACOM Beam 設定
 
-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
-    * [追加] で、SIMグループを作成します (グループ名 `beam` もしくは任意でかまいません)
-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Beam の設定を開きます
-3. SORACOM Beam の「＋」をクリックし、一覧の中から **MQTT エントリポイント** をクリック
-3. SORACOM Beam の設定では、下記の通り入力し、保存してください
-    * 設定名: `to-amazon-mq`
-    * プロトコル: *MQTTS*
-    * ホスト名: **ハンズオン運営から入手 (amazonmq-host)**
-    * ポート番号: **ハンズオン運営から入手 (amazonmq-port)**
-    * ユーザ名: **ハンズオン運営から入手 (amazonmq-username)**
-    * パスワード: **ハンズオン運営から入手 (amazonmq-password)**
-    * IMSI 付与: *ON*
-4. 左上[Menu] > [SIM 管理]
-    * Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
-    * 先ほど作成した SIMグループ に所属させる
+### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
-以下、 SORACOM Beam の設定を画面で説明します  
-※それ以外の操作は SORACOM Harvest や Funnel と同じです。ステップ2 や ステップ3 で確認してください）
+[追加] で、SIMグループを作成します (グループ名 `beam` もしくは任意でかまいません)
+
+### 1-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Beam の設定を開きます
+
+### 1-3. SORACOM Beam の「＋」をクリックし、一覧の中から **MQTT エントリポイント** をクリック
 
 ![beam-menu](https://docs.google.com/drawings/d/e/2PACX-1vTomsQdSLg-QaoYG591c1-NJYobwgXI6YqppP8h16NnxBLi8sd-QXFJvrrKrKCz6JW4d0oVp-UXCIdT/pub?w=435&h=407)
 
+### 3-4. SORACOM Beam の設定では、下記の通り入力し、保存してください
+
+* 設定名: `to-amazon-mq`
+* プロトコル: *MQTTS*
+* ホスト名: **ハンズオン運営から入手 (amazonmq-host)**
+* ポート番号: **ハンズオン運営から入手 (amazonmq-port)**
+* ユーザ名: **ハンズオン運営から入手 (amazonmq-username)**
+* パスワード: **ハンズオン運営から入手 (amazonmq-password)**
+* IMSI 付与: *ON*
+
 ![beam-setting](https://docs.google.com/drawings/d/e/2PACX-1vRSDWtOWelYGw9paqusSx3AEfC4nQPGzJ_xjZD8pb7bT3e1aaWtDYNt5iDi8rRGzVmxfq8FjjH5QXnu/pub?w=436&h=908)   
 
-### PubSubClient ライブラリのインストール
+### 3-5. 左上[Menu] > [SIM 管理]
+
+* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
+* 先ほど作成した SIMグループ に所属させる
+
+## 4. PubSubClient ライブラリのインストール
 
 MQTT 通信を行うにあたり PubSubClient というライブラリを利用します
 
-1. Arduino IDE を起動する
-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
-    * 一覧の中から **PubSubClient** を選択しインストールをクリックします  
-    ※ `mqtt pubsub` で検索すると見つけやすいです
+### 4-1. Arduino IDE を起動する
 
-### スケッチを作成する
+### 4-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
 
-1. Arduino IDE を起動する
-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
-    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
-4. スケッチを下記の通りに変更します (変更例は後述)
-    * 10行目: `hostname` を `beam.soracom.io` に変更
-    * 13行目: `WioLTE` を **ハンズオン運営から入手した値 (mqtt-iid)** に変更
-    * 14行目: `outTopic` を **ハンズオン運営から入手した値 (mqtt-pub-topic)** に変更
-    * 15行目: `inTopic` を **ハンズオン運営から入手した値 (mqtt-sub-topic)** に変更
-    * 17行目: `60000` を `5000` に変更
-5. Wio LTE を PC を接続して DFUモード にする
-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
-8. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
+一覧の中から **PubSubClient** を選択しインストールをクリックします  
 
-通常モードで起動次第 SORACOM Beam へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+※ `mqtt pubsub` で検索すると見つけやすいです
 
-**スケッチ69行目の変更例**
+## 5. スケッチを作成する
+
+### 5-1. Arduino IDE を起動する
+
+### 5-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 5-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
+
+### 5-4. スケッチを下記の通りに変更します (変更例は後述)
+
+* 10行目: `hostname` を `beam.soracom.io` に変更
+* 13行目: `WioLTE` を **ハンズオン運営から入手した値 (mqtt-iid)** に変更
+* 14行目: `outTopic` を **ハンズオン運営から入手した値 (mqtt-pub-topic)** に変更
+* 15行目: `inTopic` を **ハンズオン運営から入手した値 (mqtt-sub-topic)** に変更
+* 17行目: `60000` を `5000` に変更
+
+**スケッチの変更例**
 
 変更前 (10行目 ～ 17行目までを一括で表示)
 
@@ -663,33 +669,46 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 #define INTERVAL          (5000)
 ```
 
-### 確認
+### 5-5. Wio LTE を PC を接続して DFUモード にする
 
-1. [Websockets Client](http://www.hivemq.com/demos/websocket-client/) を新しいタブ等で開きます
-    * Host: **ハンズオン運営から入手した値 (ws-host)**
-    * Port: **ハンズオン運営から入手した値 (ws-port)**
-    * Username: **ハンズオン運営から入手した値 (ws-username)**
-    * Password: **ハンズオン運営から入手した値 (ws-password**
-    * SSL: *チェックを付ける*
-    * 上記の設定が終わったら [Connect] をクリックしてください
+### 5-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 5-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Beam へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+
+## 6. 確認
+
+### 6-1. [Websockets Client](http://www.hivemq.com/demos/websocket-client/) を新しいタブ等で開きます
+
+WebSockets Client では、下記の値を入力して [Connect] をクリックしてください
+
+* Host: **ハンズオン運営から入手した値 (ws-host)**
+* Port: **ハンズオン運営から入手した値 (ws-port)**
+* Username: **ハンズオン運営から入手した値 (ws-username)**
+* Password: **ハンズオン運営から入手した値 (ws-password**
+* SSL: *チェックを付ける*
 
 ![ws-setting](https://docs.google.com/drawings/d/e/2PACX-1vRw3hXv1K-hIs1wiKAFsOcdC_B8dyOu0ZQ1tR-FocEf4h6Q4Y20KPva6L4mT2_NGP9nuij6iAulZbxs/pub?w=792&h=388)
 
-#### Subscribe
+### 6-2. Subscribe と Publish の設定
 
-* Websockets Client の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
-  例: `h1203/04/cloud/#`
-* **Messages** に Wio LTE からのデータを受信していることが確認できます
-
-#### Publish
-
-* Websockets Client の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
-  例: `h1203/04/device`
-* **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます
+* Subscribe
+    * Websockets Client の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
+    例: `h1203/04/cloud/#`
+    * **Messages** に Wio LTE からのデータを受信していることが確認できます
+* Publish
+    * Websockets Client の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
+    例: `h1203/04/device`
+    * **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます
 
 ![mqtt-pub-sub](https://docs.google.com/drawings/d/e/2PACX-1vRxkDNums9W_ZrVgBfi6M0apq9TA0cx4rT8gjmgqkOxRsMxPl0ktDZwQX-oOTC8UJG-cKt2FVw1Wy_R/pub?w=960&h=720)
 
-### トラブルシュート
+## 4. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
@@ -708,7 +727,7 @@ exit status 1
 **(シリアルモニタ―で) `### Connecting to "soracom.io".` で止まってしまう**
 
 * 原因: 電波状況などによりモバイル通信に失敗している
-* 対策: RST ボタンを押す等して Wio LTE を再度起動しなおしてください
+* 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
 
 **最初の数回だけ Websockets Client 側で受信ができて、その後の受信が確認できない / Websockets Client 側からの Publish が Wio LTE に届かない**
 
@@ -716,42 +735,42 @@ exit status 1
     1. (Wio LTE の電源が入ったままで) SORACOM Webコンソール上で、当該の SIM のセッションを切断
     2. Wio LTE を再起動 (RST ボタンなど)
 
-## おわりに
+# おわりに
 
 おつかれさまでした  
 Wio LTE ハンズオンは以上で終了です。最後に注意点の確認をお願いいたします
 
-### 今後の費用について
+## 《知識》今後の費用について
 
 SORACOM Air SIM は**実際の通信の有無に限らず**日当たりの基本料金が発生いたします    
 詳細は [ご利用料金 - 日本向け Air SIM](https://soracom.jp/services/air/price/) をご覧ください
 
-#### SORACOM Harvest
+### SORACOM Harvest
 
 本ハンズオンで使用した SORACOM Harvest は、**実際の通信の有無に限らず** SORACOM Harvest が利用可能状態の SIM の枚数に応じて日当たりのオプション料金が発生します  
 詳細は [SORACOM Harvest のご利用料金](https://soracom.jp/services/harvest/price/) をご覧ください
 
-#### SORACOM Beam および SORACOM Funnel
+### SORACOM Beam および SORACOM Funnel
 
 本ハンズオンで使用した SORACOM Beam および SORACOM Funnel は、発生したリクエストに応じた課金がされるサービスです  
 詳細は [SORACOM Beam のご利用料金](https://soracom.jp/services/beam/price/) ならびに [SORACOM Funnel のご利用料金](https://soracom.jp/services/funnel/price/) をご覧ください
 
-#### クーポンの登録方法
+### クーポンの登録方法
 
 [クーポンコードの使い方](https://soracom.zendesk.com/hc/ja/articles/218121348-%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)をご覧ください
 
 ※その他[クーポンに関する注意事項](https://soracom.zendesk.com/hc/ja/articles/115002423011-%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E9%81%A9%E7%94%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%A6%E3%82%82%E6%96%99%E9%87%91%E3%81%8C%E8%AB%8B%E6%B1%82%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AF%E3%81%AA%E3%81%9C%E3%81%A7%E3%81%99%E3%81%8B-)もご参照ください
 
-#### 長期利用割引
+### 長期利用割引
 
 Air SIM のご契約期間をお約束いただくことで、基本料金が割引になる仕組みをご検討ください
 
 * [長期利用割引 - 日本向け Air SIM](https://soracom.jp/services/air/cellular/discount_price/)
 * [長期利用割引に関する手続きやFAQ](https://blog.soracom.jp/blog/2017/05/23/long-term-discount/)
 
-### Wio LTE を片付ける
+## 【作業】Wio LTE を片付ける
 
-#### Wio LTE の初期化
+### Wio LTE の初期化
 
 Wio LTE を初期化しておくことで、次回起動時に不用意な通信などを防ぐことができます
 
@@ -765,7 +784,7 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-#### SIM の取り出し
+### SIM の取り出し
 
 ![Wio LTE から SIM を取り出す](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove1.jpg)
 
