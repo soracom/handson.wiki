@@ -10,9 +10,9 @@
         * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限がかかっていない事
 * Wio LTE (本体、 電源兼シリアルコンソール用microUSBケーブル) / 1式
 
-# Wio LTE 基礎知識
+# Wio LTE 基礎
 
-## Wio LTE の電源ON/OFFの方法
+## 《知識》Wio LTE の電源ON/OFFの方法
 
 Wio LTE には電源スイッチがありませんので、下記作業で ON / OFF してください
 
@@ -28,7 +28,7 @@ microUSB ケーブルを抜きます。いきなり抜いて OK です
 
 ※シャットダウン処理は存在しません
 
-## Wio LTE の "通常モード" と "DFUモード"
+## 【作業】Wio LTE の "通常モード" と "DFUモード"
 
 Wio LTE は２つのモードを持っています  
 **この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
@@ -57,13 +57,13 @@ RSTボタンを利用した通常モードへの移行
 
 #### 確認方法
 
+「システム情報」で、動作モードが確認できます
+
+![システム情報の出し方](https://docs.google.com/drawings/d/e/2PACX-1vRZ3vYr9qLtFYKL3gCZTJ7facHM7RBNsvenVCMyJ6acozLCOh4h4rcc9WMpRL0QVXJhgDbfZKBXB0sS/pub?w=669&h=402)
+
 システム情報の *USB* の一覧に **STM32 Virtual ComPort in FS Mode** が表示されていれば、通常モードで動作しています
 
 ![macOS 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-macos.png)
-
-※「システム情報」の表示のさせ方
-
-![システム情報の出し方](https://docs.google.com/drawings/d/e/2PACX-1vRZ3vYr9qLtFYKL3gCZTJ7facHM7RBNsvenVCMyJ6acozLCOh4h4rcc9WMpRL0QVXJhgDbfZKBXB0sS/pub?w=669&h=402)
 
 ### 「DFUモード」での動作のさせ方
 
@@ -80,7 +80,8 @@ DFUモードへの移行方法
 
 #### 確認
 
-システム情報の *USB* の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
+システム情報の *USB* の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています  
+※すでにシステム情報を表示している場合は [ファイル]-[情報の更新] をしてください
 
 ![macOS DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-macos.png)
 
@@ -94,13 +95,14 @@ Wio LTE を使うためには、開発環境の準備を行います
     * Wio LTE を扱えるようにする定義のインストール
     * Wio LTE ライブラリのインストール
 
-## Homebrew
+## 1. Homebrew
 
 後述する libusb をインストールするために必要です
 
-1. Terminal.app を起動する
-2. 下記コマンドを実行します
-    * パスワード入力を求めらたら macOS ログイン時のパスワードを入力してください
+### 1-1. Terminal.app を起動する
+
+Terminal.app 内で下記コマンドを実行します  
+※途中でパスワード入力を求めらたら macOS ログイン時のパスワードを入力してください
 
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
@@ -115,19 +117,13 @@ Wio LTE を使うためには、開発環境の準備を行います
    https://docs.brew.sh```
 ```
 
-### トラブルシュート
-
-古い Xcode がインストールされていると Homebrew のインストールに失敗します  
-Xcode をアンインストールし、 `/Library/Developer/CommandLineTools` フォルダをリネームもしくは削除したうえで、再度 Homebrew をインストールしてください (Xcodeの再インストールは不要です)
-
-**※アンインストール作業については特にご注意ください!!**
-
-## libusb
+## 2. libusb
 
 Wio LTE を DFU(Device Firmware Upgrade) モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
-1. Terminal.app を起動する
-2. 下記コマンドを実行します
+### 2-1. Terminal.app を起動する
+
+Terminal.app 内で下記コマンドを実行します
 
 ```
 brew install libusb
@@ -142,37 +138,68 @@ brew install libusb
 :beer:  /usr/local/Cellar/libusb/1.0.21: 29 files, 510.5KB
 ```
 
-## Arduino IDE
+## 3. Arduino IDE
 
 Wio LTE の開発（ソースコード記述、コンパイル、バイナリファイル転送）には、Arduino IDEを利用します。 Arduino のサイトから [Arduino IDE をダウンロード](https://www.arduino.cc/en/main/software)し、表記に従ってインストールしてください
+
+### 3-1. ダウンロード
 
 ![Arduino IDE ダウンロードの画面](https://dev.soracom.io/img/gs_wio-lte/step1-arduino-ide.png)
 
 ![arduino-ide-download-justdownload](https://docs.google.com/drawings/d/e/2PACX-1vSxk2FHGBqwe5MmiLxMCaJsXfruEOcZH8I_evvvE6jOiuXOKvs2o9Sj7WvG5i7n_-dK8nhZcpd6stgp/pub?w=745&h=472)
 
-## ボード定義のインストール
+### 3-2. インストール
+
+* ダウンロードした ZIP ファイルをダブルクリックして展開してください
+* 展開後の **Arduino** アイコンを "アプリケーション" フォルダへ移動してください
+
+※アプリケーションフォルダに移動した **Arduino** が「Arduino IDE」です。これをダブルクリックで Arduino IDE を起動することになります
+
+## 4. ボード定義のインストール
 
 Wio LTE を Arduino IDE で扱えるようにするための機能を追加します
 
-1. Arduino IDE を起動する
-2. メニューの [Arduino] > [Preferences...]  
-    ![Preferences](http://drive.google.com/uc?export=view&id=14ohj6_a8k-ENlQKHelaalB_iid-W4Zg3)
-    * 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします  `https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json`  
-    ※追加の様子:  
-    ![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
-    * 一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-    ![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
-    ※ `seeed stm32` で検索すると見つけやすいです
+### 4-1. Arduino IDE を起動する
 
-## Wio LTE ライブラリのインストール
+アプリケーションフォルダ内の **Arduino** をダブルクリックします
+
+### 4-2. メニューの [Arduino] > [Preferences...]  
+
+![Preferences](http://drive.google.com/uc?export=view&id=14ohj6_a8k-ENlQKHelaalB_iid-W4Zg3)
+
+下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします
+
+```
+https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json
+```
+
+![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
+
+### 4-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
+
+一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
+※ `seeed stm32` で検索すると見つけやすいです
+
+![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
+
+## 5. Wio LTE ライブラリのインストール
 
 実際のプログラム（Arduino では スケッチと称します）で Wio LTE が使えるようにするライブラリを追加します
 
-1. Arduino IDE を起動する
-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
-    * 一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
-    ※ `wio lte` で検索すると見つけやすいです
+### 5-1. Arduino IDE を起動する
 
-以上で環境構築は終了です  
+### 5-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
+
+一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
+※ `wio lte` で検索すると見つけやすいです
+
+## 以上で環境構築は終了です  
+
 [Wio LTE ハンズオン](https://github.com/soracom/handson/wiki/Wio-LTE-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にお進みください
+
+## トラブルシュート
+
+古い Xcode がインストールされていると Homebrew のインストールに失敗します  
+Xcode をアンインストールし、 `/Library/Developer/CommandLineTools` フォルダをリネームもしくは削除したうえで、再度 Homebrew をインストールしてください (Xcodeの再インストールは不要です)
+
+**※アンインストール作業については特にご注意ください!!**
