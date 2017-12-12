@@ -203,3 +203,6 @@ https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_see
 Xcode をアンインストールし、 `/Library/Developer/CommandLineTools` フォルダをリネームもしくは削除したうえで、再度 Homebrew をインストールしてください (Xcodeの再インストールは不要です)
 
 **※アンインストール作業については特にご注意ください!!**
+
+デフォルトSHELLが bash じゃないと homebrew のインストールコマンドで失敗します (評価をミスる)  
+`curl ... | ruby` として流し込んでみてください
