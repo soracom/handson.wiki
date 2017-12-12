@@ -238,7 +238,7 @@ Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
 ## 1. Wio LTE にアンテナを取り付ける
 
-**※Wio LTE に microUSB ケーブルが付いていない状態で行ってください**
+**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
 Wio LTE に 添付されているアンテナ2本を取り付けます
 
@@ -248,7 +248,7 @@ Wio LTE に 添付されているアンテナ2本を取り付けます
 
 ## 2. Wio LTE に SIM を取り付ける
 
-**※Wio LTE に microUSB ケーブルが付いていない状態で行ってください**
+**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
 Wio LTE に SIM (nanoサイズ) を取り付けます
 
@@ -298,34 +298,43 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 ## 4. スケッチを作成する
 
-### 1. Arduino IDE を起動する
+### 4-1. Arduino IDE を起動する
 
-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
-    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
-4. Wio LTE と PC を接続して DFUモード にする
-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
-7. 確認が終わったら Wio LTE の microUSB ケーブルを抜きます (いきなり抜いてOKです)
+### 4-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 4-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+
+新しいウィンドウが開きます
+
+### 4-4. Wio LTE と PC を接続して DFUモード にする
+
+### 4-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 4-6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
 通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
 
-### 確認
+## 5. 確認
 
-1. 左上[Menu] > [SIM 管理]
-    * Wio LTE に取り付けている SIM を SORACOM Webコンソール上で選択し [操作] > [データを表示]
+### 5-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM 管理]
 
-以下、画面で説明します
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-sim-mgr](https://docs.google.com/drawings/d/e/2PACX-1vTUi6LN6Hsctv4KdaZj8uOUFg_ZyROx73f1TzFq41KIlRzjUmE_bc2NR5UnS8cn15TD_S2s8FA-DHzA/pub?w=353&h=290)
+
+
+### 5-2. Wio LTE に取り付けている SIM を SORACOM Webコンソール上で選択し [操作] > [データを確認]
 
 ![harvest-view](https://docs.google.com/drawings/d/e/2PACX-1vRGN09AF9n0GafAg8Ut9s8QYAmEd4h5Oj4fTYUQjqKEFXCj_aIRjyS3u5zpim0eqtnnh-csIl6sAHaU/pub?w=526&h=489)
 
-下図のように SORACOM Harvest 上で稼働時間が表示されるようになります
+下図のように SORACOM Harvest 上で稼働時間が表示されるようになります  
+※自動更新を ON にすると、画面の再描画が自動的に行われます  
+※グラフ種類を折れ線グラフや棒グラフに変更することができます
 
 ![SORACOM Harvest で表示している様子](https://dev.soracom.io/img/gs_wio-lte/soracom-harvest-rendering.png)
 
-※自動更新を ON にすると、画面の再描画が自動的に行われます
-
-### やってみよう(送信間隔の変更)
+## 6. やってみよう(送信間隔の変更)
 
 スケッチを編集して稼働時間の送信間隔を変えてみましょう
 
