@@ -197,7 +197,7 @@ https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_see
 
 [Wio LTE ハンズオン](https://github.com/soracom/handson/wiki/Wio-LTE-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にお進みください
 
-## トラブルシュート
+## うまく動かなかったら（トラブルシュート）
 
 古い Xcode がインストールされていると Homebrew のインストールに失敗します  
 Xcode をアンインストールし、 `/Library/Developer/CommandLineTools` フォルダをリネームもしくは削除したうえで、再度 Homebrew をインストールしてください (Xcodeの再インストールは不要です)
