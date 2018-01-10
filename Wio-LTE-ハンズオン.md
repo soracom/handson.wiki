@@ -31,9 +31,10 @@
     * Wi-Fi 接続可能
     * USB Type-A ポートが最低1つ以上あり、利用可能なこと
         * 電力供給が1A以上であること (USB 3.0対応していれば概ね安心です)
+        * USB Type-C のみの機種につきましては、Type-A への変換アダプタのご用意をお願いいたします
     * OS: macOS(10.11 El Capitan 以上) もしくは Windows(8.1 以上)
     * ブラウザ: Google Chrome
-    * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限がかかっていない事
+    * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限(HTTPプロキシ等)がかかっていない事
 * 有効なSORACOMアカウント / 1つ
     * 持っていない場合: 有効なクレジットカード(1枚) と この場で確認可能なメールアドレス(1つ) を利用し [SORACOM アカウントの作成](https://dev.soracom.io/jp/start/console/#account) の手順に沿って作成します
 * SORACOMアカウントに登録済みの SORACOM Air SIM (nanoサイズ) / 1つ
@@ -78,11 +79,21 @@ Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載�
 
 ![Grove IoT スターターキット for SORACOM](https://docs.google.com/drawings/d/e/2PACX-1vT7i6svO5xJj56o0x1aUaW3qhkb4aCWynxSzbwVG3boCqe-TQooCC-qAm0Nfa3QBIb9YIum1G7Zkw-Z/pub?w=640&h=347)
 
-## 【作業】Wio LTE と 添付されている microUSB ケーブルで PC と接続
+## 《知識》Wio LTE の電源ON/OFFの方法
 
-Wio LTE と 添付されている microUSB ケーブルで PC と接続してください
+Wio LTE には電源スイッチがありませんので、下記作業で ON / OFF してください
+
+### 電源 ON
+
+microUSB ケーブルを Wio LTE の microUSB ポートに接続すると自動的にONになります
 
 ![Wio LTE と PC を microUSBケーブルで取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vSgLUCOrN928URIfbcNC0VR4xwSBOCYm8ngs0d2edkWyu4ZC7VNoXjALvKOXv121zk3RZB2vF9J40fB/pub?w=640&h=480)
+
+### 電源 OFF
+
+microUSB ケーブルを抜きます。いきなり抜いて OK です
+
+※シャットダウン処理は存在しません
 
 ## 《知識》Wio LTE の "通常モード" と "DFUモード"
 
@@ -113,6 +124,12 @@ Wio LTE ライブラリに付属しているスケッチ例から、内蔵のLED
 ※Wio LTE 開発ツールの使い方を学びます
 
 ![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
 ## 1. スケッチを作成する
 
@@ -239,19 +256,21 @@ Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
 ![ステップ2 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQYbHwh3ec7Bfl7o8Hj3a6FvmnHJWfbeahOi0wsUn_BzhhC_-mX-sHmEV85-vFEdd5m6HQRAvh_lyrW/pub?w=371&h=247)
 
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
+
 ## 1. Wio LTE にアンテナを取り付ける
 
 **※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
-Wio LTE に 添付されているアンテナ2本を取り付けます
+Wio LTE に 添付されているアンテナ2本を取り付けます (**※アンテナは必ず2本取り付けてください**)
 
 ![Wio LTE にアンテナを取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vQeeuUwMU4t2mjArmyPGsciGmXCYxl8gXPt_gTFiCh-iMOnv-c0s22otGPmvG7-PsMDX34Pe0d3afqC/pub?w=640&h=480)
 
-※アンテナは必ず2本取り付けてください
-
 ## 2. Wio LTE に SIM を取り付ける
-
-**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
 Wio LTE に SIM (nanoサイズ) を取り付けます
 
@@ -260,6 +279,16 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 ![nano SIM を挿入する場所](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert1.jpg)
 
 ![SIM が入っているかを確認](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert3.jpg)
+
+### SIM の取り出し
+
+SIM の取り出し方も一緒に紹介いたします
+
+![Wio LTE から SIM を取り出す](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove1.jpg)
+
+![Wio LTE から SIM を取り出した様子](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove2.jpg)
+
+**抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
 
 ## 3. SORACOM Harvest の設定をする
 
@@ -365,6 +394,8 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 * SIM が SORACOM に登録されているか？
 * SORACOM Harvest が ON なグループに SIM が所属しているか？
 
+以上を確認しても、まだ尚データ送信されない場合は RST ボタンを押して Wio LTE の再起動を行ってみてください
+
 また、Arduino IDE のシリアルモニターで接続やデータ送信状況が確認できます
 
 ※注意: Windows の Arduino IDE のシリアルモニタは、 Wio LTE 開発においては動作が不安定になることがあるため、Windows の方は TeraTerm を使用してください
@@ -376,6 +407,12 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 ※センサーを組み合わせた開発を学びます
 
 ![ステップ3 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vSWZW16P0NALgTq2O1w1MuAhlK_NagFV-HwU8NNa4Sui1mxDXUdK6Y4TSRfzrAgqDhd5IXPWTvgZjpG/pub?w=615&h=247)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
 ## 1. Wio LTE にデジタル温湿度センサーを取り付ける
 
@@ -399,7 +436,7 @@ Wio LTE の **D38** に取り付けてください
 
 ※上記の通り新規に始めても、ステップ2の続きから始めても構いません
 
-### 2-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
+### 2-4. スケッチの7行目の行頭 `//` を取り除きます (アンコメントする)
 
 変更前
 
@@ -438,7 +475,7 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 **Wio LTE を通常モードで動かして1分経ってもデータが表示されない**
 
-* 原因: 電波状況などによりモバイル通信に失敗している
+* 原因: 電波状況などによりセルラー通信に失敗している
 * 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
 
 **SORACOM Harvest でデータ表示がされない**
@@ -460,6 +497,12 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 ※本ハンズオンでは AWS IoT までとしていますが、下図は実際のシステム構成例として[IoT向けアーキテクチャパターン](https://www.slideshare.net/AmazonWebServicesJapan/aws-black-belt-online-seminar-2017-iot/34)を盛り込んでいます
 
 ![ステップ4 overview](https://docs.google.com/drawings/d/e/2PACX-1vRkHbjrlzpsr2HX34VyZsQIdlx5m7_BjbA-k3tiHmhkLh9OqbzXvuVLiOY3M6ZPwezpwKcMyU8cxnUH/pub?w=997&h=275)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
 ## 1. SORACOM へ認証情報を保管する
 
@@ -516,7 +559,7 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 ※上記の通り新規に始めても、ステップ3 の続きから始めても構いません
 
-### 3-4. スケッチの7行目の行頭 `//` を取り除きます(アンコメント)
+### 3-4. スケッチの7行目の行頭 `//` を取り除きます (アンコメント)
 
 7行目が下記の通りになっていることを確認してください。なっていない場合は先頭の `//` を取り除いて、下記と同じようにしてください
 
@@ -581,6 +624,12 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信の仕組みを学びます
 
 ![ステップ5 全体構成](https://docs.google.com/drawings/d/e/2PACX-1vTxdhoBwbZGPH5WKQp6_BPQTzDPCzLWDS7nR46xgsqHLRzH6o44YwmJeOXHnRAd0gAOcgN3bX-AFDE1/pub?w=920&h=244)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
 ## 1. SORACOM Beam 設定
 
@@ -731,7 +780,7 @@ exit status 1
 
 **最初の数回だけ Websockets Client 側で受信ができて、その後の受信が確認できない / Websockets Client 側からの Publish が Wio LTE に届かない**
 
-* 対策: 下記を実施してみてください
+* 対策: 下記手順を実施してみてください
     1. (Wio LTE の電源が入ったままで) SORACOM Webコンソール上で、当該の SIM のセッションを切断
     2. Wio LTE を再起動 (RST ボタンなど)
 
@@ -791,6 +840,13 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 ![Wio LTE から SIM を取り出した様子](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove2.jpg)
 
 **抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
+
+### 箱へ戻す
+
+手渡された時同様に箱へ格納してください
+
+* アンテナは取り外して Wio LTE 本体が格納されていた白いトレーのミゾに入れてください
+* microUSB ケーブルは白いトレーを取り外した中に入れてください
 
 ### 本コンテンツについて
 
