@@ -6,7 +6,7 @@
 
 ## 全体構成
 
-![全体像](https://docs.google.com/drawings/d/1rBdfOdFnb_pVrOV6mZpWvi0OgO6rTuYj9Gx-nJhcVAg/pub?w=960&amp;h=720)
+![全体像](https://docs.google.com/drawings/d/e/2PACX-1vSjEcUVxaMudGg-icjI-zOv7lQccZGoUgqk_Y7vHLwiPhVHWg4B4vPi9kwmBmupmdh9jpZf1KidHh5A/pub?w=960&h=720)
 
 1. [Hello Arduino !! (Lチカ)](#user-content-hello-arduino--ledをチカチカさせる-通称lチカ)
 2. [温度センサーで温度を計測する](#user-content-温度センサーで温度を計測する)
