@@ -835,9 +835,9 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 
 ### SIM の取り出し
 
-![Wio LTE から SIM を取り出す](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove1.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSHV26TeW7Z3rEbr-OOVQ-6GyI8GijLNChn5ayEspNVPZqmbZTj3pkDdBCZhLEetrMqLdDuXm-GpQk9/pub?w=683&amp;h=322">
 
-![Wio LTE から SIM を取り出した様子](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove2.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRn4PgJFdW-IV-Fr4JTq7dj6wz4KBSyG3pM6W4Wxdbtt-FunzEy4aSK1_QpssqfoATEWfP_9IJL8vtV/pub?w=508&amp;h=370">
 
 **抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
 
