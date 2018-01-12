@@ -278,7 +278,7 @@ Wio LTE に SIM (nanoサイズ) を取り付けます
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vSwPTv2PRU9Sxq-thctJFAXYsvqCrVeur2z_MdOUXAFQgBSBs8Y7gf7qAoncLHNLvUqyXYFlgeJFqGR/pub?w=628&amp;h=340">
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vT5pGqV7ZI9hIqRMUzrF-8ItqZ2unpsmFJtfiNYrQfFh4NvMSd7OlUceixvfw9MHJnc7s0V63-dLu38/pub?w=566&amp;h=432">
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT5pGqV7ZI9hIqRMUzrF-8ItqZ2unpsmFJtfiNYrQfFh4NvMSd7OlUceixvfw9MHJnc7s0V63-dLu38/pub?w=607&amp;h=426">
 
 ### SIM の取り出し
 
