@@ -11,12 +11,11 @@
 1. [Hello Arduino !! (Lチカ)](#user-content-hello-arduino--ledをチカチカさせる-通称lチカ)
 2. [温度センサーで温度を計測する](#user-content-温度センサーで温度を計測する)
 3. [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#user-content-lorawanでデータ送信をしてsoracom-harvestで可視化する)
-4. SORACOM Funnel で AWS IoT へデータを送り、CloudWatch で監視する
+4. [SORACOM Funnel で AWS IoT へデータを送り、CloudWatch で監視する](#ハンズオン-応用編--soracom-funnel-aws-iot-アダプタ)
 5. [あとかたづけ](#user-content-あとかたづけ)
 
 ## 準備するもの
 
-- 有効なAWSアカウント / 1つ
 - 有効なSORACOMアカウント / 1つ
 - パソコン / 1台
     - USB-Aポートを持ち、 Arduino との接続時にOSからシリアルポートとして利用可能なこと
@@ -443,40 +442,82 @@ LoRaグループ一覧の中から lora_demo0 をクリックします
 最後に 保存 を押せば、設定完了となります。
 
 ## 送信された生データを確認する
-Harvest の特に使用したスケッチをそのまま使います。
+#### Harvest の特に使用したスケッチをそのまま使います。デバイスからデータを送信している状態で、進めてください。
 
-- AWS IoT のコンソールを開き、[Test](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/test) をクリックします
-
+- AWS IoT のコンソールを開き、左側のメニューの[テスト](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/test) をクリックします
 - トピックのサブスクリプションで、トピック名 `sensor` を指定し「トピックへのサブスクライブ」をクリックします
-- １分に１度データが送信されているので、しばらく待つと受信した JSON データが表示されると思います。
-- payloads の中に、h や t が数値として含まれている事を確認してください
+![AWSIoT01](_imgs_lora/AWSIoT_01.png)
+
+- １分に１度データが送信されているので、しばらく待つと受信した JSON データが表示されます
+![AWSIoT02](_imgs_lora/AWSIoT_02.png)
+
+> payloads の中に、h や t が数値として含まれている事を確認してください
 
 ## アクションの作成
 - AWS IoT コンソールの左側のメニューから、ACT をクリックして、ルールを [作成](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/create/rule)します
-- 名前と説明は任意で入力します
-- 属性に `*` 、トピックフィルターに `sensor` を指定します
-- アクションの追加を押します
-- 「CloudWatch にメッセージデータを送信する」を選びます
-- メトリクス名「Humidity」 メトリクス名前空間「Sensor」 単位「Percent」 値「%{payloads.h}」を指定します
+名前と説明は任意で入力します
+属性に `*` 、トピックフィルターに `sensor` を指定します
+
+![AWSIoT03](_imgs_lora/AWSIoT_03.png)
+
+- アクションの追加を押し、「CloudWatch にメッセージデータを送信する」を選びます
+- メトリクス名 `Humidity` 、メトリクス名前空間 `Sensor` 、単位 `Percent` 、値 `%{payloads.h}` を指定します
 - 新しいロールの作成をクリックし、任意の名前（「AWSIoTtoCloudWatch」など）を指定し、「新しいロールの作成」をクリックします
-- アクションの追加を押します
+- IAMロール名から作成したロールを選択し、アクションの追加を押します
+
+![AWSIoT04](_imgs_lora/AWSIoT_04.png)
 
 ## メトリクスの確認
-これで、データが CloudWatch に送られたはずなので、[CloudWatch コンソール](https://ap-northeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-northeast-1)で確認してみましょう
+これで、データが CloudWatch に送られるはずなので、[CloudWatch コンソール](https://ap-northeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-northeast-1)で確認してみましょう
 
 - CloudWatch コンソールから[メトリクス](https://ap-northeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-northeast-1#metricsV2:)のリンクを開き、カスタム名前空間から `Sensor` を選びます
-
-> トラブルシュート
-> 反映が遅い場合があるので、Sensor が出てこない場合、数分間待ってみましょう
-
 - 範囲の定められていないメトリクス ＞ Humidity を選択すると、上部にグラフが表示されます
+
+![CW01](_imgs_lora/CW_01.png)
+
+### Try:
 - 「グラフ化したメトリクス」タブを選択し、期間を「１分」に変更してみましょう
-- 右上のドロップダウンから、自動更新間隔を指定すると、自動的にグラフが更新されます
+-  右上のドロップダウンから、自動更新間隔を指定すると、自動的にグラフが更新されます
 - 「グラフのオプション」タブから、左のY軸の最小・最大を 0 と 100 にするとわかりやすいでしょう
 - 「水平の注釈」で基準線を引く事が出来ますので、例えば 40 % のところに線を引いてみましょう
 
+#### トラブルシュート; Sensor が出てこない場合
+
+* 反映が遅い場合があるので、数分間待ってみましょう
+
 ## メトリクスアラームの設定
-TODO
+- グラフ化したメトリクスタブの、右側のアクションから、ベルのマークをクリックします
+![CW02](_imgs_lora/CW_02.png)
+
+- アラームの作成画面が開きますので、以下のように設定します
+### アラームのしきい値
+名前： LowHumidty (任意)
+説明： Humidty is lower than 40 (任意)
+次の時： 不等号を「＜」、数字を 40 に指定
+
+### 追加設定
+欠落データの処理方法: 無視（アラーム状態を維持する）
+
+![CW03](_imgs_lora/CW_03.png)
+
+### アクション設定
+アラームが次の時： 「状態: 警告」
+通知の送信先： 「新しいリスト」をクリックし、リストの名前(任意)を指定 例) LowHumidity
+メールリスト： メールアドレスを入力
+
+> アラームが次の時： 「状態： OK」でも、同じ設定を行う
+
+![CW04](_imgs_lora/CW_04.png)
+
+最後に「アラームの作成」をクリック
+
+![CW05](_imgs_lora/CW_05.png)
+
+入力したアドレスに確認メールが届くので、"Confirm subscription" のリンクをクリックすると、設定完了
+
+湿度を変化させてみて、アラートメールが飛ぶことを確認しましょう。
+
+![CW06](_imgs_lora/CW_06.png)
 
 # あとかたづけ
 
@@ -508,21 +549,10 @@ LoRaグループ自体には費用は発生しませんが、不要な課金を�
 1. 削除対象のLoRaグループに所属しているLoRaデバイスをすべて解除する
 2. 削除対象のLoRaグループを表示し **高度な設定** から削除を実行する
 
-## 手順
+## 2. CloudWatch Alarm を消す
+CloudWatch Alarm は 10 個までは無料枠に含まれますが、もし不要であれば削除しましょう
 
-こうご期待！
-
-# ハンズオン (応用編 / 超音波測距センサー HC-SR04)
-
-こうご期待！
-
-# ハンズオン (応用編 / HD44780互換LCDモジュール SD1602VBWB)
-
-こうご期待！
-
-# ハンズオン (応用編 / ダウンリンク送信)
-
-こうご期待！
+CloudWatch のコンソールで、設定したアラームを選択し、アクションから削除、で消すことが出来ます。
 
 # Appendix: Arduino IDEのインストールと起動方法
 
