@@ -2,7 +2,7 @@
 
 # 概要
 
-※本ハンズオンは *30分～60分* 程度を見込みます
+※本ハンズオンは *60分～90分* 程度を見込みます
 
 ## 全体構成
 
@@ -75,17 +75,6 @@ Arduinoの停止の方法は、電源(USBケーブル)を抜くことです
 
 マイコン全般に言えることはパソコンと違いシャットダウン処理などは原則として不要です
 
-### TRY; LEDを制御してみる
-
-*Blinkスケッチ* はLEDは1秒(=1,000ミリ秒)ごとに点滅するようにコーディングされています  
-いろんな改造をしてみましょう
-
-1. 500ミリ秒毎に変えてみましょう
-2. 点灯は2秒、消灯は1秒と間隔を変えてみましょう
-3. モールス信号 "SOS" を表現してみましょう
-    - ヒント: SOS => トントントン ツーツーツー トントントン
-    - ヒント: トンは150ms、ツーは300ms、休止は600ms
-
 ### トラブルシュート; コンパイル＆転送時; "指定されたファイルがありません"
 
 ![エラー画面](_imgs_lora/arduino-ide-notfound-arduino.png)
@@ -95,9 +84,9 @@ Arduinoを接続しているシリアルポートがOSから認識できてい�
 * 再接続をしてみてください
 * **ツール > シリアルポート**のメニューからArduinoが接続されてるシリアルポートを選択してください
 
-## 温度センサーで温度を計測する
+## 温度度センサーで温度と湿度を計測する
 
-それでは温度センサー(LM61CIZ)を取り付け、温度を実際に計測してみましょう
+それでは温湿度センサー(DHT11)を取り付け、温度と湿度を実際に計測してみましょう
 
 **※この段階ではまだLoRa開発シールドは取り付けません**
 
@@ -184,7 +173,7 @@ void loop() {
 
 息を吹きかけたりして、温度や湿度の変化を確認してみましょう
 
-> シリアルモニタはArduino開発で最も一般的な入出力I/Fです。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
+> シリアルモニタはArduino開発で最も一般的な入出力I/Fです。
 
 ### トラブルシュート; Arduinoを停止(USBケーブルを抜いた)ら、パソコンのCPUが100%になる
 
@@ -245,7 +234,7 @@ LoRa開発シールドをArduinoで利用するには、SORACOMからリリー�
 #### 新たなスケッチを作成する
 
 1. Arduino IDE にて **ファイル > 新規ファイル** で新たなスケッチウィンドウを立ち上げます
-2. **スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-1.0.1.zip* を選択してください  
+2. **スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-x.x.x.zip* を選択してください  
   ![インクルード](_imgs_lora/arduino-ide-load-lib.png)
 3. 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けてコンパイル＆転送をしてください
 
@@ -347,7 +336,7 @@ LoRaグループ一覧の中から `lora_demo0` をクリックします
 * バイナリパーサー設定: ON
 * フォーマット: `t:0:uint:16 h::uint:16`
 
-> バイナリパーサーの設定内容については、Appendix を参照してください
+> バイナリパーサーの設定内容については、[Appendix](#appendix-バイナリパーサー設定) を参照してください
 
 ![LoRaグループ Air](_imgs_lora/soracom-console-loragroup-air.png)
 
@@ -405,9 +394,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 
 2017/4/6にリリースされた [SORACOM Funnel](https://soracom.jp/services/funnel/) の新しいアダプタ [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT](https://aws.amazon.com/jp/iot/)に送り、CloudWatch　で監視をしてみましょう。
 
-※本ハンズオンは *60分～90分* 程度を見込みます
-
-### 対象者
+## 対象者
 
 * 有効なAWSアカウントを持っている
     * 本ハンズオンにおいては有料サービスを利用するため課金されることをご理解ください
@@ -425,14 +412,80 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 SORACOM Air for LoRaWAN から SORACOM Funnel を通過して AWS IoT に届いたデータに含まれる 湿度を CloudWatch へ Custom Metrics として渡します。
 湿度が一定値（４０％）を切った場合にメールで通知を行うような仕組みを、CloudWatch Alarm として作成します。
 
-## あとかたづけ
+## AWS IAM ユーザを作成する
+AWS IoT へデータを送信する事が出来るユーザを作成します。
 
-### 1. SORACOM Harvestの設定をする
+- [こちらのリンク](https://console.aws.amazon.com/iam/home?region=ap-northeast-1&state=hashArgs%23#/users$new?step=details)から、AWS IAM のコンソールを開きます
+
+- ユーザ名は、"AWSIoT"等、わかりやすい名前をつけ、APIキーが必要なので "プログラムによるアクセス" のチェックボックスを付け、次のステップへ進みます
+![IAM01](_imgs_lora/IAM_01.png)
+
+- 既存のポリシーを直接アタッチを選び、`iotdata` と検索窓に入れ、`AWSIoTDataAccess` にチェックボックスを入れ、次のステップに進みます
+![IAM02](_imgs_lora/IAM_02.png)
+
+- 確認画面で、ユーザの作成をクリックします
+
+- 完了画面では、アクセスキーIDと、シークレットアクセスキーをどこかに保存しておきます(CSVファイルをダウンロードしてもよい)
+![IAM03](_imgs_lora/IAM_03.png)
+
+## SORACOM Funnel 設定を行う
+- Menu > LoRaグループ をクリックすると、LoRaグループ一覧が表示されます
+LoRaグループ一覧の中から lora_demo0 をクリックします
+
+- SORACOM Funnel 設定を開いて、設定を ON にし、転送先サービスから AWS IoT を選びます
+- 転送先URLは、`https://data.iot.ap-northeast-1.amazonaws.com/sensor` と入力します
+- 認証情報の右の ＋ ボタンを押します
+![Funnel01](_imgs_lora/Funnel_01.png)
+
+- 先ほど作成した IAM ユーザの認証情報を入力します
+![Funnel02](_imgs_lora/Funnel_02.png)
+
+最後に 保存 を押せば、設定完了となります。
+
+## 送信された生データを確認する
+Harvest の特に使用したスケッチをそのまま使います。
+
+- AWS IoT のコンソールを開き、[Test](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/test) をクリックします
+
+- トピックのサブスクリプションで、トピック名 `sensor` を指定し「トピックへのサブスクライブ」をクリックします
+- １分に１度データが送信されているので、しばらく待つと受信した JSON データが表示されると思います。
+- payloads の中に、h や t が数値として含まれている事を確認してください
+
+## アクションの作成
+- AWS IoT コンソールの左側のメニューから、ACT をクリックして、ルールを [作成](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/create/rule)します
+- 名前と説明は任意で入力します
+- 属性に `*` 、トピックフィルターに `sensor` を指定します
+- アクションの追加を押します
+- 「CloudWatch にメッセージデータを送信する」を選びます
+- メトリクス名「Humidity」 メトリクス名前空間「Sensor」 単位「Percent」 値「%{payloads.h}」を指定します
+- 新しいロールの作成をクリックし、任意の名前（「AWSIoTtoCloudWatch」など）を指定し、「新しいロールの作成」をクリックします
+- アクションの追加を押します
+
+## メトリクスの確認
+これで、データが CloudWatch に送られたはずなので、[CloudWatch コンソール](https://ap-northeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-northeast-1)で確認してみましょう
+
+- CloudWatch コンソールから[メトリクス](https://ap-northeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-northeast-1#metricsV2:)のリンクを開き、カスタム名前空間から `Sensor` を選びます
+
+> トラブルシュート
+> 反映が遅い場合があるので、Sensor が出てこない場合、数分間待ってみましょう
+
+- 範囲の定められていないメトリクス ＞ Humidity を選択すると、上部にグラフが表示されます
+- 「グラフ化したメトリクス」タブを選択し、期間を「１分」に変更してみましょう
+- 右上のドロップダウンから、自動更新間隔を指定すると、自動的にグラフが更新されます
+- 「グラフのオプション」タブから、左のY軸の最小・最大を 0 と 100 にするとわかりやすいでしょう
+- 「水平の注釈」で基準線を引く事が出来ますので、例えば 40 % のところに線を引いてみましょう
+
+## メトリクスアラームの設定
+TODO
+
+# あとかたづけ
+
+## 1. SORACOM Harvestの設定をする
 
 SORACOM Harvestは有料のサービスです  
 ハンズオンが終了したら**必ず設定を確認し、不要な課金が発生しないよう**にしてください
 
-#### LoRaグループにSORACOM Harvestの設定を施す
+### LoRaグループにSORACOM Harvestの設定を施す
 
 **Menu > LoRaグループ** をクリックすると、LoRaグループ一覧が表示されます  
 LoRaグループ一覧の中から `lora_demo0` をクリックします
