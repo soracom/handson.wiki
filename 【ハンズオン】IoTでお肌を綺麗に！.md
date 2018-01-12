@@ -11,10 +11,12 @@
 1. [Hello Arduino !! (Lチカ)](#user-content-hello-arduino--ledをチカチカさせる-通称lチカ)
 2. [温度センサーで温度を計測する](#user-content-温度センサーで温度を計測する)
 3. [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#user-content-lorawanでデータ送信をしてsoracom-harvestで可視化する)
-4. [あとかたづけ](#user-content-あとかたづけ)
+4. SORACOM Funnel で AWS IoT へデータを送り、CloudWatch で監視する
+5. [あとかたづけ](#user-content-あとかたづけ)
 
 ## 準備するもの
 
+- 有効なAWSアカウント / 1つ
 - 有効なSORACOMアカウント / 1つ
 - パソコン / 1台
     - USB-Aポートを持ち、 Arduino との接続時にOSからシリアルポートとして利用可能なこと
@@ -23,11 +25,9 @@
 - Arduino UNO R3 ⇔ パソコン接続用 USBケーブル / 1本
 - LoRa Arduino 開発シールド / 1式
     - [購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録) が済んでいること
-- [温度センサー LM61CIZ](http://akizukidenshi.com/catalog/g/gI-02726/) / 1つ
-- ブレッドボード / 1つ
-- ジャンパワイヤ / 3本
+- [温湿度センサー DHT11](http://akizukidenshi.com/catalog/g/gM-09876/) / 1つ
 
-![準備するもの一覧](_imgs_lora/items.jpg)
+![準備するもの一覧](_imgs_lora/items_20180113.jpg)
 
 ## 受講における注意点
 
@@ -101,24 +101,17 @@ Arduinoを接続しているシリアルポートがOSから認識できてい�
 
 **※この段階ではまだLoRa開発シールドは取り付けません**
 
-### 1. 温度センサーを取り付ける
+### 1. 温湿度センサーを取り付ける
 
-Arduinoを停止した後 1/Arduino本体 2/ブレッドボード 3/温度センサー(LM61CIZ) 4/ジャンパワイヤー それぞれを準備し、下記の通り接続してください
+Arduinoを停止した後 温湿度センサー(DHT11) を準備し、下記の通り接続してください
 
-![接続図](_imgs_lora/arduino+lm61ciz.png)
+![接続図](_imgs_lora/DHT11.jpg)
 
-ブレッドボードと温度センサー(LM61CIZ)を実際につなげたところ
-
-![ブレッドボードと温度センサー(LM61CIZ)を実際につなげたところ](_imgs_lora/IMG_6935.JPG)
-![横から見た様子](_imgs_lora/IMG_6936.JPG)
-![Arduinoとの接続](_imgs_lora/IMG_6953.JPG)
+DIGITAL ピンの 8〜10 に、+ out - がそれぞれ繋がるように刺します。
 
 **注意点**
 
-* 温度センサー(LM61CIZ)の取り付け向きに注意してください。平らになっている面がポイントです
-* ジャンパワイヤーの色自体には意味がありません。お好きな色をお使いください  
-  (一般的には電源 (VCCとかVsとか書かれている) には赤を、GNDには黒を使います)
-* Arduino上には複数 *GND* が存在します。どの *GND* に接続しても大丈夫です
+* 温湿度センサー(DHT11)の取り付け向きに注意してください。水色の部分が外側を向きます。
 
 ### 2. 新たなスケッチを実行する
 
@@ -126,9 +119,19 @@ Arduinoを停止した後 1/Arduino本体 2/ブレッドボード 3/温度セン
 
 この時点では、前の *Blink*スケッチ が動作しているため、LEDが点滅しています
 
-**注意点** 
+**注意点**
 
-* この時点で温度センサー(LM61CIZ)が **「触れないくらいに熱くなってきた」「焦げ臭い匂いがしてきた」** 場合は、USBケーブルを抜いてArduinoを停止し、再度接続を確認してください
+* この時点で温湿度センサー(DHT11)が **「触れないくらいに熱くなってきた」「焦げ臭い匂いがしてきた」** 場合は、USBケーブルを抜いてArduinoを停止し、再度接続を確認してください
+
+#### ライブラリをインストールする
+温湿度センサー(DHT11)を使用するためのライブラリをインストールします。
+
+- メニューのスケッチ＞ライブラリをインクルード＞ライブラリを管理を選びます。
+- 右上のフィルタに、SimpleDHT と入力します。
+- クリックして選択をし、"インストール" を押してインストールします
+- インストールがおわったら、閉じる、で閉じます。
+
+![ライブラリのインストール](_imgs_lora/install_simpleDHT.png)
 
 #### 新たなスケッチを作成する
 
@@ -138,23 +141,35 @@ Arduinoを停止した後 1/Arduino本体 2/ブレッドボード 3/温度セン
 ※その際スケッチを保存するように言われることがありますが適切なファイル名を指定して保存してください
 
 ```c
-#define SENSOR_PIN 0 //analog pin
-#define PROBE_INTERVAL 5000 //msec
+#include <SimpleDHT.h>
+#define PWR_PIN 8
+#define DATA_PIN 9
+#define GND_PIN 10
+
+SimpleDHT11 dht11;
 
 void setup() {
   Serial.begin(9600);
+  pinMode(GND_PIN, OUTPUT);
+  pinMode(PWR_PIN, OUTPUT);
+  digitalWrite(GND_PIN, LOW);
+  digitalWrite(PWR_PIN, HIGH);
+  delay(1500);
 }
 
 void loop() {
-  int v, tv;
-  float t;
-  v = analogRead(SENSOR_PIN);
-  tv  = map(v, 0, 1023, 0, 5000);
-  t = map(tv, 300, 1600, -300, 1000) / 10.0;
-  char buf[7];
-  dtostrf(t, -1, 2, buf); /* Arduino UNO R3 cannot cast float to char */
-  Serial.println(buf);
-  delay(PROBE_INTERVAL);
+  byte temperature = 0;
+  byte humidity = 0;
+  int err = SimpleDHTErrSuccess;
+  if ((err = dht11.read(DATA_PIN, &temperature, &humidity, NULL)) != SimpleDHTErrSuccess) {
+    Serial.print("Read DHT11 failed, err="); Serial.println(err);delay(1000);
+    return;
+  }
+
+  Serial.print((int)temperature); Serial.print(" *C, ");
+  Serial.print((int)humidity); Serial.println(" %");
+
+  delay(1500);
 }
 ```
 
@@ -163,11 +178,13 @@ void loop() {
 実行し始めると、先ほどまで点滅していたLEDは点灯状態となります  
 計測された温度は *シリアルモニタ* というところに表示されるので、それを確認します
 
-**ツール > シリアルモニタ** で下記のように温度が表示されていることがわかります
+**ツール > シリアルモニタ** で下記のように温度と湿度が表示されていることがわかります
 
-![シリアルモニタの様子](_imgs_lora/arduino-ide-serialmonitor-tempture.png)
+![シリアルモニタの様子](_imgs_lora/DHT11_test.png)
 
-シリアルモニタはArduino開発で最も一般的な入出力I/Fです。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
+息を吹きかけたりして、温度や湿度の変化を確認してみましょう
+
+> シリアルモニタはArduino開発で最も一般的な入出力I/Fです。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
 
 ### トラブルシュート; Arduinoを停止(USBケーブルを抜いた)ら、パソコンのCPUが100%になる
 
@@ -177,7 +194,7 @@ void loop() {
 
 ## LoRaWANでデータ送信をしてSORACOM Harvestで可視化する
 
-それでは温度センサー(LM61CIZ)で計測した温度データをLoRaWANを経由してSORACOM Harvestに送信し可視化してみましょう
+それでは温湿度センサー(DHT11)で計測した温度データをLoRaWANを経由してSORACOM Harvestに送信し可視化してみましょう
 
 **いったんArdinoは停止し、温度センサーもすべて取り外してください**
 
@@ -201,19 +218,17 @@ void loop() {
 
 * LoRaアンテナケーブルのコネクタはとても小さいため、取り付けができていない場合もあります。不安がある場合はチューターにご確認ください。またコネクタを破損しないよう、取り付け時および取り外しの際にはご注意ください（原則保証外です）
 
-### 2. 温度センサーを取り付ける(再)
+### 2. 温湿度センサーを取り付ける(再)
 
-LoRa開発シールドの上に、先ほどと同じ様に温度センサー(LM61CIZ)を取り付けます
+LoRa開発シールドの上に、先ほどと同じ様に温湿度センサー(DHT11)を取り付けます
+先ほどと同様に、DIGITAL ピンの 8〜10 に、+ out - がそれぞれ繋がるように刺します
 
-![LoRa開発シールドの上にセンサーを取り付けた様子](_imgs_lora/IMG_6940.JPG)
+![LoRa開発シールドの上にセンサーを取り付けた様子](_imgs_lora/DHT11_AL50.JPG)
 
-**注意点**
-
-* Arduino上の表記と若干違うため、ピンの位置は再度確認するようにしてください。位置自体は全く同じです
 
 この時点で、下記のようになっているはずですので、確認をしてください
 
-![全体](_imgs_lora/IMG_6954.JPG)
+![全体](_imgs_lora/IMG_8576.JPG)
 
 ### 3. スケッチを実行する
 
@@ -235,15 +250,27 @@ LoRa開発シールドをArduinoで利用するには、SORACOMからリリー�
 3. 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けてコンパイル＆転送をしてください
 
 ```c
-#define SENSOR_PIN 0 //analog pin
-#define PROBE_INTERVAL 5000 //msec
-
 #include <lorawan_client.h>
-LoRaWANClient lorawan;
+#include <SimpleDHT.h>
+
+#define DATA_PIN 9
+#define POWER_PIN 8
+#define GND_PIN 10
+#define INTERVAL 60000
+#define WAKEUP_WAIT 1500
+
+LoRaWANClient client;
+SimpleDHT11 dht11;
 
 void setup() {
+  pinMode(GND_PIN, OUTPUT);
+  pinMode(POWER_PIN, OUTPUT);
+  digitalWrite(GND_PIN, LOW);
+  digitalWrite(POWER_PIN, HIGH);
+
   Serial.begin(9600);
-  if(! lorawan.connect(true))
+  Serial.println("Connecting ... \n");
+  if(! client.connect())
   {
     Serial.println(" failed to connect. Halt...");
     for(;;){};
@@ -252,19 +279,24 @@ void setup() {
 }
 
 void loop() {
-  int v, tv;
-  float t;
-  v = analogRead(SENSOR_PIN);
-  tv  = map(v, 0, 1023, 0, 5000);
-  t = map(tv, 300, 1600, -300, 1000) / 10.0;
-  char buf[7];
-  dtostrf(t, -1, 2, buf); /* Arduino UNO R3 cannot cast float to char */
-  Serial.println(buf);
-  char json[13];
-  sprintf(json, "{\"t\":%s}", buf);
-  Serial.println(json);
-  lorawan.sendData(json);
-  delay(PROBE_INTERVAL);
+  unsigned long t, p;
+  t=millis();
+
+  byte temperature = 0;
+  byte humidity = 0;
+  int err = SimpleDHTErrSuccess;
+  if ((err = dht11.read(DATA_PIN, &temperature, &humidity, NULL)) != SimpleDHTErrSuccess) {
+    Serial.print("Read DHT11 failed, err="); Serial.println(err);delay(1000);
+    return;
+  }
+  Serial.print((int)temperature); Serial.print(" C, ");
+  Serial.print((int)humidity); Serial.println(" % ");
+
+  p = ( (unsigned long)temperature << 16 ) + (unsigned long)humidity;
+
+  client.sendData( p );
+
+  delay(t+INTERVAL-millis()); // Wait for next loop
 }
 ```
 
@@ -272,7 +304,7 @@ void loop() {
 
 実行し始めると、シリアルモニタは下記通りとなり、テキスト・JSONそれぞれの形式で温度が表示されるのと同時に、LoRaWAN通信をしている様子が確認できます
 
-![シリアルモニタの様子](_imgs_lora/tempture_sensor_LM61CIZ-serialMonitor-LoRaWAN.png)
+![シリアルモニタの様子](_imgs_lora/DHT11_to_LoRa_consoleout.png)
 
 ### 4. SORACOM Harvestの設定をする
 
@@ -306,13 +338,16 @@ void loop() {
 
 LoRaグループ一覧の中から `lora_demo0` をクリックします
 
-![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup.png)
+![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup-DHT11.png)
 
 **SORACOM Air for LoRaWAN 設定** を下記の通りにしてください  
-※通常は変更の必要はありませんが、変更したら **保存** をクリックしてください
 
 * SORACOM LoRa Space を利用: **利用する**
 * LoRa ネットワークセットID: **------**
+* バイナリパーサー設定: ON
+* フォーマット: `t:0:uint:16 h::uint:16`
+
+> バイナリパーサーの設定内容については、Appendix を参照してください
 
 ![LoRaグループ Air](_imgs_lora/soracom-console-loragroup-air.png)
 
@@ -345,11 +380,11 @@ LoRaデバイスをSORACOM Harvestが有効なLoRaグループに所属させた
 
 **Menu > LoRaデバイス管理** をクリックし、データを表示させたいLoRaデバイスのチェックボックスを選択した後、**操作 > データを確認** にてデータを確認することができます
 
-![SORACOM Harvest](_imgs_lora/LoRaWAN-Harvest.png)
+![SORACOM Harvest](_imgs_lora/LoRaWAN-Harvest-DHT11.png)
 
 #### 変化を楽しむ
 
-温度センサー(LM61CIZ)を指でつまんでみると温度が変化します
+温湿度センサー(DHT11)に息を吹きかけたりすると、温度や湿度が変化します
 
 SORACOM Harvestは標準では手動での表示更新であるため更新ボタンを押す、もしくは自動更新をONにしてください
 
@@ -365,6 +400,30 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 #### トラブルシュート; SORACOM Harvestにデータが表示されない
 
 * 表示期間が合ってないことがあります。調整してみてください
+
+# ハンズオン (応用編 / SORACOM Funnel AWS IoT アダプタ)
+
+2017/4/6にリリースされた [SORACOM Funnel](https://soracom.jp/services/funnel/) の新しいアダプタ [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT](https://aws.amazon.com/jp/iot/)に送り、CloudWatch　で監視をしてみましょう。
+
+※本ハンズオンは *60分～90分* 程度を見込みます
+
+### 対象者
+
+* 有効なAWSアカウントを持っている
+    * 本ハンズオンにおいては有料サービスを利用するため課金されることをご理解ください
+    * AWSの基本的なサービスは利用可能である
+        * Amazon EC2のインスタンス作成・停止などの操作が行える
+        * Amazon S3のバケット作成・削除などの操作が行える
+        * AWS IAMのロールやポリシーを理解し、作成・削除などの操作が行える
+
+## 全体構成
+
+![全体像](https://docs.google.com/drawings/d/e/2PACX-1vRTfVLBmqRBAX3rUXCrBYZf3uIwJukOYou2b6-naMrrHAsTS2nCf4Z0rFmqgd2EwmuentZ_gGhd4dOw/pub?w=960&h=720)
+
+### 解説
+
+SORACOM Air for LoRaWAN から SORACOM Funnel を通過して AWS IoT に届いたデータに含まれる 湿度を CloudWatch へ Custom Metrics として渡します。
+湿度が一定値（４０％）を切った場合にメールで通知を行うような仕組みを、CloudWatch Alarm として作成します。
 
 ## あとかたづけ
 
@@ -395,188 +454,6 @@ LoRaグループ自体には費用は発生しませんが、不要な課金を�
 
 1. 削除対象のLoRaグループに所属しているLoRaデバイスをすべて解除する
 2. 削除対象のLoRaグループを表示し **高度な設定** から削除を実行する
-
-# ハンズオン (応用編 / SORACOM Funnel AWS IoT アダプタ)
-
-2017/4/6にリリースされた [SORACOM Funnel](https://soracom.jp/services/funnel/) の新しいアダプタ [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT](https://aws.amazon.com/jp/iot/)、さらには[Amazon Elasticsearch Service](https://aws.amazon.com/jp/elasticsearch-service/)で可視化します
-
-※本ハンズオンは *60分～90分* 程度を見込みます
-
-### 対象者
-
-* [LoRa Arduino 開発シールドを使用したハンズオン](#lora-arduino-%E9%96%8B%E7%99%BA%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%89%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にて SORACOM Harvestでデータの可視化まで達成でき、同じものを用意できる
-* 有効なAWSアカウントを持っている
-    * 本ハンズオンにおいては有料サービスを利用するため課金されることをご理解ください
-    * AWSの基本的なサービスは利用可能である
-        * Amazon EC2のインスタンス作成・停止などの操作が行える
-        * Amazon S3のバケット作成・削除などの操作が行える
-        * AWS IAMのロールやポリシーを理解し、作成・削除などの操作が行える
-
-## 全体構成
-
-![全体像](https://docs.google.com/drawings/d/14FgP4PQ0F0BGeeJh0L8gM8PaeF1CSZmp9hTkPMgSBIU/pub?w=960&amp;h=720)
-
-### 解説
-
-SORACOM Air for LoRaWAN から SORACOM Funnel を通過した場合のデータフォーマットがHEXデータであるため※デコードが必要です  
-※SORACOM-LoRaWANライブラリを使用した場合。2017年4月現在
-
-本ハンズオンでは AWS Lambda によってHEXデータを生データに変換し、改めてAWS IoTのルールエンジンにて振り分けて Amazon Elasticsearch Serviceへデータ送信を行います
-
-### SORACOM Air for LoRaWAN でデータ送信を行った場合において SORACOM Funnel で出力されるデータフォーマットについて
-
-SORACOM Funnel では送信データ形式をいくつか選ぶことができます  
-LoRaデバイスから `{"t":31.30}` というJSONデータを送った場合、それぞれで下記のような違いがあります
-
-送信データ形式: (指定しない) or テキスト → `payloads` に **テキスト** としてJSONデータが格納されており、実際は `data` にHEX形式で格納されています
-
-```
-// 指定なし or テキスト
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822045245,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": "{\"date\": \"2017-04-10T11:00:42.185191\", \"gatewayData\": [{\"date\": \"2017-04-10T11:00:42.185191\", \"rssi\": -47, \"snr\": 11.5, \"gwid\": \"000b78XXXXXXXXXX\", \"channel\": 926400000}], \"data\": \"7b2274223a32352e35307d\", \"deveui\": \"000b78fYYYYYYYYY\"}",
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
-```
-
-送信データ形式: (JSON) → すべてJSONとして取り扱っており `payloads` -> `data` にHEX形式で格納されています
-
-```
-// JSON
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822207364,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": {
-    "date": "2017-04-10T11:03:24.386070",
-    "gatewayData": [
-      {
-        "date": "2017-04-10T11:03:24.386070",
-        "rssi": -103,
-        "snr": -10.2,
-        "gwid": "000b78XXXXXXXXXX",
-        "channel": 923400000
-      }
-    ],
-    "data": "7b2274223a32362e30307d",
-    "deveui": "000b78fYYYYYYYYY"
-  },
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
-```
-
-送信データ形式: (バイナリ) → `payloads` に **JSONをBase64エンコードしたテキスト** としてJSONデータが格納されており、実際は Base64デコードした後のJSONの `data` にHEX形式で格納されています
-
-```
-// binary
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822410301,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": "eyJkYXRlIjogIjIwMTctMDQtMTBUMTE6MDY6NDcuMTQ1Mzk1IiwgImdhdGV3YXlEYXRhIjogW3siZGF0ZSI6ICIyMDE3LTA0LTEwVDExOjA2OjQ3LjE0NTM5NSIsICJyc3NpIjogLTQyLCAic25yIjogMTAuMiwgImd3aWQiOiAiMDAwYjc4ZmZmZWIwMDAwNiIsICJjaGFubmVsIjogOTI2NDAwMDAwfV0sICJkYXRhIjogIjdiMjI3NDIyM2EzMzMxMmUzMzMwN2QiLCAiZGV2ZXVpIjogIjAwMGI3OGZmZmUwNTA3NDQifQ==",
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
-
-// payloads => Base64 encode
-{
-  "date": "2017-04-10T11:06:47.145395",
-  "gatewayData": [
-    {
-      "date": "2017-04-10T11:06:47.145395",
-      "rssi": -42,
-      "snr": 10.2,
-      "gwid": "000b78XXXXXXXXXX",
-      "channel": 926400000
-    }
-  ],
-  "data": "7b2274223a33312e33307d",
-  "deveui": "000b78fYYYYYYYYY"
-}
-```
-
-#### 要するに
-
-* FunnelからはJSONで出力される
-* 送信データ形式が 指定なし、テキスト、バイナリ においては、 `payloads` を必ず再JSONパースもしくはBase64エンコードする手間が必要
-    * 送信データ形式がJSONにおいて、LoRaデバイスが壊れたJSONを送信した場合は TODO
-* すべてのケースにおいて `payloads` 内の `data` に HEX形式でデータ格納がされており、pack関数等で生データ化する必要あり
-
-### AWS Lambda
-
-```
-# runtime = python2.7
-import json
-import boto3
-iot = boto3.client('iot-data', region_name='ap-northeast-1')
-
-def lambda_handler(event, context):
-    event["payloads"]["data"] = json.loads(event["payloads"]["data"].decode('hex')) # NOTE: Replace decoded hex data in payloads.data 
-    iot.publish(topic='from_lambda/{0}'.format(event["deviceId"]), qos=0, payload=json.dumps(event))
-    return None
-```
-
-### AWS IoT / Rule
-
-```
-{
-    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:rule/from_funnel",
-    "rule": {
-        "ruleName": "from_funnel",
-        "awsIotSqlVersion": "2016-03-23",
-        "description": "Receive data from SORACOM Funnel that throught to AWS Lambda",
-        "ruleDisabled": false,
-        "actions": [
-            {
-                "lambda": {
-                    "functionArn": "arn:aws:lambda:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:function:extract_funnel_payload_pub_to_awsiot"
-                }
-            }
-        ],
-        "sql": "SELECT * FROM 'from_funnel/#'"
-    }
-}
-
-{
-    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT:rule/from_lambda",
-    "rule": {
-        "ruleName": "from_lambda",
-        "awsIotSqlVersion": "2016-03-23",
-        "ruleDisabled": false,
-        "sql": "SELECT * FROM 'from_lambda/#'",
-        "actions": [
-            {
-                "elasticsearch": {
-                    "endpoint": "https://search-testing-awsiot0-kqdmmlv3urjzxpeh72xocljz4e.ap-northeast-1.es.amazonaws.com",
-                    "id": "${newuuid()}",
-                    "type": "lora-tempture",
-                    "index": "testing-awsiot0",
-                    "roleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT:role/testing_awsiot_put"
-                }
-            }
-        ]
-    }
-}
-```
 
 ## 手順
 
@@ -622,70 +499,23 @@ _※2017年4月現在_
 
 詳細は[LoRaWAN ゲートウェイ/デバイス ハードウェアセットアップガイド](https://dev.soracom.io/jp/start/lora_hw/)をご覧ください
 
-# Appendix: Arduino IDE シリアルモニタの使い方
+# Appendix: バイナリパーサー設定
+今回バイナリパーサー設定として、`t:0:uint:16 h::uint:16` を指定していますが、これは以下のような意味となります。
 
-こうご期待！
+- 0 バイトめから、16 bit 分を取り、uint(±のない正の整数) として解釈し、それを "t" というパラメータとする
+- 続き(17bitめ)から、16 bit 分を取り、uint(±のない正の整数) として解釈し、それを "h" というパラメータとする
 
-# Appendix: Arduino UNO R3を電池で動かす
-
-Arduino UNO R3は 9Vの電池(006P)で動作させることが可能です
-
-## 必要なもの
-
-* [2.1mm DCプラグ付バッテリースナップ](http://akizukidenshi.com/catalog/g/gP-07356/)
-* 006P形 9V電池
-
-## このような形になります
-
-![9V乾電池接続の図](_imgs_lora/IMG_6956.JPG)  
-
-## 持続時間
-
-検証中です
-
-### Appendix: 各言語におけるデコード
-
-#### Python 2.7
-
-Base64デコード
+こうすることで、送信時に
 
 ```
-import base64
-raw_data = base64.b64decode(base64ed_str)
+p = ( (unsigned long)temperature << 16 ) + (unsigned long)humidity;
 ```
 
-HEX文字列デコード
+として、１つのデータにした温度と湿度のデータを分離する事が出来ます
 
-```
-raw_data = '7b2274223a33312e33307d'.decode('hex')
-```
+例えば、001b0032 というデータがあったとしたら、
 
-#### Perl
+0x001b = 27 度
+0x0032 = 50 ％
 
-Base64デコード
-
-```
-use MIME::Base64;
-$raw_data = decode_base64($base64ed_str)
-```
-
-HEX文字列デコード
-
-```
-$raw_data =  pack("H*", "7b2274223a33312e33307d")
-```
-
-#### Ruby
-
-Base64デコード
-
-```
-require 'base64'
-raw_data = Base64.decode64(base64ed_str)
-```
-
-HEX文字列デコード
-
-```
-raw_data = ["7b2274223a33312e33307d"].pack("H*")
-```
+となります。
