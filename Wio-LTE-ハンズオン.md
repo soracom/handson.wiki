@@ -274,19 +274,19 @@ Wio LTE に 添付されているアンテナ2本を取り付けます (**※ア
 
 Wio LTE に SIM (nanoサイズ) を取り付けます
 
-![Wio LTE に nano SIM を取り付ける](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert2.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ_jUPQyYsHnk0v5yFZpdbJ6n7l2U6Pf1SexxpQ1DyvrxYVbiDTmfT2GjyUmZpR7Dc2dtZneXpkFqZz/pub?w=512&amp;h=442">
 
-![nano SIM を挿入する場所](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert1.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSwPTv2PRU9Sxq-thctJFAXYsvqCrVeur2z_MdOUXAFQgBSBs8Y7gf7qAoncLHNLvUqyXYFlgeJFqGR/pub?w=628&amp;h=340">
 
-![SIM が入っているかを確認](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-insert3.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT5pGqV7ZI9hIqRMUzrF-8ItqZ2unpsmFJtfiNYrQfFh4NvMSd7OlUceixvfw9MHJnc7s0V63-dLu38/pub?w=566&amp;h=432">
 
 ### SIM の取り出し
 
 SIM の取り出し方も一緒に紹介いたします
 
-![Wio LTE から SIM を取り出す](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove1.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSHV26TeW7Z3rEbr-OOVQ-6GyI8GijLNChn5ayEspNVPZqmbZTj3pkDdBCZhLEetrMqLdDuXm-GpQk9/pub?w=683&amp;h=322">
 
-![Wio LTE から SIM を取り出した様子](https://blog.soracom.jp/images/2017-10-30-wiolte-usage-faq/sim-remove2.jpg)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRn4PgJFdW-IV-Fr4JTq7dj6wz4KBSyG3pM6W4Wxdbtt-FunzEy4aSK1_QpssqfoATEWfP_9IJL8vtV/pub?w=508&amp;h=370">
 
 **抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
 
