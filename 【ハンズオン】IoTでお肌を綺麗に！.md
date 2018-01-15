@@ -461,7 +461,7 @@ LoRaグループ一覧の中から lora_demo0 をクリックします
 ![AWSIoT03](_imgs_lora/AWSIoT_03.png)
 
 - アクションの追加を押し、「CloudWatch にメッセージデータを送信する」を選びます
-- メトリクス名 `Humidity` 、メトリクス名前空間 `Sensor` 、単位 `Percent` 、値 `%{payloads.h}` を指定します
+- メトリクス名 `Humidity` 、メトリクス名前空間 `Sensor` 、単位 `Percent` 、値 `${payloads.h}` を指定します
 - 新しいロールの作成をクリックし、任意の名前（「AWSIoTtoCloudWatch」など）を指定し、「新しいロールの作成」をクリックします
 - IAMロール名から作成したロールを選択し、アクションの追加を押します
 
@@ -598,7 +598,9 @@ p = ( (unsigned long)temperature << 16 ) + (unsigned long)humidity;
 
 例えば、001b0032 というデータがあったとしたら、
 
+```
 0x001b = 27 度
 0x0032 = 50 ％
+```
 
 となります。
