@@ -57,7 +57,7 @@ RSTボタンを利用した通常モードへの移行
 
 #### 確認方法
 
-後述する「Virtual COM Port ドライバ」がインストールされていれば、デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
+後述する「Virtual COM Port ドライバ」がインストールされていれば、デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
 
 「不明なデバイス」等になっている場合は、このページの後半で解説している「Virtual COM Port ドライバ」をインストールしてください
 
@@ -78,7 +78,7 @@ DFUモードへの移行方法
 
 #### 確認
 
-デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
+デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
 
 ![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
 
@@ -124,7 +124,7 @@ DFUモードへの切り替え方は、このページの前半で確認して�
 
 ![](https://github.com/SeeedJP/WioLTEforArduino/wiki/img/11.png)
 
-### 2-6. デバイスマネージャの *ユニバーサル シリアル バス デバイス* の一覧に **STM32 BOOTLOADER** が表示されていれば成功です
+### 2-6. デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STM32 BOOTLOADER** が表示されていれば成功です
 
 ![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
 
