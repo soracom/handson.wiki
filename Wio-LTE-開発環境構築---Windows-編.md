@@ -159,9 +159,9 @@ Wio LTE を Arduino IDE で扱えるようにするための機能を追加し�
 
 スタートメニュー内の **Arduino** をダブルクリックします
 
-### 5-2. メニューの [Arduino] > [Preferences...]  
+### 5-2. Arduino IDE の [ファイル] > [環境設定]  
 
-![Preferences](http://drive.google.com/uc?export=view&id=14ohj6_a8k-ENlQKHelaalB_iid-W4Zg3)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRfOPHq6O844LQMs1CAdR-FpQ6-fKCaZux-OP42_GWksmxDcj6SFrcefLhuNiEsgPr9UPtn9EnTIAAK/pub?w=285&amp;h=387">
 
 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします
 
