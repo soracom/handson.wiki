@@ -535,7 +535,7 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
 ### 2-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
 
-* 接続先サービス: *AWS IoT*
+* 転送先サービス: *AWS IoT*
 * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
 * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
 * 送信データ形式: *JSON*
