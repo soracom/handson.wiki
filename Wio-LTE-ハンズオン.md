@@ -292,6 +292,11 @@ SIM の取り出し方も一緒に紹介いたします
 
 ## 3. SORACOM Harvest の設定をする
 
+**※ SORACOM のアカウントをお持ちでない方:** [SORACOM アカウントの作成](https://dev.soracom.io/jp/start/console/#account) の手順に沿って作成してください   
+（有効なクレジットカード(1枚) と この場で確認可能なメールアドレス(1つ)が必要です）
+
+**※ SORACOM アカウントを持っているが SIM を登録していない場合:** [Air SIM の登録](https://dev.soracom.io/jp/start/console/#registsim) の手順に沿って登録してください
+
 ### 3-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
 ![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
