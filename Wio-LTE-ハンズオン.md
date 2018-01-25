@@ -651,6 +651,7 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 ### 3-4. SORACOM Beam の設定では、下記の通り入力し、保存してください
 
 * 設定名: `to-amazon-mq`
+* 種別: *Other MQTT Broker*
 * プロトコル: *MQTTS*
 * ホスト名: **ハンズオン運営から入手 (amazonmq-host)**
 * ポート番号: **ハンズオン運営から入手 (amazonmq-port)**
