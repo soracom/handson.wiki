@@ -755,7 +755,7 @@ WebSockets Client では、下記の値を入力して [Connect] をクリック
 * Publish
     * Websockets Client の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
     例: `h1203/04/device`
-    * **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます
+    * **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます (同時に Websockets Client の Subscribe メッセージの方にも表示されます)
 
 ![mqtt-pub-sub](https://docs.google.com/drawings/d/e/2PACX-1vRxkDNums9W_ZrVgBfi6M0apq9TA0cx4rT8gjmgqkOxRsMxPl0ktDZwQX-oOTC8UJG-cKt2FVw1Wy_R/pub?w=960&h=720)
 
