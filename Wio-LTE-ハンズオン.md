@@ -274,11 +274,7 @@ Wio LTE に 添付されているアンテナ2本を取り付けます (**※ア
 
 Wio LTE に SIM (nanoサイズ) を取り付けます
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ_jUPQyYsHnk0v5yFZpdbJ6n7l2U6Pf1SexxpQ1DyvrxYVbiDTmfT2GjyUmZpR7Dc2dtZneXpkFqZz/pub?w=512&amp;h=442">
-
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vSwPTv2PRU9Sxq-thctJFAXYsvqCrVeur2z_MdOUXAFQgBSBs8Y7gf7qAoncLHNLvUqyXYFlgeJFqGR/pub?w=628&amp;h=340">
-
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vT5pGqV7ZI9hIqRMUzrF-8ItqZ2unpsmFJtfiNYrQfFh4NvMSd7OlUceixvfw9MHJnc7s0V63-dLu38/pub?w=607&amp;h=426">
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ_jUPQyYsHnk0v5yFZpdbJ6n7l2U6Pf1SexxpQ1DyvrxYVbiDTmfT2GjyUmZpR7Dc2dtZneXpkFqZz/pub?w=398&amp;h=344"><img src="https://docs.google.com/drawings/d/e/2PACX-1vSwPTv2PRU9Sxq-thctJFAXYsvqCrVeur2z_MdOUXAFQgBSBs8Y7gf7qAoncLHNLvUqyXYFlgeJFqGR/pub?w=504&amp;h=244">
 
 ### SIM の取り出し
 
