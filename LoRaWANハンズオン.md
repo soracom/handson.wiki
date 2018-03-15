@@ -381,11 +381,15 @@ LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属さ�
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTxvTubi5ZHqgI1D37f2_vyB2kkMeU_ykvX0oma2yalU4-XfIdzqp1cQWvj83g6EvpMjn3wxyDkygoD/pub?w=927&amp;h=672">
 
-### 7-1. 変化を楽しむ
+### 7-1. 変化を確認してみる
 
 温度センサー (LM61CIZ) を指でつまんでみると温度が変化します
 
 SORACOM Harvestは標準では手動での表示更新であるため更新ボタンを押す、もしくは自動更新をONにしてください
+
+## 8. Arduino を停止する
+
+動作が確認出来たら Arduino を停止します
 
 ### トラブルシュート; sendCmd: lorawan join otta の結果が "unseccess"
 
@@ -399,36 +403,6 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 ### トラブルシュート; SORACOM Harvest にデータが表示されない
 
 * 「表示期間」が合ってないことがあります。調整してみてください
-
-<h1 id="fin"> あとかたづけ</h1>
-
-## 1. SORACOM Harvestの設定をする
-
-SORACOM Harvestは有料のサービスです  
-ハンズオンが終了したら**必ず設定を確認し、不要な課金が発生しないよう**にしてください
-
-### 1-1. LoRa グループに SORACOM Harvest の設定を行う
-
-**Menu > LoRa グループ** をクリックすると、LoRa グループ一覧が表示されます  
-LoRa グループ一覧の中から `lora_demo0` をクリックします
-
-![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup.png)
-
-**SORACOM Harvest 設定** を下記の通りにした後 **保存** をクリックしてください  
-※ONの時に出た様なダイアログは出ません
-
-* **OFF**
-
-![LoRaグループ Harvest](_imgs_lora/soracom-console-loragroup-harvest-on.png)
-
-### オプション; LoRa グループを削除する
-
-LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM Harvest の費用は発生しませんが、今後の不要な課金を避けるためにも削除をお勧めします
-
-手順は以下の通り
-
-1. 削除対象の LoRa グループに所属しているLoRaデバイスをすべて解除する
-2. 削除対象の LoRa グループを表示し **高度な設定** から削除を実行する
 
 <h1 id="es1">【作業】SORACOM Funnel でクラウドサービスを活用する</h1>
 
@@ -541,6 +515,75 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 正しく送信されていれば、運営側で表示している AWS IoT Core のデータモニターツールに表示されます
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
+
+## 8. Arduino を停止する
+
+動作が確認出来たら Arduino を停止します
+
+<h1 id="fin">おわりに</h1>
+
+おつかれさまでした  
+LoRaWAN ハンズオンは以上で終了です。最後に注意点の確認をお願いいたします
+
+## 《知識》今後の費用について
+
+SORACOM Air for LoRaWAN の費用は[ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) ならびに[ご利用料金 - LoRaゲートウェイ](https://soracom.jp/services/air/lora/gw_price/) をご覧ください
+
+### SORACOM Harvest
+
+本ハンズオンで使用した SORACOM Harvest は、**実際の通信の有無に限らず** SORACOM Harvest が利用可能状態の LoRa デバイスの数に応じて日当たりのオプション料金が発生します  
+ハンズオンが終了したら**必ず設定を確認し、不要な課金が発生しないよう**にしてください  
+費用については [ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) をご覧ください
+
+以下、片付け方法です
+
+#### 1. LoRa グループに SORACOM Harvest の設定を行う
+
+**Menu > LoRa グループ** をクリックすると、LoRa グループ一覧が表示されます  
+LoRa グループ一覧の中から `lora_demo0` をクリックします
+
+![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup.png)
+
+**SORACOM Harvest 設定** を下記の通りにした後 **保存** をクリックしてください  
+※ONの時に出た様なダイアログは出ません
+
+* **OFF**
+
+![LoRaグループ Harvest](_imgs_lora/soracom-console-loragroup-harvest-on.png)
+
+#### オプション; LoRa グループを削除する
+
+LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM Harvest の費用は発生しませんが、今後の不要な課金を避けるためにも削除をお勧めします
+
+手順は以下の通り
+
+1. 削除対象の LoRa グループに所属しているLoRaデバイスをすべて解除する
+2. 削除対象の LoRa グループを表示し **高度な設定** から削除を実行する
+
+### SORACOM Funnel
+
+本ハンズオンで使用した SORACOM Funnel は、発生したリクエストに応じた課金がされるサービスです  
+詳細は [ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) をご覧ください
+
+### クーポンの登録方法
+
+[クーポンコードの使い方](https://soracom.zendesk.com/hc/ja/articles/218121348-%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)をご覧ください
+
+※その他[クーポンに関する注意事項](https://soracom.zendesk.com/hc/ja/articles/115002423011-%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E9%81%A9%E7%94%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%A6%E3%82%82%E6%96%99%E9%87%91%E3%81%8C%E8%AB%8B%E6%B1%82%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AF%E3%81%AA%E3%81%9C%E3%81%A7%E3%81%99%E3%81%8B-)もご参照ください
+
+## 【作業】LoRa デバイスを片付ける
+
+### LoRa デバイスの初期化
+
+LoRa デバイスを初期化しておくことで、次回起動時に不用意な通信などを防ぐことができます
+
+作業としては「空っぽのスケッチ」を書き込むことで、初期化できます
+
+1. Arduino IDE を起動する
+3. Arduino IDE の [ファイル] > [新規ファイル]
+4. Arduino を PC を接続する
+5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+6. 書き込みが完了すれば、初期化完了です
 
 # Appendix: Arduino IDE のインストールと起動方法
 
