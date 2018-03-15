@@ -1,5 +1,3 @@
-LoRa Arduino 開発シールドを使用したハンズオン
-
 Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL-050](https://soracom.jp/products/lora/al-050/) と [Arduino UNO R3](https://www.arduino.cc/) 、そして温度センサーを利用し、データ収集・蓄積サービス [SORACOM Harvest](https://soracom.jp/services/harvest/) でセンサーデータを可視化するハンズオンです
 
 # 概要
@@ -380,7 +378,7 @@ LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属さ�
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTxvTubi5ZHqgI1D37f2_vyB2kkMeU_ykvX0oma2yalU4-XfIdzqp1cQWvj83g6EvpMjn3wxyDkygoD/pub?w=927&amp;h=672">
 
-## 8. 変化を楽しむ
+### 7-1. 変化を楽しむ
 
 温度センサー (LM61CIZ) を指でつまんでみると温度が変化します
 
@@ -474,30 +472,72 @@ LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM
 
 ### 2-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [LoRa グループ]
 
-[追加] で、SIMグループを作成します (グループ名 `lora_funnel` もしくは任意でかまいません)
+[追加] で LoRa グループを作成します (グループ名 `lora_funnel` もしくは任意でかまいません)
 
-### 2-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
+### 2-2. 先ほど作成した LoRa グループ をクリックします
 
-### 2-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
+### 2-3. SORACOM Harvest の設定では、下記の通りになっているか確認してください
+
+SORACOM Harvest の設定は **OFF** にしてください
+
+### 2-4. SORACOM Funnel の設定では、下記の通り入力し、保存してください
 
 * 転送先サービス: *AWS IoT*
 * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
 * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
 * 送信データ形式: *JSON*
 
-![soracom-funnel](https://docs.google.com/drawings/d/e/2PACX-1vQ1u87_1m7Mlk-t9G33ho7s8f_4-F8pIGjksjJxBFRhgYYVwJiBWAOVRr0_XWv5ehjU_4hqDvH7kXI_/pub?w=926&h=435)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTewbfVyUsuLDWMnnOv0tFRbMGTKr7gQiB_kHyrvUP794x8hm-e05rs8T3_J3POpZ-y3MKod53mGAEW/pub?w=926&amp;h=435">
 
-### 2-4. 左上[Menu] > [SIM 管理]
+### 2-4. 左上[Menu] > [LoRa デバイス管理]
 
-* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
-* 先ほど作成した SIMグループ に所属させる
+* 対象の LoRa デバイスを選択 > [操作] > [所属グループ変更]
+* 先ほど作成した LoRa グループ に所属させる
 
+## 3. スケッチを作成してマイコンボードに書き込む
 
+※ここで紹介するスケッチは **「LoRaWANでデータ送信をしてSORACOM Harvestで可視化する」で使用したスケッチと全く同一のものです。そのため、続けて行う場合は本手順はスキップできます**
 
+**ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
+骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
 
+※その際スケッチを保存するように言われることがありますが、適切なファイル名を指定して保存してください
 
+```c
+#define SENSOR_PIN 0 //analog pin
+#define PROBE_INTERVAL 5000 //msec
 
+#include <lorawan_client.h>
+LoRaWANClient lorawan;
 
+void setup() {
+  Serial.begin(9600);
+  if(! lorawan.connect(true))
+  {
+    Serial.println(" failed to connect. Halt...");
+    for(;;){};
+  }
+  Serial.println("\nConnected.\n");
+}
+
+void loop() {
+  int mV = analogRead(SENSOR_PIN);
+  int dv  = map(mV, 0, 1023, 0, 5000);
+  unsigned long tmpr = map(dv, 300, 1600, -30, 100); /* NOTE: Map by DataSheet */
+  Serial.println(tmpr);
+  lorawan.sendData(tmpr);
+  delay(PROBE_INTERVAL);
+}
+```
+
+## 4. 確認
+
+AWS IoT Core 上でのデータ着信は、運営側で行います  
+Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます
+
+正しく送信されていれば、運営側で表示している AWS IoT Core のデータモニターツールに表示されます
+
+![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
 
 # Appendix: Arduino IDE のインストールと起動方法
 
@@ -526,67 +566,3 @@ _※2018年3月現在_
 これで **Menu > LoRa デバイス管理** に受け取り確認ができたデバイスが一覧に表示され、利用準備が整います
 
 詳細は[LoRaWAN ゲートウェイ/デバイス ハードウェアセットアップガイド](https://dev.soracom.io/jp/start/lora_hw/)をご覧ください
-
-# Appendix: Arduino UNO R3を電池で動かす
-
-Arduino UNO R3は 9Vの電池(006P)で動作させることが可能です
-
-## 必要なもの
-
-* [2.1mm DCプラグ付バッテリースナップ](http://akizukidenshi.com/catalog/g/gP-07356/)
-* 006P形 9V電池
-
-## このような形になります
-
-![9V乾電池接続の図](_imgs_lora/IMG_6956.JPG)  
-
-## 持続時間
-
-検証中です
-
-### Appendix: 各言語におけるデコード
-
-#### Python 2.7
-
-Base64デコード
-
-```
-import base64
-raw_data = base64.b64decode(base64ed_str)
-```
-
-HEX文字列デコード
-
-```
-raw_data = '7b2274223a33312e33307d'.decode('hex')
-```
-
-#### Perl
-
-Base64デコード
-
-```
-use MIME::Base64;
-$raw_data = decode_base64($base64ed_str)
-```
-
-HEX文字列デコード
-
-```
-$raw_data =  pack("H*", "7b2274223a33312e33307d")
-```
-
-#### Ruby
-
-Base64デコード
-
-```
-require 'base64'
-raw_data = Base64.decode64(base64ed_str)
-```
-
-HEX文字列デコード
-
-```
-raw_data = ["7b2274223a33312e33307d"].pack("H*")
-```
