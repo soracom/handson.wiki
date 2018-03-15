@@ -261,7 +261,15 @@ Arduino IDE を起動してください。（すでに起動している場合�
 **スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-1.0.6.zip* を選択してください  
   ![インクルード](_imgs_lora/arduino-ide-load-lib.png)
 
-## 5. スケッチを作成してマイコンボードに書き込む
+## 5. Arduino とパソコンを接続する
+
+Arduino とパソコンを USB ケーブルで接続してください
+
+**注意点** 
+
+* この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
+
+## 6. スケッチを作成してマイコンボードに書き込む
 
 **ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
@@ -302,15 +310,15 @@ void loop() {
 1. `setup()` 内に `lorawan.connect()` から始まる LoRaWAN ゲートウェイ接続処理を追加
 2. `loop()` 内に `localwan.sendData()` によるデータ送信処理を追加
 
-## 5. シリアルモニタを開く
+## 7. シリアルモニタを開く
 
 実行し始めると、シリアルモニタを見てみると、先ほど同様に温度が表示されるのと同時に LoRaWAN 通信をしている様子が確認できます
 
 ![シリアルモニタの様子](_imgs_lora/tempture_sensor_LM61CIZ-serialMonitor-LoRaWAN.png)
 
-## 6. SORACOM Harvestの設定をする
+## 8. SORACOM Harvestの設定をする
 
-### 6-1. LoRaデバイスの登録状況を確認する
+### 8-1. LoRaデバイスの登録状況を確認する
 
 [ソラコムコンソール](https://console.soracom.io)にログインし **Menu > LoRa デバイス管理** をクリックします
 
@@ -320,7 +328,7 @@ void loop() {
 
 表示されていない、対象のデバイスが無い場合は、まず[LoRa 開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)を行ってください
 
-### 6-2. LoRa グループを追加する
+### 8-2. LoRa グループを追加する
 
 **Menu > LoRa グループ** をクリックすると、LoRaグループ一覧が表示されます。この画面で **追加** をクリックします
 
@@ -336,7 +344,7 @@ void loop() {
 
 ![LoRaグループ画面](_imgs_lora/soracom-console-loragroup-added.png)
 
-### 6-3. LoRa グループに SORACOM Harvest の設定を行う
+### 8-3. LoRa グループに SORACOM Harvest の設定を行う
 
 LoRa グループ一覧の中から `lora_demo0` をクリックします
 
@@ -363,7 +371,7 @@ LoRa グループ一覧の中から `lora_demo0` をクリックします
 
 ※バイナリパーサーについては[Appendix: バイナリパーサーについて](#binary-parser)をご覧ください
 
-### 6-4. LoRa デバイスを LoRa グループに所属させる
+### 8-4. LoRa デバイスを LoRa グループに所属させる
 
 **Menu > LoRaデバイス管理** をクリックして、LoRaデバイス一覧を表示します
 
@@ -375,7 +383,7 @@ LoRa グループ一覧の中から `lora_demo0` をクリックします
 
 ![グループへ所属する](_imgs_lora/soracom-console-loradevice-add-to-group.png)
 
-## 7. SORACOM Harvest でデータの確認をする
+## 9. SORACOM Harvest でデータの確認をする
 
 LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属させた直後から、データの可視化が始まります  
 
@@ -383,13 +391,13 @@ LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属さ�
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTxvTubi5ZHqgI1D37f2_vyB2kkMeU_ykvX0oma2yalU4-XfIdzqp1cQWvj83g6EvpMjn3wxyDkygoD/pub?w=927&amp;h=672">
 
-### 7-1. 変化を確認してみる
+### 9-1. 変化を確認してみる
 
 温度センサー (LM61CIZ) を指でつまんでみると温度が変化します
 
 SORACOM Harvestは標準では手動での表示更新であるため更新ボタンを押す、もしくは自動更新をONにしてください
 
-## 8. Arduino を停止する
+## 10. Arduino を停止する
 
 動作が確認出来たら Arduino を停止します
 
@@ -455,6 +463,15 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 
 ### 2-2. 先ほど作成した LoRa グループ をクリックします
 
+### 2-3. SORACOM Air for LoRaWAN 設定が、下記の通りになっていることを確認してください  
+
+* SORACOM LoRa Space を利用: **利用する** (※通常は変更の必要がありません。設定の確認を行ってください)
+* LoRa ネットワークセットID: **------** (※通常は変更の必要がありません。設定の確認を行ってください)
+* バイナリパーサー設定: **ON**
+* フォーマット: `tmpr_c:2:uint:16`
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT6ez7vhvOtpCX5tN4gHyRdxwX5DtEU-QzkFCBZEzD4t0Z0syiv15uPUNEaTNxZhOvO2Lyr1o0TF3Tw/pub?w=816&amp;h=385">
+
 ### 2-3. SORACOM Harvest の設定では、下記の通りになっているか確認してください
 
 SORACOM Harvest の設定は **OFF** にしてください
@@ -473,7 +490,15 @@ SORACOM Harvest の設定は **OFF** にしてください
 * 対象の LoRa デバイスを選択 > [操作] > [所属グループ変更]
 * 先ほど作成した LoRa グループ に所属させる
 
-## 3. スケッチを作成してマイコンボードに書き込む
+## 3. Arduino とパソコンを接続する
+
+Arduino とパソコンを USB ケーブルで接続してください
+
+**注意点** 
+
+* この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
+
+## 4. スケッチを作成してマイコンボードに書き込む
 
 ※ここで紹介するスケッチは **「LoRaWANでデータ送信をしてSORACOM Harvestで可視化する」で使用したスケッチと全く同一のものです。そのため、続けて行う場合は本手順はスキップできます**
 
@@ -509,7 +534,7 @@ void loop() {
 }
 ```
 
-## 4. 確認
+## 5. 確認
 
 AWS IoT Core 上でのデータ着信は、運営側で行います  
 Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます
@@ -518,7 +543,7 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
 
-## 8. Arduino を停止する
+## 6. Arduino を停止する
 
 動作が確認出来たら Arduino を停止します
 
