@@ -21,11 +21,11 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
 - 有効なSORACOMアカウント / 1つ
 - パソコン / 1台
     - USB-Aポートを持ち、 Arduino との接続時にOSからシリアルポートとして利用可能なこと
-    - [Arduino IDE](https://www.arduino.cc/en/main/software) (1.8.3 以上) が [インストール済み](#user-content-appendix-arduino-ideのインストールと起動方法) であること
+    - [Arduino IDE](https://www.arduino.cc/en/main/software) (1.8.5 以上) が [インストール済み](#install-arduino-ide) であること
 - Arduino UNO R3 / 1つ
 - Arduino UNO R3 ⇔ パソコン接続用 USBケーブル / 1本
 - LoRa Arduino 開発シールド / 1式
-    - [購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録) が済んでいること
+    - [購入後の登録](#lora-device) が済んでいること
 - [温度センサー LM61CIZ](http://akizukidenshi.com/catalog/g/gI-02726/) / 1つ
 - ブレッドボード / 1つ
 - ジャンパワイヤ / 3本
@@ -40,8 +40,10 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
 
 ### 金額の目安
 
-* SORACOM Harvest: 5円/LoRaデバイス/日 → 本ハンズオンで通常の利用であれば 2,000 回/日のリクエストに収まります
-* SORACOM Funnel: 600回のリクエスト → 約1円
+* SORACOM Harvest: 5円/LoRaデバイス/日  
+  → 本ハンズオンで通常の利用であれば 2,000 回/日のリクエストに収まります
+* SORACOM Funnel: 600回のリクエスト
+  → 約1円程度
 
 <h1 id="ws1">【作業】ステップ 1: Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)</h1>
 
@@ -182,11 +184,11 @@ void loop() {
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQAcr69qSYfoc2dZ5ImAqNUib5STsAl5Nu1KlWGgHFx8AlSM6fUXWMKZAAcph7CrK7ugjI6-gHaLD78/pub?w=556&amp;h=533">
 
-シリアルモニタは Arduino 開発で最も一般的な入出力画面です。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
+シリアルモニタは Arduino 開発で最も一般的な入出力画面です
 
 ## 6. Arduino を停止する
 
-シリアルモニタの様子が確認出来たら Arduino を停止します
+シリアルモニタの様子が確認出来たら、シリアルモニタを閉じてから Arduino を停止します
 
 ## トラブルシュート; Arduino を停止したら (USB ケーブルを抜いた)、パソコンの CPU が 100% になってしまう
 
@@ -312,9 +314,10 @@ void loop() {
 
 ## 7. シリアルモニタを開く
 
-実行し始めると、シリアルモニタを見てみると、先ほど同様に温度が表示されるのと同時に LoRaWAN 通信をしている様子が確認できます
+書込みが完了すると Arduino 内のスケッチの実行が開始されます  
+シリアルモニタを見てみると、先ほど同様に温度が表示されるのと同時に LoRaWAN 通信をしている様子が確認できます
 
-![シリアルモニタの様子](_imgs_lora/tempture_sensor_LM61CIZ-serialMonitor-LoRaWAN.png)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTdRcD5beXio-SRoggLOnw0IElKlNhSlQUlXvTnEJaCxE5ch1bO6Z_fJulV0DhuTZZQzj8O8K-MM_Tb/pub?w=539&amp;h=688">
 
 ## 8. SORACOM Harvestの設定をする
 
@@ -322,11 +325,11 @@ void loop() {
 
 [ソラコムコンソール](https://console.soracom.io)にログインし **Menu > LoRa デバイス管理** をクリックします
 
-ここには[LoRa 開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)が完了しているデバイスが表示されています
+ここには[LoRa 開発シールド購入後の登録](#lora-device)が完了しているデバイスが表示されています
 
 ![LoRaデバイス管理](_imgs_lora/soracom-console-loradevices.png)
 
-表示されていない、対象のデバイスが無い場合は、まず[LoRa 開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)を行ってください
+表示されていない、対象のデバイスが無い場合は、まず[LoRa 開発シールド購入後の登録](#lora-device)を行ってください
 
 ### 8-2. LoRa グループを追加する
 
@@ -405,7 +408,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 
 何回も *unsuccess* が表示される場合は LoRaWAN 通信に失敗しています（電波状況にもよりますが 0～2 回程度の失敗がありえます）
 
-![unsuccessの例](_imgs_lora/failed-join-lorawan-serialmonitor.png)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRlLZxTiDhSJLNFb9DZxXWRhsGatlcUhaA9dUSG8AxBXAM7PSJ9gnaPpGtm3kyhzFrrlHKFtk9eJtpW/pub?w=370&amp;h=565">
 
 * LoRaWAN ゲートウェイと通信できる距離・環境であるか確認してください
 * LoRa 開発シールドと LoRa アンテナの接続を確認してください
@@ -612,7 +615,7 @@ LoRa デバイスを初期化しておくことで、次回起動時に不用意
 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 6. 書き込みが完了すれば、初期化完了です
 
-# Appendix: Arduino IDE のインストールと起動方法
+<h1 id="install-arduino-ide">Appendix: Arduino IDE のインストールと起動方法</h1>
 
 ## ダウンロードとインストール
 
@@ -626,7 +629,7 @@ LoRa デバイスを初期化しておくことで、次回起動時に不用意
 
 インストールが終われば ![Arduino IDEのアイコン](_imgs_lora/arduino_ide_icon.png) がデスクトップやスタートメニューに現れるので、これで起動可能です
 
-# Appendix: LoRa Arduino 開発シールド (AL-050) の購入後の登録
+<h1 id="lora-device">Appendix: LoRa Arduino 開発シールド (AL-050) の購入後の登録</h1>
 
 LoRa 開発シールドの DevEUI (LoRaWAN におけるデバイス ID) はソラコムで管理※しており、ご利用者が直接管理する必要がありません  
 その代わりに、ご購入いただき LoRa 開発シールドがお手元に届きましたら **受け入れ** をソラコムコンソールから行っていただく必要があります  
@@ -640,7 +643,7 @@ _※2018年3月現在_
 
 詳細は[LoRaWAN ゲートウェイ/デバイス ハードウェアセットアップガイド](https://dev.soracom.io/jp/start/lora_hw/)をご覧ください
 
-<h1 id="binary-parser">Appendix: バイナリパーサー</h1>
+<h1 id="binary-parser">Appendix: バイナリパーサーについて</h1>
 
 バイナリパーサーとは、ビット列で構成されたバイナリデータをルールに沿って JSON 化する、SORACOM 独自の機能です
 
