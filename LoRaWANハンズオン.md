@@ -13,8 +13,8 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
   * [Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)](#ws1)
   * [温度センサーで温度を計測する](#ws2)
   * [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#ws3)
+  * [SORACOM Funnel でクラウドサービスを活用する](#es1)
   * [あとかたづけ](#fin)
-  * [+1 ハンズオン: SORACOM Funnel でクラウドサービスを活用する](#es1)
 
 <h2 id="setup">準備するもの</h2>
 
