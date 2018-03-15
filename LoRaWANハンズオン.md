@@ -4,16 +4,19 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
 
 ※本ハンズオンは *30分～60分* 程度を見込みます
 
-## 全体構成
+## 全体構成と目次
 
 ![全体像](https://docs.google.com/drawings/d/1rBdfOdFnb_pVrOV6mZpWvi0OgO6rTuYj9Gx-nJhcVAg/pub?w=960&amp;h=720)
 
-1. [Hello Arduino !! (Lチカ)](#user-content-hello-arduino--ledをチカチカさせる-通称lチカ)
-2. [温度センサーで温度を計測する](#user-content-温度センサーで温度を計測する)
-3. [LoRaWAN でデータ送信をして SORACOM Harvest で可視化する](#user-content-lorawanでデータ送信をしてsoracom-harvestで可視化する)
-4. [あとかたづけ](#user-content-あとかたづけ)
+* [準備するもの](#setup)
+* ハンズオン
+  * [Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)](#ws1)
+  * [温度センサーで温度を計測する](#ws2)
+  * [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#ws3)
+  * [あとかたづけ](#fin)
+  * [+1 ハンズオン: SORACOM Funnel でクラウドサービスを活用する](#es1)
 
-## 準備するもの
+<h2 id="setup">準備するもの</h2>
 
 - 有効なSORACOMアカウント / 1つ
 - パソコン / 1台
@@ -40,7 +43,7 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
 * SORACOM Harvest: 5円/LoRaデバイス/日 → 本ハンズオンで通常の利用であれば 2,000 回/日のリクエストに収まります
 * SORACOM Funnel: 600回のリクエスト → 約1円
 
-# ハンズオン / Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)
+<h1 id="ws1">【作業】ステップ 1: Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)</h1>
 
 ※これ以降 Arduino UNO R3 本体の事は Arduino と称します
 
@@ -101,7 +104,7 @@ Arduino を接続しているシリアルポートがOSから認識できてい�
 * **ツール > ボード** から "Arduino/Genuino Uno" が選択されているか確認してください（選ばれていない場合は選んでください）
 * **ツール > シリアルポート** から "Arduino/Genuino Uno が接続されているポート" が選択されているか確認してください（選ばれていない場合は選んでください）
 
-# ハンズオン / 温度センサーで温度を計測する
+<h1 id="ws2">【作業】ステップ 2: 温度センサーで温度を計測する</h1>
 
 温度センサー (LM61CIZ) を取り付け、温度を実際に計測してみましょう
 
@@ -191,7 +194,7 @@ void loop() {
 
 "シリアルモニタ" ウィンドウを閉じてください
 
-# ハンズオン / LoRaWANでデータ送信をしてSORACOM Harvestで可視化する
+<h1 id="ws3">【作業】ステップ 3: LoRaWANでデータ送信をしてSORACOM Harvestで可視化する</h1>
 
 温度センサー (LM61CIZ) で計測した温度データを LoRaWAN を利用して SORACOM Harvest に送信し、可視化してみましょう
 
@@ -397,7 +400,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 
 * 「表示期間」が合ってないことがあります。調整してみてください
 
-# あとかたづけ
+<h1 id="fin"> あとかたづけ</h1>
 
 ## 1. SORACOM Harvestの設定をする
 
@@ -427,7 +430,7 @@ LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM
 1. 削除対象の LoRa グループに所属しているLoRaデバイスをすべて解除する
 2. 削除対象の LoRa グループを表示し **高度な設定** から削除を実行する
 
-# ハンズオン / SORACOM Funnel AWS IoT アダプタ)
+<h1 id="es1">【作業】SORACOM Funnel でクラウドサービスを活用する</h1>
 
 [SORACOM Funnel](https://soracom.jp/services/funnel/) の [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT Core](https://aws.amazon.com/jp/iot/)へデータを送信してみます
 
