@@ -1,4 +1,4 @@
-# LoRa Arduino 開発シールドを使用したハンズオン
+LoRa Arduino 開発シールドを使用したハンズオン
 
 Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL-050](https://soracom.jp/products/lora/al-050/) と [Arduino UNO R3](https://www.arduino.cc/) 、そして温度センサーを利用し、データ収集・蓄積サービス [SORACOM Harvest](https://soracom.jp/services/harvest/) でセンサーデータを可視化するハンズオンです
 
@@ -42,15 +42,13 @@ Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL
 * SORACOM Harvest: 5円/LoRaデバイス/日 → 本ハンズオンで通常の利用であれば 2,000 回/日のリクエストに収まります
 * SORACOM Funnel: 600回のリクエスト → 約1円
 
-# ハンズオン
+# ハンズオン / Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)
 
 ※これ以降 Arduino UNO R3 本体の事は Arduino と称します
 
-## Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)
-
 **※この段階では、まだ LoRa 開発シールドは使用しません。取り付けないでください**
 
-### 1. "blink" サンプルスケッチを読み込む
+## 1. "blink" サンプルスケッチを読み込む
 
 Arduino IDE から **ファイル > スケッチ例 > 01.Basics > Blink** を選んでください
 
@@ -58,11 +56,11 @@ Arduino IDE から **ファイル > スケッチ例 > 01.Basics > Blink** を選
 
 すると、新しいウィンドウで Arduino 上のLEDをチカチカ点滅させる *Blink*スケッチ が開きます
 
-### 2. Arduino とパソコンを接続する
+## 2. Arduino とパソコンを接続する
 
 Arduino とパソコンを USB ケーブルで接続してください
 
-### 3. コンパイル＆Arduinoへの転送を行う
+## 3. コンパイル＆Arduinoへの転送を行う
 
 *Blink* スケッチ をコンパイル＆マイコンボードへの書き込みを行います
 
@@ -71,19 +69,19 @@ Arduino とパソコンを USB ケーブルで接続してください
 初めて Arduino を使う場合や、これまで使っていたのと違う機種の Arduino を使う場合は、書き込み時にエラーが発生します。
 その場合は **ツール > ボード** から "Arduino/Genuino Uno" を選び、**ツール > シリアルポート** から "Arduino/Genuino Uno が接続されているポート" を選んでください。
 
-### 4. Arduino 上のLEDを確認する
+## 4. Arduino 上のLEDを確認する
 
 書込みが完了すると Arduino は自動的に書き込まれたスケッチ（プログラム）を起動します。 LED が1秒毎に点滅し始めれば成功です
 
 ![LEDが点滅している様子](_imgs_lora/arduino-led.gif)
 
-### 5. Arduino を停止する
+## 5. Arduino を停止する
 
 Arduino を停止します。停止の方法は USB ケーブルを抜くことです
 
 マイコン全般に言えることですが、電源OFFの際のシャットダウン処理などは、原則不要です。Raspberry Pi やノートPC等、汎用 OS が稼働するコンピュータとの大きな違いです
 
-### やってみよう; LEDを制御してみる
+## やってみよう; LEDを制御してみる
 
 *Blink スケッチ* は LED を 1 秒 (=1,000 ミリ秒)ごとに点滅するようにコーディングされています  
 いろんな改造をしてみましょう
@@ -95,7 +93,7 @@ Arduino を停止します。停止の方法は USB ケーブルを抜くこと�
     - ヒント: SOS => トントントン ツーツーツー トントントン
     - ヒント: トンは 150 ミリ秒、ツーは 300 ミリ秒、休止は 600 ミリ秒
 
-### トラブルシュート; コンパイル＆転送時; "指定されたファイルがありません"
+## トラブルシュート; コンパイル＆転送時; "指定されたファイルがありません"
 
 ![エラー画面](_imgs_lora/arduino-ide-notfound-arduino.png)
 
@@ -105,17 +103,17 @@ Arduino を接続しているシリアルポートがOSから認識できてい�
 * **ツール > ボード** から "Arduino/Genuino Uno" が選択されているか確認してください（選ばれていない場合は選んでください）
 * **ツール > シリアルポート** から "Arduino/Genuino Uno が接続されているポート" が選択されているか確認してください（選ばれていない場合は選んでください）
 
-## 温度センサーで温度を計測する
+# ハンズオン / 温度センサーで温度を計測する
 
 温度センサー (LM61CIZ) を取り付け、温度を実際に計測してみましょう
 
 **※この段階では、まだ LoRa 開発シールドは使用しません。取り付けないでください**
 
-### 1. Arduino を停止する
+## 1. Arduino を停止する
 
 Arduino を停止してください。電源を入れたまま配線を行うと感電の恐れがあります。
 
-### 2. 温度センサーを取り付ける
+## 2. 温度センサーを取り付ける
 
 Arduinoを停止した後、 1/Arduino 2/ブレッドボード 3/温度センサー (LM61CIZ) 4/ジャンパワイヤー それぞれを準備し、下記の通り接続してください
 
@@ -134,7 +132,7 @@ Arduinoを停止した後、 1/Arduino 2/ブレッドボード 3/温度センサ
   (一般的には電源 (VCCとかVsとか書かれている) には赤を、GNDには黒を使います)
 * Arduino 上には複数 *GND* が存在します。どの *GND* に接続しても大丈夫です
 
-### 3. Arduino とパソコンを接続する
+## 3. Arduino とパソコンを接続する
 
 Arduino とパソコンを USB ケーブルで接続してください
 
@@ -144,7 +142,7 @@ Arduino とパソコンを USB ケーブルで接続してください
 
 * この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
 
-### 4. スケッチを作成してマイコンボードに書き込む
+## 4. スケッチを作成してマイコンボードに書き込む
 
 **ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
@@ -170,46 +168,44 @@ void loop() {
 
 #### スケッチ解説
 
-前回のスケッチからの差分になります
-
-1. `analogRead()` でセンサーからの電圧を読み取り
+1. `analogRead()` でセンサーからの電圧を読み取る
 2. 読み取った電圧(0 ~ 1023) をセンサーの解像度(0 ~ 5000)にマッピング
 3. マッピングされた後の値を、センサー仕様に沿ってマッピング (300 が -30 ℃、1600 が 100 ℃ になるように)
 
-### 5. シリアルモニタを開く
+## 5. シリアルモニタを開く
 
 実行し始めると、先ほどまで点滅していたLEDは点灯状態となり、温度センサーでの計測を開始します  
 計測された温度は *シリアルモニタ* というところに表示されるので、それを確認します
 
 **ツール > シリアルモニタ** を開くと、下記のように温度が表示されていることがわかります
 
-![シリアルモニタの様子](_imgs_lora/arduino-ide-serialmonitor-tempture.png)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQAcr69qSYfoc2dZ5ImAqNUib5STsAl5Nu1KlWGgHFx8AlSM6fUXWMKZAAcph7CrK7ugjI6-gHaLD78/pub?w=556&amp;h=533">
 
 シリアルモニタは Arduino 開発で最も一般的な入出力画面です。使い方は [シリアルモニタの使い方](#user-content-appendix-arduino-ide-シリアルモニタの使い方) をご覧ください
 
-### 6. Arduino を停止する
+## 6. Arduino を停止する
 
 シリアルモニタの様子が確認出来たら Arduino を停止します
 
-### トラブルシュート; Arduino を停止したら (USB ケーブルを抜いた)、パソコンの CPU が 100% になってしまう
+## トラブルシュート; Arduino を停止したら (USB ケーブルを抜いた)、パソコンの CPU が 100% になってしまう
 
 "シリアルモニタ" のウィンドウを表示していると CPU 負荷がかかるようです
 
 "シリアルモニタ" ウィンドウを閉じてください
 
-## LoRaWANでデータ送信をしてSORACOM Harvestで可視化する
+# ハンズオン / LoRaWANでデータ送信をしてSORACOM Harvestで可視化する
 
 温度センサー (LM61CIZ) で計測した温度データを LoRaWAN を利用して SORACOM Harvest に送信し、可視化してみましょう
 
-### 1. Arduino を停止する
+## 1. Arduino を停止する
 
 Arduino を停止してください。電源を入れたまま配線を行うと感電の恐れがあります。
 
 また、温度センサー (LM61CIZ) もすべて取り外してください。
 
-### 2. LoRa開発シールドを取り付ける
+## 2. LoRa開発シールドを取り付ける
 
-#### 2-1. Arduinoの上にLoRa開発シールドを取り付けます
+### 2-1. Arduinoの上にLoRa開発シールドを取り付けます
 
 ![LoRaシールドを取り付けた後の様子](_imgs_lora/IMG_6917.JPG)
 
@@ -217,7 +213,7 @@ Arduino を停止してください。電源を入れたまま配線を行うと
 
 * LoRa開発シールドのピンは折れ曲がりやすいため、取り付け時および取り外しの際にはご注意ください（原則保証外です）
 
-#### 2-2. LoRaアンテナケーブルとアンテナを取り付けます
+### 2-2. LoRaアンテナケーブルとアンテナを取り付けます
 
 ![LoRaアンテナケーブルのコネクタ](_imgs_lora/IMG_6920.JPG)
 
@@ -227,7 +223,7 @@ Arduino を停止してください。電源を入れたまま配線を行うと
 
 * LoRa アンテナケーブルのコネクタはとても小さいため、取り付けができていない場合もあります。不安がある場合はスタッフにご確認ください。またコネクタを破損しないよう、取り付け時および取り外しの際にはご注意ください（原則保証外です）
 
-### 3. 温度センサーを取り付ける
+## 3. 温度センサーを取り付ける
 
 LoRa 開発シールドの上に、先ほどと同じ様に温度センサー (LM61CIZ) を取り付けます
 
@@ -243,11 +239,11 @@ LoRa 開発シールドの上に、先ほどと同じ様に温度センサー (L
 
 以上でハードウェアの準備は完了です。
 
-### 4. SORACOM-LoRaWAN Arduino ライブラリをダウンロード、インストールする
+## 4. SORACOM-LoRaWAN Arduino ライブラリをダウンロード、インストールする
 
 LoRa 開発シールドを Arduino で利用するには、 SORACOM からリリースされているソフトウェアライブラリをスケッチに取り込む必要があります
 
-#### ライブラリをダウンロードする
+### 4-1. ライブラリをダウンロードする
 
 下記から最新版の ZIP ファイルをダウンロードしてください
 
@@ -257,14 +253,14 @@ LoRa 開発シールドを Arduino で利用するには、 SORACOM からリリ
 
 ![ダウンロード](_imgs_lora/github-download-lib.png)
 
-#### ライブラリをインストールする
+### 4-2. ライブラリをインストールする
 
 Arduino IDE を起動してください。（すでに起動している場合は、次の手順に進んでください）
 
 **スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-1.0.6.zip* を選択してください  
   ![インクルード](_imgs_lora/arduino-ide-load-lib.png)
 
-### 5. スケッチを作成してマイコンボードに書き込む
+## 5. スケッチを作成してマイコンボードに書き込む
 
 **ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
 骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
@@ -305,15 +301,15 @@ void loop() {
 1. `setup()` 内に `lorawan.connect()` から始まる LoRaWAN ゲートウェイ接続処理を追加
 2. `loop()` 内に `localwan.sendData()` によるデータ送信処理を追加
 
-### 5. シリアルモニタを開く
+## 5. シリアルモニタを開く
 
 実行し始めると、シリアルモニタは下記通りとなり、テキストと JSON それぞれの形式で温度が表示されるのと同時に LoRaWAN 通信をしている様子が確認できます
 
 ![シリアルモニタの様子](_imgs_lora/tempture_sensor_LM61CIZ-serialMonitor-LoRaWAN.png)
 
-### 6. SORACOM Harvestの設定をする
+## 6. SORACOM Harvestの設定をする
 
-#### 6-1. LoRaデバイスの登録状況を確認する
+### 6-1. LoRaデバイスの登録状況を確認する
 
 [ソラコムコンソール](https://console.soracom.io)にログインし **Menu > LoRa デバイス管理** をクリックします
 
@@ -323,7 +319,7 @@ void loop() {
 
 表示されていない、対象のデバイスが無い場合は、まず[LoRa 開発シールド購入後の登録](#user-content-appendix-lora-arduino-開発シールドal-050-の購入後の登録)を行ってください
 
-#### 6-2. LoRa グループを追加する
+### 6-2. LoRa グループを追加する
 
 **Menu > LoRa グループ** をクリックすると、LoRaグループ一覧が表示されます。この画面で **追加** をクリックします
 
@@ -339,7 +335,7 @@ void loop() {
 
 ![LoRaグループ画面](_imgs_lora/soracom-console-loragroup-added.png)
 
-#### 6-3. LoRa グループに SORACOM Harvest の設定を行う
+### 6-3. LoRa グループに SORACOM Harvest の設定を行う
 
 LoRa グループ一覧の中から `lora_demo0` をクリックします
 
@@ -364,7 +360,7 @@ LoRa グループ一覧の中から `lora_demo0` をクリックします
 
 ![LoRaグループ Harvest確認](_imgs_lora/soracom-console-loragroup-harvest-confirm.png)
 
-#### 6-4. LoRa デバイスを LoRa グループに所属させる
+### 6-4. LoRa デバイスを LoRa グループに所属させる
 
 **Menu > LoRaデバイス管理** をクリックして、LoRaデバイス一覧を表示します
 
@@ -376,7 +372,7 @@ LoRa グループ一覧の中から `lora_demo0` をクリックします
 
 ![グループへ所属する](_imgs_lora/soracom-console-loradevice-add-to-group.png)
 
-### 7. SORACOM Harvest でデータの確認をする
+## 7. SORACOM Harvest でデータの確認をする
 
 LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属させた直後から、データの可視化が始まります  
 
@@ -384,13 +380,13 @@ LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属さ�
 
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTxvTubi5ZHqgI1D37f2_vyB2kkMeU_ykvX0oma2yalU4-XfIdzqp1cQWvj83g6EvpMjn3wxyDkygoD/pub?w=927&amp;h=672">
 
-### 8. 変化を楽しむ
+## 8. 変化を楽しむ
 
 温度センサー (LM61CIZ) を指でつまんでみると温度が変化します
 
 SORACOM Harvestは標準では手動での表示更新であるため更新ボタンを押す、もしくは自動更新をONにしてください
 
-#### トラブルシュート; sendCmd: lorawan join otta の結果が "unseccess"
+### トラブルシュート; sendCmd: lorawan join otta の結果が "unseccess"
 
 何回も *unsuccess* が表示される場合は LoRaWAN 通信に失敗しています（電波状況にもよりますが 0～2 回程度の失敗がありえます）
 
@@ -399,18 +395,18 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 * LoRaWAN ゲートウェイと通信できる距離・環境であるか確認してください
 * LoRa 開発シールドと LoRa アンテナの接続を確認してください
 
-#### トラブルシュート; SORACOM Harvest にデータが表示されない
+### トラブルシュート; SORACOM Harvest にデータが表示されない
 
 * 「表示期間」が合ってないことがあります。調整してみてください
 
-## あとかたづけ
+# あとかたづけ
 
-### 1. SORACOM Harvestの設定をする
+## 1. SORACOM Harvestの設定をする
 
 SORACOM Harvestは有料のサービスです  
 ハンズオンが終了したら**必ず設定を確認し、不要な課金が発生しないよう**にしてください
 
-#### LoRa グループに SORACOM Harvest の設定を行う
+### 1-1. LoRa グループに SORACOM Harvest の設定を行う
 
 **Menu > LoRa グループ** をクリックすると、LoRa グループ一覧が表示されます  
 LoRa グループ一覧の中から `lora_demo0` をクリックします
@@ -433,13 +429,13 @@ LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM
 1. 削除対象の LoRa グループに所属しているLoRaデバイスをすべて解除する
 2. 削除対象の LoRa グループを表示し **高度な設定** から削除を実行する
 
-# ハンズオン (応用編 / SORACOM Funnel AWS IoT アダプタ)
+# ハンズオン / SORACOM Funnel AWS IoT アダプタ)
 
 [SORACOM Funnel](https://soracom.jp/services/funnel/) の [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT Core](https://aws.amazon.com/jp/iot/)へデータを送信してみます
 
 ※本ハンズオンは *60分～90分* 程度を見込みます
 
-### 対象者
+## 対象者
 
 * [LoRa Arduino 開発シールドを使用したハンズオン](#lora-arduino-%E9%96%8B%E7%99%BA%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%89%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にて SORACOM Harvestでデータの可視化まで達成でき、同じものを用意できる
 * 有効なAWSアカウントを持っている
@@ -451,169 +447,57 @@ LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM
 
 ## 全体構成
 
-![全体像](https://docs.google.com/drawings/d/14FgP4PQ0F0BGeeJh0L8gM8PaeF1CSZmp9hTkPMgSBIU/pub?w=960&amp;h=720)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTIk70dovl7dK6atXlr8hyaobROqHtkkHZKTJczbeeMOFTWY5Y1DYJPrqW-DR8jM1Dvh6nCa0zjt8Ss/pub?w=960&amp;h=720">
 
-### 解説
+## 1. SORACOM へ認証情報を保管する
 
-SORACOM Air for LoRaWAN から SORACOM Funnel を通過した場合のデータフォーマットがHEXデータであるため※デコードが必要です  
-※SORACOM-LoRaWANライブラリを使用した場合。2017年4月現在
+### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [セキュリティ]
 
-本ハンズオンでは AWS Lambda によってHEXデータを生データに変換し、改めてAWS IoTのルールエンジンにて振り分けて Amazon Elasticsearch Serviceへデータ送信を行います
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-menu-security](https://docs.google.com/drawings/d/e/2PACX-1vRjYW4eP-Cv1GTPmgGD01OEGiszvYmy1gmbsAQx50O6knq0UEPBozSQ8W3ezngFS6Z7B-8ArZkIXSWW/pub?w=344&h=334)
 
-### SORACOM Air for LoRaWAN でデータ送信を行った場合において SORACOM Funnel で出力されるデータフォーマットについて
+### 1-2. [認証情報ストア] > [認証情報を登録] で 認証情報入力画面を開きます
 
-SORACOM Funnel では送信データ形式をいくつか選ぶことができます  
-LoRaデバイスから `{"t":31.30}` というJSONデータを送った場合、それぞれで下記のような違いがあります
+![soracom-cred-store](https://docs.google.com/drawings/d/e/2PACX-1vRoPNOwuGigBjl6MNfqQpXZL1MFmgPeUuwFLNF3TTRDZMQJf1G-HdwukH5otE7tdHy0YM9MWXmLac6z/pub?w=624&h=309)
 
-送信データ形式: (指定しない) or テキスト → `payloads` に **テキスト** としてJSONデータが格納されており、実際は `data` にHEX形式で格納されています
+### 1-3. 認証情報を登録する画面では下記の通り入力し、保存してください
 
-```
-// 指定なし or テキスト
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822045245,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": "{\"date\": \"2017-04-10T11:00:42.185191\", \"gatewayData\": [{\"date\": \"2017-04-10T11:00:42.185191\", \"rssi\": -47, \"snr\": 11.5, \"gwid\": \"000b78XXXXXXXXXX\", \"channel\": 926400000}], \"data\": \"7b2274223a32352e35307d\", \"deveui\": \"000b78fYYYYYYYYY\"}",
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
-```
+* 認証情報ID: `awsiot-dataaccess`
+* 概要: `AWS IoT DataAccess`
+* 種別: *AWS 認証情報* (これを選択すると、下記IDを入力するテキストボックスが増えます)
+* AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
+* AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
 
-送信データ形式: (JSON) → すべてJSONとして取り扱っており `payloads` -> `data` にHEX形式で格納されています
+![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
 
-```
-// JSON
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822207364,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": {
-    "date": "2017-04-10T11:03:24.386070",
-    "gatewayData": [
-      {
-        "date": "2017-04-10T11:03:24.386070",
-        "rssi": -103,
-        "snr": -10.2,
-        "gwid": "000b78XXXXXXXXXX",
-        "channel": 923400000
-      }
-    ],
-    "data": "7b2274223a32362e30307d",
-    "deveui": "000b78fYYYYYYYYY"
-  },
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
-```
+## 2. SORACOM Funnel 設定
 
-送信データ形式: (バイナリ) → `payloads` に **JSONをBase64エンコードしたテキスト** としてJSONデータが格納されており、実際は Base64デコードした後のJSONの `data` にHEX形式で格納されています
+### 2-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [LoRa グループ]
 
-```
-// binary
-{
-  "operatorId": "OP00XXXXXXXX",
-  "timestamp": 1491822410301,
-  "destination": {
-    "resourceUrl": "XXXXXXXXXXXX.iot.ap-northeast-1.amazonaws.com/testing_awsiot/#{deviceId}",
-    "service": "aws-iot",
-    "provider": "aws"
-  },
-  "credentialsId": "XXXXXXXXXXXXXX",
-  "payloads": "eyJkYXRlIjogIjIwMTctMDQtMTBUMTE6MDY6NDcuMTQ1Mzk1IiwgImdhdGV3YXlEYXRhIjogW3siZGF0ZSI6ICIyMDE3LTA0LTEwVDExOjA2OjQ3LjE0NTM5NSIsICJyc3NpIjogLTQyLCAic25yIjogMTAuMiwgImd3aWQiOiAiMDAwYjc4ZmZmZWIwMDAwNiIsICJjaGFubmVsIjogOTI2NDAwMDAwfV0sICJkYXRhIjogIjdiMjI3NDIyM2EzMzMxMmUzMzMwN2QiLCAiZGV2ZXVpIjogIjAwMGI3OGZmZmUwNTA3NDQifQ==",
-  "sourceProtocol": "lora",
-  "deviceId": "000b78fYYYYYYYYY"
-}
+[追加] で、SIMグループを作成します (グループ名 `lora_funnel` もしくは任意でかまいません)
 
-// payloads => Base64 encode
-{
-  "date": "2017-04-10T11:06:47.145395",
-  "gatewayData": [
-    {
-      "date": "2017-04-10T11:06:47.145395",
-      "rssi": -42,
-      "snr": 10.2,
-      "gwid": "000b78XXXXXXXXXX",
-      "channel": 926400000
-    }
-  ],
-  "data": "7b2274223a33312e33307d",
-  "deveui": "000b78fYYYYYYYYY"
-}
-```
+### 2-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
 
-#### 要するに
+### 2-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
 
-* FunnelからはJSONで出力される
-* 送信データ形式が 指定なし、テキスト、バイナリ においては、 `payloads` を必ず再JSONパースもしくはBase64エンコードする手間が必要
-    * 送信データ形式がJSONにおいて、LoRaデバイスが壊れたJSONを送信した場合は TODO
-* すべてのケースにおいて `payloads` 内の `data` に HEX形式でデータ格納がされており、pack関数等で生データ化する必要あり
+* 転送先サービス: *AWS IoT*
+* 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
+* 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
+* 送信データ形式: *JSON*
 
-### AWS Lambda
+![soracom-funnel](https://docs.google.com/drawings/d/e/2PACX-1vQ1u87_1m7Mlk-t9G33ho7s8f_4-F8pIGjksjJxBFRhgYYVwJiBWAOVRr0_XWv5ehjU_4hqDvH7kXI_/pub?w=926&h=435)
 
-```
-# runtime = python2.7
-import json
-import boto3
-iot = boto3.client('iot-data', region_name='ap-northeast-1')
+### 2-4. 左上[Menu] > [SIM 管理]
 
-def lambda_handler(event, context):
-    event["payloads"]["data"] = json.loads(event["payloads"]["data"].decode('hex')) # NOTE: Replace decoded hex data in payloads.data 
-    iot.publish(topic='from_lambda/{0}'.format(event["deviceId"]), qos=0, payload=json.dumps(event))
-    return None
-```
+* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
+* 先ほど作成した SIMグループ に所属させる
 
-### AWS IoT / Rule
 
-```
-{
-    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:rule/from_funnel",
-    "rule": {
-        "ruleName": "from_funnel",
-        "awsIotSqlVersion": "2016-03-23",
-        "description": "Receive data from SORACOM Funnel that throught to AWS Lambda",
-        "ruleDisabled": false,
-        "actions": [
-            {
-                "lambda": {
-                    "functionArn": "arn:aws:lambda:ap-northeast-1:YOUR_AWS_ACCOUNT_ID:function:extract_funnel_payload_pub_to_awsiot"
-                }
-            }
-        ],
-        "sql": "SELECT * FROM 'from_funnel/#'"
-    }
-}
 
-{
-    "ruleArn": "arn:aws:iot:ap-northeast-1:YOUR_AWS_ACCOUNT:rule/from_lambda",
-    "rule": {
-        "ruleName": "from_lambda",
-        "awsIotSqlVersion": "2016-03-23",
-        "ruleDisabled": false,
-        "sql": "SELECT * FROM 'from_lambda/#'",
-        "actions": [
-            {
-                "elasticsearch": {
-                    "endpoint": "https://search-testing-awsiot0-kqdmmlv3urjzxpeh72xocljz4e.ap-northeast-1.es.amazonaws.com",
-                    "id": "${newuuid()}",
-                    "type": "lora-tempture",
-                    "index": "testing-awsiot0",
-                    "roleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT:role/testing_awsiot_put"
-                }
-            }
-        ]
-    }
-}
-```
+
+
+
+
 
 # Appendix: Arduino IDE のインストールと起動方法
 
