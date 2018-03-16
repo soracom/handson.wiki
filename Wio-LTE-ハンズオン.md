@@ -444,6 +444,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 
 1. IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess` )
 2. `awsiot-dataaccess` の Access Key ID 発行
+    * SORACOM の認証情報として利用するため、メモをしておいてください
 3. `awsiot-dataaccess` へ **AWSIoTDataAccess** ポリシー割り当て
 
 ## 1. SORACOM へ認証情報を保管する
