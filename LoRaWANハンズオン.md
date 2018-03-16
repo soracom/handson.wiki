@@ -257,7 +257,7 @@ LoRa 開発シールドを Arduino で利用するには、 SORACOM からリリ
 
 ※ "Source code (zip)" と表示されているリンクです
 
-![ダウンロード](_imgs_lora/github-download-lib.png)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSg8KPC15naG4pTipHkmHane_ESpssmM3rcHKEVPKGooikRgjXki-hEYLGEjU_0cvIAjCzi-EviVPYw/pub?w=703&amp;h=536">
 
 ### 4-2. ライブラリをインストールする
 
