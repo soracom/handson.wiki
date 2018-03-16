@@ -120,13 +120,13 @@ Arduino を停止してください。電源を入れたまま配線を行うと
 
 Arduinoを停止した後、 1/Arduino 2/ブレッドボード 3/温度センサー (LM61CIZ) 4/ジャンパワイヤー それぞれを準備し、下記の通り接続してください
 
-![接続図](_imgs_lora/arduino+lm61ciz.png)
-
-ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ
-
 ![ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ](_imgs_lora/IMG_6935.JPG)
 ![横から見た様子](_imgs_lora/IMG_6936.JPG)
 ![Arduinoとの接続](_imgs_lora/IMG_6953.JPG)
+
+![接続図](_imgs_lora/arduino+lm61ciz.png)
+
+ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ
 
 **注意点**
 
