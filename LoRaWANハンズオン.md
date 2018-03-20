@@ -459,7 +459,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 * AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
 * AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
 
-> 自前のアカウントを使う場合には、 [Appendix: AWS環境のセットアップについて](#appendix-aws%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6) を参考にして IAM ユーザを作成し、アクセスキーIDとシークレットアクセスキーを用意します
+> 自前のアカウントを使う場合には、本ページ末の Appendix: 自分の AWS アカウントを使う を参考にして IAM ユーザを作成し、アクセスキーIDとシークレットアクセスキーを用意します
 
 ![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
 
@@ -552,6 +552,8 @@ AWS IoT Core 上でのデータ着信は、運営側で行いますので、送�
 正しく送信されていれば、運営側で表示している AWS IoT Core のデータモニターツールに表示されます
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
+
+> 自前の AWS アカウントを利用している場合には、本ページ末の Appendix: 自分の AWS アカウントを使う を参考にして データを確認してみましょう
 
 ## 6. Arduino を停止する
 
@@ -681,8 +683,8 @@ unsigned long payload = ( (unsigned long)temperature << 16 ) + (unsigned long)hu
 
 といった JSON で受け取ることができます
 
-# Appendix: AWS環境のセットアップについて
-ここでは、自前の AWS アカウントを用いてハンズオンを行う場合の準備について解説します。
+# Appendix: 自分の AWS アカウントを使う
+ここでは、参加者自身の AWS アカウントを用いてハンズオンを行う場合の準備について解説します。
 
 ## AWS IAM ユーザを作成する
 AWS IoT へデータを送信する事が出来るユーザを作成します。
@@ -701,3 +703,28 @@ AWS IoT へデータを送信する事が出来るユーザを作成します。
 ![IAM03](_imgs_lora/IAM_03.png)
 
 このアクセスキーIDとシークレットアクセスキーを使って、Funnel の設定を行ってください。
+
+## AWS IoT に送信されたデータを確認する
+- [AWS IoT のコンソール](https://ap-northeast-1.console.aws.amazon.com/iot/home)左側のメニューから、[Test ページ](https://ap-northeast-1.console.aws.amazon.com/iot/home?region=ap-northeast-1#/test)を開きます。
+
+- Subscription topic に `#` を入力し、[Subscribe to topic]ボタンを押します
+
+![AWSIoT-1](_imgs_lora/AWSIoT-1.png)
+
+- データが受信されると、JSON形式でデータが表示されます。
+![AWSIoT-2](_imgs_lora/AWSIoT-2.png)
+
+## 他のサービスと連携してみよう
+AWS IoT の持つルールエンジンを使って、センサーデータを様々な AWS サービスへ連携することが出来ます。
+
+連携可能なアクションの一覧は下記のようになっています。
+
+![AWSIoT-3](_imgs_lora/AWSIoT-3.png)
+
+たとえば...
+
+1. S3 にセンサーデータを保存する
+2. 温度が一定以上の値だった場合に、SNS で通知を行う
+3. CloudWatch のカスタムメトリクスとしてグラフの描画や、アラート設定を行う
+
+など、色々な組み合わせを試してみましょう。
