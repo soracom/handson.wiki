@@ -141,7 +141,7 @@ Arduino とパソコンを USB ケーブルで接続してください
 
 ※この時点では、前の *Blink*スケッチ が動作しているため LED が点滅します
 
-**注意点** 
+**注意点**
 
 * この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
 
@@ -270,7 +270,7 @@ Arduino IDE を起動してください。（すでに起動している場合�
 
 Arduino とパソコンを USB ケーブルで接続してください
 
-**注意点** 
+**注意点**
 
 * この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
 
@@ -459,7 +459,10 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 * AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
 * AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
 
+> 自前のアカウントを使う場合には、 Appendix: AWS環境のセットアップについて を参考にして IAM ユーザを作成し、アクセスキーIDとシークレットアクセスキーを用意します
+
 ![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
+
 
 ## 2. SORACOM Funnel 設定
 
@@ -489,6 +492,8 @@ SORACOM Harvest の設定は **OFF** にしてください
 * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
 * 送信データ形式: *JSON*
 
+> 自前のアカウントを使う場合には、転送先 URL は `https://data.iot.ap-northeast-1.amazonaws.com/#{deviceId}` のように指定してください
+
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTewbfVyUsuLDWMnnOv0tFRbMGTKr7gQiB_kHyrvUP794x8hm-e05rs8T3_J3POpZ-y3MKod53mGAEW/pub?w=926&amp;h=435">
 
 ### 2-4. 左上[Menu] > [LoRa デバイス管理]
@@ -500,7 +505,7 @@ SORACOM Harvest の設定は **OFF** にしてください
 
 Arduino とパソコンを USB ケーブルで接続してください
 
-**注意点** 
+**注意点**
 
 * この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
 
@@ -675,3 +680,24 @@ unsigned long payload = ( (unsigned long)temperature << 16 ) + (unsigned long)hu
 ```
 
 といった JSON で受け取ることができます
+
+# Appendix: AWS環境のセットアップについて
+ここでは、自前の AWS アカウントを用いてハンズオンを行う場合の準備について解説します。
+
+## AWS IAM ユーザを作成する
+AWS IoT へデータを送信する事が出来るユーザを作成します。
+
+- [こちらのリンク](https://console.aws.amazon.com/iam/home?region=ap-northeast-1&state=hashArgs%23#/users$new?step=details)から、AWS IAM のコンソールを開きます
+
+- ユーザ名は、"AWSIoT"等、わかりやすい名前をつけ、APIキーが必要なので "プログラムによるアクセス" のチェックボックスを付け、次のステップへ進みます
+![IAM01](_imgs_lora/IAM_01.png)
+
+- 既存のポリシーを直接アタッチを選び、`iotdata` と検索窓に入れ、`AWSIoTDataAccess` にチェックボックスを入れ、次のステップに進みます
+![IAM02](_imgs_lora/IAM_02.png)
+
+- 確認画面で、ユーザの作成をクリックします
+
+- 完了画面では、アクセスキーIDと、シークレットアクセスキーをどこかに保存しておきます(CSVファイルをダウンロードしてもよい)
+![IAM03](_imgs_lora/IAM_03.png)
+
+このアクセスキーIDとシークレットアクセスキーを使って、Funnel の設定を行ってください。
