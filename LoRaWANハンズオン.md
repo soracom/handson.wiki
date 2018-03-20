@@ -459,7 +459,7 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 * AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
 * AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
 
-> 自前のアカウントを使う場合には、 Appendix: AWS環境のセットアップについて を参考にして IAM ユーザを作成し、アクセスキーIDとシークレットアクセスキーを用意します
+> 自前のアカウントを使う場合には、 [Appendix: AWS環境のセットアップについて](#appendix-aws%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6) を参考にして IAM ユーザを作成し、アクセスキーIDとシークレットアクセスキーを用意します
 
 ![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
 
