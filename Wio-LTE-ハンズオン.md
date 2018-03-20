@@ -1,451 +1,509 @@
-Arduino で LoRaWAN 通信を可能にする [LoRa Arduino 開発シールド AL-050](https://soracom.jp/products/lora/al-050/) と [Arduino UNO R3](https://www.arduino.cc/) 、そして温度センサーを利用し、データ収集・蓄積サービス [SORACOM Harvest](https://soracom.jp/services/harvest/) でセンサーデータを可視化するハンズオンです
+[LTEモデム搭載プロトタイプ向けデバイス 「Wio LTE」](https://soracom.jp/products/wio_lte/) を用いたハンズオンテキストです
 
 # 概要
 
-※本ハンズオンは *60分～90分* 程度を見込みます
+※本ハンズオンは90分程度を見込みます （開発環境の準備は+60分です)
 
-## 全体構成と目次
+## 手順
 
-![全体像](https://docs.google.com/drawings/d/1rBdfOdFnb_pVrOV6mZpWvi0OgO6rTuYj9Gx-nJhcVAg/pub?w=960&amp;h=720)
+* [開発環境の準備](#%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%81%AE%E6%BA%96%E5%82%99)
+* [ハンズオン](#%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)
+    * [Wio LTE ハードウェア解説](#%E7%9F%A5%E8%AD%98wio-lte-%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E8%A7%A3%E8%AA%AC)
+    * [Wio LTE と 添付されている microUSB ケーブルで PC と接続](#%E4%BD%9C%E6%A5%ADwio-lte-%E3%81%A8-%E6%B7%BB%E4%BB%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B-microusb-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7-pc-%E3%81%A8%E6%8E%A5%E7%B6%9A)
+    * [Wio LTE の "通常モード" と "DFUモード"](#%E7%9F%A5%E8%AD%98wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
+    * [ステップ 1: LED点灯](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-led%E7%82%B9%E7%81%AF)
+    * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E7%A8%BC%E5%83%8D%E6%99%82%E9%96%93%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
+    * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
+    * [ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-funnel-%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6-aws-iot-%E3%81%B8%E8%BB%A2%E9%80%81)
+    * [ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-5-soracom-beam-%E3%81%A8-amazon-mq-%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F-mqtt-pubsub-%E5%8F%8C%E6%96%B9%E5%90%91%E9%80%9A%E4%BF%A1)
+    * [おわりに](#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB)
 
-* [準備するもの](#setup)
-* ハンズオン
-  * [Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)](#ws1)
-  * [温度センサーで温度を計測する](#ws2)
-  * [LoRaWANでデータ送信をしてSORACOM Harvestで可視化する](#ws3)
-  * [SORACOM Funnel でクラウドサービスを活用する](#es1)
-  * [あとかたづけ](#fin)
+### Appendix(付録)
 
-<h2 id="setup">準備するもの</h2>
+* [ハンズオンで使用した環境の構築方法](#appendix%E4%BB%98%E9%8C%B2-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
+    * [AWS IoT + IAM & Cognito](#aws-iot--iam--cognito)
+    * [Amazon MQ](#amazon-mq)
 
-- 有効なSORACOMアカウント / 1つ
-- パソコン / 1台
-    - USB-Aポートを持ち、 Arduino との接続時にOSからシリアルポートとして利用可能なこと
-    - [Arduino IDE](https://www.arduino.cc/en/main/software) (1.8.5 以上) が [インストール済み](#install-arduino-ide) であること
-- Arduino UNO R3 / 1つ
-- Arduino UNO R3 ⇔ パソコン接続用 USBケーブル / 1本
-- LoRa Arduino 開発シールド / 1式
-    - [購入後の登録](#lora-device) が済んでいること
-- [温度センサー LM61CIZ](http://akizukidenshi.com/catalog/g/gI-02726/) / 1つ
-- ブレッドボード / 1つ
-- ジャンパワイヤ / 3本
+## 準備するもの
 
-![準備するもの一覧](_imgs_lora/items.jpg)
+* パソコン / 1台
+    * ※タブレット等の下記に当てはまらないPCでの受講は自己責任としております
+    * Wi-Fi 接続可能
+    * USB Type-A ポートが最低1つ以上あり、利用可能なこと
+        * 電力供給が1A以上であること (USB 3.0対応していれば概ね安心です)
+        * USB Type-C のみの機種につきましては、Type-A への変換アダプタのご用意をお願いいたします
+    * OS: macOS(10.11 El Capitan 以上) もしくは Windows(8.1 以上)
+    * ブラウザ: Google Chrome
+    * ※ソフトウェアをインストールするため、PCに対する管理者権限を持っている事 と ブラウザでのアクセス制限(HTTPプロキシ等)がかかっていない事
+* 有効なSORACOMアカウント / 1つ
+    * 持っていない場合: 有効なクレジットカード(1枚) と この場で確認可能なメールアドレス(1つ) を利用し [SORACOM アカウントの作成](https://dev.soracom.io/jp/start/console/#account) の手順に沿って作成します
+* SORACOMアカウントに登録済みの SORACOM Air SIM (nanoサイズ) / 1つ
+    * 未登録の場合: [Air SIM の登録](https://dev.soracom.io/jp/start/console/#registsim) の手順に沿って登録します
+* Wio LTE (本体、 アンテナ2本、 電源兼シリアルコンソール用microUSBケーブル) / 1式
+* Grove デジタル温湿度センサー (DHT11) / 1つ
+* Grove コネクタケーブル / 1つ
 
-## 受講における注意点
+## 受講における注意点    
 
-1. 本ドキュメントで利用するサービスには一部有料のものを含んでおります (e.g. SORACOM Harvest, SORACOM Funnel)  
-   受講に伴い発生した費用は原則として受講者にご負担いただいておりますので、[係る費用](https://soracom.jp/pricing/)について確認・ご理解いただいた上での受講をお願いいたします
-2. 本ドキュメントで発生した不具合等につきましては弊社は一切責任を負いません
+* 本ハンズオンで利用するサービスには有料のものを含んでおります
+* ハンズオンに伴い発生した費用（ハンズオン中、ハンズオン後問わず）は原則として受講者にご負担いただいております。係る費用について確認・ご理解いただいたうえでの受講をお願いしております
+    *  [SORACOM Air 料金](https://soracom.jp/services/air/cellular/price/)、[SORACOM Harvest 料金](https://soracom.jp/services/harvest/price/)、[SORACOM Beam 料金](https://soracom.jp/services/beam/price/)、[SORACOM Funnel 料金](https://soracom.jp/services/funnel/price/)
+* 本ドキュメントで発生した不具合等につきましては弊社は一切責任を負いません
 
-### 金額の目安
+# 開発環境の準備
 
-* SORACOM Harvest: 5円/LoRaデバイス/日  
-  → 本ハンズオンで通常の利用であれば 2,000 回/日のリクエストに収まります
-* SORACOM Funnel: 600回のリクエスト
-  → 約1円程度
+Wio LTE を使うためには、開発環境の準備を行います  
+OS 毎に準備がありますので、下記を参照の上開発環境を準備してください
 
-<h1 id="ws1">【作業】ステップ 1: Hello Arduino !! (LEDをチカチカさせる 通称:Lチカ)</h1>
+* [Windows 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8)
+* [macOS 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8)
 
-※これ以降 Arduino UNO R3 本体の事は Arduino と称します
+# ハンズオン
 
-**※この段階では、まだ LoRa 開発シールドは使用しません。取り付けないでください**
+## 《知識》Wio LTE ハードウェア解説
 
-## 1. "blink" サンプルスケッチを読み込む
+Wio LTE は Seeed Studio が開発・販売しているマイコンモジュールです  
+Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載されており、 Arduino IDE で素早くプロトタイピングができます
 
-Arduino IDE から **ファイル > スケッチ例 > 01.Basics > Blink** を選んでください
+![Wio LTE](https://soracom.jp/img/products_wio_lte.png)
 
-![ファイル > スケッチ例 > 01.Basics > Blink](_imgs_lora/arduino-ide-blink.png)
+### USB 電源・アンテナ・ Grove コネクタピンの番号
 
-すると、新しいウィンドウで Arduino 上のLEDをチカチカ点滅させる *Blink*スケッチ が開きます
+![Wio LTE 本体](https://docs.google.com/drawings/d/e/2PACX-1vSgTN46GBaOzqnnmg6tzc7S6UOvzefQhewbGrrRYCrn4RKz1_MMO77zPoCFisCRjztfmHYuac9VIQmN/pub?w=639&h=299)
 
-## 2. Arduino とパソコンを接続する
+### Grove IoT スターターキット for SORACOM
 
-Arduino とパソコンを USB ケーブルで接続してください
+「Grove IoT スターターキット for SORACOM」は、 Wio LTE 本体に加え、７つのセンサーと SORACOM Air SIM (日本向け) と SORACOM クーポンが一つにパッケージされたキットです
 
-## 3. コンパイル＆Arduinoへの転送を行う
+本ハンズオンでは **デジタル温湿度センサー** を利用します
 
-*Blink* スケッチ をコンパイル＆マイコンボードへの書き込みを行います
+![Grove IoT スターターキット for SORACOM](https://docs.google.com/drawings/d/e/2PACX-1vT7i6svO5xJj56o0x1aUaW3qhkb4aCWynxSzbwVG3boCqe-TQooCC-qAm0Nfa3QBIb9YIum1G7Zkw-Z/pub?w=640&h=347)
 
-* ![コンパイルとArduinoへの書き込み](_imgs_lora/arduino-ide-compile-and-transfer.png)
+## 《知識》Wio LTE の電源ON/OFFの方法
 
-初めて Arduino を使う場合や、これまで使っていたのと違う機種の Arduino を使う場合は、書き込み時にエラーが発生します。
-その場合は **ツール > ボード** から "Arduino/Genuino Uno" を選び、**ツール > シリアルポート** から "Arduino/Genuino Uno が接続されているポート" を選んでください。
+Wio LTE には電源スイッチがありませんので、下記作業で ON / OFF してください
 
-## 4. Arduino 上のLEDを確認する
+### 電源 ON
 
-書込みが完了すると Arduino は自動的に書き込まれたスケッチ（プログラム）を起動します。 LED が1秒毎に点滅し始めれば成功です
+microUSB ケーブルを Wio LTE の microUSB ポートに接続すると自動的にONになります
 
-![LEDが点滅している様子](_imgs_lora/arduino-led.gif)
+![Wio LTE と PC を microUSBケーブルで取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vSgLUCOrN928URIfbcNC0VR4xwSBOCYm8ngs0d2edkWyu4ZC7VNoXjALvKOXv121zk3RZB2vF9J40fB/pub?w=640&h=480)
 
-## 5. Arduino を停止する
+### 電源 OFF
 
-Arduino を停止します。停止の方法は USB ケーブルを抜くことです
+microUSB ケーブルを抜きます。いきなり抜いて OK です
 
-マイコン全般に言えることですが、電源OFFの際のシャットダウン処理などは、原則不要です。Raspberry Pi やノートPC等、汎用 OS が稼働するコンピュータとの大きな違いです
+※シャットダウン処理は存在しません
 
-## やってみよう; LEDを制御してみる
+## 《知識》Wio LTE の "通常モード" と "DFUモード"
 
-*Blink スケッチ* は LED を 1 秒 (=1,000 ミリ秒)ごとに点滅するようにコーディングされています  
-いろんな改造をしてみましょう
+Wio LTE は２つのモードを持っています
+**この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
 
-1. LED の点滅周期を 500 ミリ秒毎に変えてみましょう
-    - ヒント: `delay` 関数によって周期が変更できます
-2. 点灯は 2 秒、消灯は 1 秒と間隔を変えてみましょう
-3. モールス信号 "SOS" を表現してみましょう
-    - ヒント: SOS => トントントン ツーツーツー トントントン
-    - ヒント: トンは 150 ミリ秒、ツーは 300 ミリ秒、休止は 600 ミリ秒
+* 書き込まれたプログラムを実行する「通常モード」
+* プログラムを書き込むことができる「DFUモード」
 
-## トラブルシュート; コンパイル＆転送時; "指定されたファイルがありません"
+![フロー](https://docs.google.com/drawings/d/e/2PACX-1vQAcnymqWTTneRwnc9EFz21YvrmfCsIuV33yfqf1ODC_LKQR-6762CJDMclRIWC8BfUeDDLpC6KKs-2/pub?w=581&h=253)
 
-![エラー画面](_imgs_lora/arduino-ide-notfound-arduino.png)
+これらのモードの切り替えは Wio LTE 上の **RSTボタン** と **BOOTボタン** の組み合わせで行います  
+各ボタンの位置は下記のとおりです（ Wio LTE の表裏にボタンがあるため、横からみた図で確認ください）
 
-Arduino を接続しているシリアルポートがOSから認識できていません
+![Wio LTE を横からみた図](https://docs.google.com/drawings/d/e/2PACX-1vRnhRiZC7-jRCqLaxJO6E7Bmq0_8BxornXgP1y6UHdYXhr6iBm_RNoV148oSzJKeHBYXRjYai9msQoz/pub?w=480&h=249)
 
-* Arduino を再接続をしてみてください
-* **ツール > ボード** から "Arduino/Genuino Uno" が選択されているか確認してください（選ばれていない場合は選んでください）
-* **ツール > シリアルポート** から "Arduino/Genuino Uno が接続されているポート" が選択されているか確認してください（選ばれていない場合は選んでください）
+### Wio LTE の動作モードを変更する・確認する
 
-<h1 id="ws2">【作業】ステップ 2: 温度センサーで温度を計測する</h1>
+Wio LTE の動作モードの確認の仕方は、環境構築の準備でご確認ください
 
-温度センサー (LM61CIZ) を取り付け、温度を実際に計測してみましょう
+* [Windows で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
+* [macOS で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 
-**※この段階では、まだ LoRa 開発シールドは使用しません。取り付けないでください**
+# 【作業】ステップ 1: LED点灯
 
-## 1. Arduino を停止する
+Wio LTE ライブラリに付属しているスケッチ例から、内蔵のLEDを点灯してみましょう
 
-Arduino を停止してください。電源を入れたまま配線を行うと感電の恐れがあります。
+※Wio LTE 開発ツールの使い方を学びます
 
-## 2. 温度センサーを取り付ける
+![ステップ1 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQuxiAIWQlqEF0aIgIZtYGemOl7BFPnqKTU3WxKbyk3F8PG0zkhYBWUrVUpJyq8LDqzQwAiBMFUxPKD/pub?w=371&h=247)
 
-Arduinoを停止した後、 1/Arduino 2/ブレッドボード 3/温度センサー (LM61CIZ) 4/ジャンパワイヤー それぞれを準備し、下記の通り接続してください
+## 最初に. Wio LTE の電源を OFF にする
 
-![ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ](_imgs_lora/IMG_6935.JPG)
-![横から見た様子](_imgs_lora/IMG_6936.JPG)
-![Arduinoとの接続](_imgs_lora/IMG_6953.JPG)
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
-![接続図](_imgs_lora/arduino+lm61ciz.png)
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
-ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ
+## 1. スケッチを作成する
 
-**注意点**
+### 1-1. Arduino IDE を起動する
 
-* 温度センサー (LM61CIZ) の取り付け向きに注意してください。平らになっている面がありますので、その面を活かして方向を確認してください
-* ジャンパワイヤーの色自体には意味がありません。お好きな色をお使いください  
-  (一般的には電源 (VCCとかVsとか書かれている) には赤を、GNDには黒を使います)
-* Arduino 上には複数 *GND* が存在します。どの *GND* に接続しても大丈夫です
+* Windowsの場合: スタートメニュー等から **Arduino** を起動します
+* macOSの場合: アプリケーションフォルダ等の中から **Arduino** を起動します
 
-## 3. Arduino とパソコンを接続する
+### 1-2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
 
-Arduino とパソコンを USB ケーブルで接続してください
+![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
 
-※この時点では、前の *Blink*スケッチ が動作しているため LED が点滅します
+### 1-3. メニューの [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [basic] > [LedSetRGB]
 
-**注意点** 
+### 1-4. Wio LTE を PC を接続して DFUモード にする
 
-* この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
+### 1-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 
-## 4. スケッチを作成してマイコンボードに書き込む
+### 1-6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
 
-**ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
-骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
+```
+DFU end
+can't detach
 
-※スケッチの保存を聞かれた場合は `handson_tmpr` と保存しましょう（ファイル名は任意でかまいません）
+   もしくは
 
-```c
-#define SENSOR_PIN 0 // analog pin
-#define PROBE_INTERVAL 5000 //msec
-
-void setup() {
-  Serial.begin(9600);
-}
-
-void loop() {
-  int mV = analogRead(SENSOR_PIN);
-  int dv  = map(mV, 0, 1023, 0, 5000);
-  unsigned long tmpr = map(dv, 300, 1600, -30, 100); /* NOTE: Map by DataSheet */
-  Serial.println(tmpr);
-  delay(PROBE_INTERVAL);
-}
+Resetting USB to switch back to runtime mode
+DFU end
 ```
 
-#### スケッチ解説
+### 1-7. Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-1. `analogRead()` でセンサーからの電圧を読み取る
-2. 読み取った電圧(0 ~ 1023) をセンサーの解像度(0 ~ 5000)にマッピング
-3. マッピングされた後の値を、センサー仕様に沿ってマッピング (300 が -30 ℃、1600 が 100 ℃ になるように)
+## 2. 確認
 
-## 5. シリアルモニタを開く
+下図のように Wio LTE 内蔵のLEDがカラフルに光ります  
 
-実行し始めると、先ほどまで点滅していたLEDは点灯状態となり、温度センサーでの計測を開始します  
-計測された温度は *シリアルモニタ* というところに表示されるので、それを確認します
+![Wio LTE / LedSetRGB](https://dev.soracom.io/img/gs_wio-lte/wio-lte_led.gif)
 
-**ツール > シリアルモニタ** を開くと、下記のように温度が表示されていることがわかります
+ここまでの手順の動画です (画面は Windows ですが、 macOS でも同様の手順です)
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vQAcr69qSYfoc2dZ5ImAqNUib5STsAl5Nu1KlWGgHFx8AlSM6fUXWMKZAAcph7CrK7ugjI6-gHaLD78/pub?w=556&amp;h=533">
+[![Wio LTE / LedSetRGB](http://img.youtube.com/vi/g9LiH_g-TuE/0.jpg)](http://www.youtube.com/watch?v=g9LiH_g-TuE)
 
-シリアルモニタは Arduino 開発で最も一般的な入出力画面です
+## 3. やってみよう (LEDの変更周期)
 
-## 6. Arduino を停止する
+スケッチ※を編集して LED の色が変わる周期を変えてみましょう  
+※Arduino IDE では、プログラムのことを「スケッチ」と呼びます
 
-シリアルモニタの様子が確認出来たら、シリアルモニタを閉じてから Arduino を停止します
+スケッチ3行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 50 から変更してみましょう
 
-## トラブルシュート; Arduino を停止したら (USB ケーブルを抜いた)、パソコンの CPU が 100% になってしまう
+変更前
 
-"シリアルモニタ" のウィンドウを表示していると CPU 負荷がかかるようです
-
-"シリアルモニタ" ウィンドウを閉じてください
-
-<h1 id="ws3">【作業】ステップ 3: LoRaWANでデータ送信をしてSORACOM Harvestで可視化する</h1>
-
-温度センサー (LM61CIZ) で計測した温度データを LoRaWAN を利用して SORACOM Harvest に送信し、可視化してみましょう
-
-## 1. Arduino を停止する
-
-Arduino を停止してください。電源を入れたまま配線を行うと感電の恐れがあります。
-
-また、温度センサー (LM61CIZ) もすべて取り外してください。
-
-## 2. LoRa開発シールドを取り付ける
-
-### 2-1. Arduinoの上にLoRa開発シールドを取り付けます
-
-![LoRaシールドを取り付けた後の様子](_imgs_lora/IMG_6917.JPG)
-
-**注意点**
-
-* LoRa開発シールドのピンは折れ曲がりやすいため、取り付け時および取り外しの際にはご注意ください（原則保証外です）
-
-### 2-2. LoRaアンテナケーブルとアンテナを取り付けます
-
-![LoRaアンテナケーブルのコネクタ](_imgs_lora/IMG_6920.JPG)
-
-![LoRaアンテナ](_imgs_lora/IMG_6922.JPG)
-
-**注意点**
-
-* LoRa アンテナケーブルのコネクタはとても小さいため、取り付けができていない場合もあります。不安がある場合はスタッフにご確認ください。またコネクタを破損しないよう、取り付け時および取り外しの際にはご注意ください（原則保証外です）
-
-## 3. 温度センサーを取り付ける
-
-LoRa 開発シールドの上に、先ほどと同じ様に温度センサー (LM61CIZ) を取り付けます
-
-![ブレッドボードと温度センサー (LM61CIZ) を実際につなげたところ](_imgs_lora/IMG_6935.JPG)
-![横から見た様子](_imgs_lora/IMG_6936.JPG)
-
-![LoRa開発シールドの上にセンサーを取り付けた様子](_imgs_lora/IMG_6940.JPG)
-
-**注意点**
-
-* Arduino 上の表記と若干違うため、ピンの位置は再度確認するようにしてください。位置自体は全く同じです
-
-この時点で、下記のようになっているはずですので、確認をしてください
-
-![全体](_imgs_lora/IMG_6954.JPG)
-
-以上でハードウェアの準備は完了です。
-
-## 4. SORACOM-LoRaWAN Arduino ライブラリをダウンロード、インストールする
-
-LoRa 開発シールドを Arduino で利用するには、 SORACOM からリリースされているソフトウェアライブラリをスケッチに取り込む必要があります
-
-### 4-1. ライブラリをダウンロードする
-
-下記から最新版の ZIP ファイルをダウンロードしてください
-
-[SORACOM-LoRaWAN release ページ](https://github.com/soracom/SORACOM-LoRaWAN/releases)
-
-※ "Source code (zip)" と表示されているリンクです
-
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vSg8KPC15naG4pTipHkmHane_ESpssmM3rcHKEVPKGooikRgjXki-hEYLGEjU_0cvIAjCzi-EviVPYw/pub?w=703&amp;h=536">
-
-### 4-2. ライブラリをインストールする
-
-Arduino IDE を起動してください。（すでに起動している場合は、次の手順に進んでください）
-
-**スケッチ > ライブラリをインクルード > .ZIP形式のライブラリをインストール...** で、先ほどダウンロードした *SORACOM-LoRaWAN-1.0.6.zip* を選択してください  
-  ![インクルード](_imgs_lora/arduino-ide-load-lib.png)
-
-## 5. Arduino とパソコンを接続する
-
-Arduino とパソコンを USB ケーブルで接続してください
-
-**注意点** 
-
-* この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
-
-## 6. スケッチを作成してマイコンボードに書き込む
-
-**ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
-骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
-
-※スケッチの保存を聞かれた場合は `handson_tmpr_lorawan` と保存しましょう（任意でかまいません）
-
-```c
-#define SENSOR_PIN 0 //analog pin
-#define PROBE_INTERVAL 5000 //msec
-
-#include <lorawan_client.h>
-LoRaWANClient lorawan;
-
-void setup() {
-  Serial.begin(9600);
-  if(! lorawan.connect(true))
-  {
-    Serial.println(" failed to connect. Halt...");
-    for(;;){};
-  }
-  Serial.println("\nConnected.\n");
-}
-
-void loop() {
-  int mV = analogRead(SENSOR_PIN);
-  int dv  = map(mV, 0, 1023, 0, 5000);
-  unsigned long tmpr = map(dv, 300, 1600, -30, 100); /* NOTE: Map by DataSheet */
-  Serial.println(tmpr);
-  lorawan.sendData(tmpr);
-  delay(PROBE_INTERVAL);
-}
+```
+#define INTERVAL  (50)
 ```
 
-#### スケッチ解説
+変更後
 
-前回のスケッチからの差分になります
+```
+#define INTERVAL  (10)
+```
 
-1. `setup()` 内に `lorawan.connect()` から始まる LoRaWAN ゲートウェイ接続処理を追加
-2. `loop()` 内に `localwan.sendData()` によるデータ送信処理を追加
+スケッチを変更したら、先ほどの 4 ～ 8 の手順を行って、LEDの発行色の周期が変わっていることを確認してみてください
 
-## 7. シリアルモニタを開く
+## 4. Wio LTE の動作を止める
 
-書込みが完了すると Arduino 内のスケッチの実行が開始されます  
-シリアルモニタを見てみると、先ほど同様に温度が表示されるのと同時に LoRaWAN 通信をしている様子が確認できます
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vTdRcD5beXio-SRoggLOnw0IElKlNhSlQUlXvTnEJaCxE5ch1bO6Z_fJulV0DhuTZZQzj8O8K-MM_Tb/pub?w=539&amp;h=688">
+## うまく動かなかったら（トラブルシュート）
 
-## 8. SORACOM Harvestの設定をする
+**[ファイル] > [スケッチ例] の中に "Wio LTE for Arduino" が表示されない**
 
-### 8-1. LoRaデバイスの登録状況を確認する
+* 原因: "ボード" が "Wio Tracker LTE" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
 
-[ソラコムコンソール](https://console.soracom.io)にログインし **Menu > LoRa デバイス管理** をクリックします
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
-ここには[LoRa 開発シールド購入後の登録](#lora-device)が完了しているデバイスが表示されています
+```
+exit status 1
+ボードArduino/Genuino Unoに対するコンパイル時にエラーが発生しました。
+```
 
-![LoRaデバイス管理](_imgs_lora/soracom-console-loradevices.png)
+* 原因: "ボード" が "Wio Tracker LTE" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
 
-表示されていない、対象のデバイスが無い場合は、まず[LoRa 開発シールド購入後の登録](#lora-device)を行ってください
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
-### 8-2. LoRa グループを追加する
+```
+No DFU capable USB device available
+DFU end
+```
 
-**Menu > LoRa グループ** をクリックすると、LoRaグループ一覧が表示されます。この画面で **追加** をクリックします
+* 原因: Wio LTE が「通常モード」で書き込もうとした
+* 対策: Wio LTE を「DFU モード」にしてから、再度「マイコンボードに書き込む」を実行してください
 
-![LoRaグループ画面](_imgs_lora/soracom-console-loragroup-start.png)
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
-ダイアログで下記の通り設定した後、**グループ作成** をクリックします
+```
+java.io.IOException: jssc.SerialPortException: ....
+    ... 色々表示されて ...
+    ... 4 more もしくは ... 6 more
+```
 
-* グループ名: `lora_demo0`
+* 原因: おもに Windows でシリアルモニタ―を表示した後に発生します。シリアルポートの解放に失敗しています
+* 対策: Arduino IDE 終了＆再度立ち上げてください。また Arduino IDE のシリアルモニターは使わずに TeraTerm を使うことで回避しやすくなります
 
-![LoRaグループ画面](_imgs_lora/soracom-console-loragroup-add.png)
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
-下記の通り、先ほど作成した `lora_demo0` が一覧に表示されます
+```
+dyld: Library not loaded: /opt/local/lib/libusb-1.0.0.dylib
+  Referenced from: /Users/user1/Library/Arduino15/packages/Seeeduino/tools/stm32_dfu_upload_tool/1.0.0/macosx/dfu-util/dfu-util
+  Reason: image not found
+/Users/user1/Library/Arduino15/packages/Seeeduino/tools/stm32_dfu_upload_tool/1.0.0/macosx/dfu_upload: line 5: 15851 Abort trap: 6           $(dirname $0)/dfu-util/dfu-util -d $2 -a $1 -D $3 -s $4 -R
+DFU end
+```
 
-![LoRaグループ画面](_imgs_lora/soracom-console-loragroup-added.png)
+* 原因: macOS で libusb がインストールされていない
+* 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
 
-### 8-3. LoRa グループに SORACOM Harvest の設定を行う
+# 【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
 
-LoRa グループ一覧の中から `lora_demo0` をクリックします
+Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
-![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup.png)
+※Wio LTE 単体の構成でモバイル通信の活用を学びます
 
-**SORACOM Air for LoRaWAN 設定** の通りになっていることを確認してください（なっていない場合は変更してください）  
+![ステップ2 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vQYbHwh3ec7Bfl7o8Hj3a6FvmnHJWfbeahOi0wsUn_BzhhC_-mX-sHmEV85-vFEdd5m6HQRAvh_lyrW/pub?w=371&h=247)
 
-* SORACOM LoRa Space を利用: **利用する** (※通常は変更の必要がありません。設定の確認を行ってください)
-* LoRa ネットワークセットID: **------** (※通常は変更の必要がありません。設定の確認を行ってください)
-* バイナリパーサー設定: **ON**
-* フォーマット: `tmpr_c:2:uint:16`
+## 最初に. Wio LTE の電源を OFF にする
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vT6ez7vhvOtpCX5tN4gHyRdxwX5DtEU-QzkFCBZEzD4t0Z0syiv15uPUNEaTNxZhOvO2Lyr1o0TF3Tw/pub?w=816&amp;h=385">
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
-同じページ内の **SORACOM Harvest 設定** を下記の通りにした後 **保存** をクリックしてください
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
-* **ON**
+## 1. Wio LTE にアンテナを取り付ける
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vTsCL_sjv2UjLRsRt17A0IRtJHJ7DW5Lt3EFHLDCG5JvQn7TnQdneeC50FtWc1oK2Mh--5TWapN2CiL/pub?w=342&amp;h=186">
+**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
 
-その際、下記のダイアログが出ますので **OK** をクリックしてください
+Wio LTE に 添付されているアンテナ2本を取り付けます (**※アンテナは必ず2本取り付けてください**)
 
-![LoRaグループ Harvest確認](_imgs_lora/soracom-console-loragroup-harvest-confirm.png)
+![Wio LTE にアンテナを取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vQeeuUwMU4t2mjArmyPGsciGmXCYxl8gXPt_gTFiCh-iMOnv-c0s22otGPmvG7-PsMDX34Pe0d3afqC/pub?w=640&h=480)
 
-※バイナリパーサーについては[Appendix: バイナリパーサーについて](#binary-parser)をご覧ください
+## 2. Wio LTE に SIM を取り付ける
 
-### 8-4. LoRa デバイスを LoRa グループに所属させる
+Wio LTE に SIM (nanoサイズ) を取り付けます
 
-**Menu > LoRaデバイス管理** をクリックして、LoRaデバイス一覧を表示します
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQ_jUPQyYsHnk0v5yFZpdbJ6n7l2U6Pf1SexxpQ1DyvrxYVbiDTmfT2GjyUmZpR7Dc2dtZneXpkFqZz/pub?w=550&amp;h=255">
 
-先ほど作成した `lora_demo0` LoRaグループに所属させたいLoRaデバイスのチェックボックスを選択した後、**操作 > 所属グループ変更**をクリックしてください
+### SIM の取り出し
 
-ダイアログにて下記のように設定した後 **グループ変更** をクリックしてください
+SIM の取り出し方も一緒に紹介いたします
 
-* 新しい所属グループ: `lora_demo0`
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSHV26TeW7Z3rEbr-OOVQ-6GyI8GijLNChn5ayEspNVPZqmbZTj3pkDdBCZhLEetrMqLdDuXm-GpQk9/pub?w=683&amp;h=322">
 
-![グループへ所属する](_imgs_lora/soracom-console-loradevice-add-to-group.png)
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRn4PgJFdW-IV-Fr4JTq7dj6wz4KBSyG3pM6W4Wxdbtt-FunzEy4aSK1_QpssqfoATEWfP_9IJL8vtV/pub?w=508&amp;h=370">
 
-## 9. SORACOM Harvest でデータの確認をする
+**抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
 
-LoRa デバイスを SORACOM Harvest が有効な LoRa グループに所属させた直後から、データの可視化が始まります  
+## 3. SORACOM Harvest の設定をする
 
-**Menu > LoRa デバイス管理** をクリックし、データを表示させたい LoRa デバイスのチェックボックスを選択した後、**操作 > データを確認** にてデータを確認することができます
+**※ SORACOM のアカウントをお持ちでない方:** [SORACOM アカウントの作成](https://dev.soracom.io/jp/start/console/#account) の手順に沿って作成してください   
+（有効なクレジットカード(1枚) と この場で確認可能なメールアドレス(1つ)が必要です）
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vTxvTubi5ZHqgI1D37f2_vyB2kkMeU_ykvX0oma2yalU4-XfIdzqp1cQWvj83g6EvpMjn3wxyDkygoD/pub?w=927&amp;h=672">
+**※ SORACOM アカウントを持っているが SIM を登録していない場合:** [Air SIM の登録](https://dev.soracom.io/jp/start/console/#registsim) の手順に沿って登録してください
 
-### 9-1. 変化を確認してみる
+### 3-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
-温度センサー (LM61CIZ) を指でつまんでみると温度が変化します
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-menu-sim-group](https://docs.google.com/drawings/d/e/2PACX-1vTqI-f2K8n-TuUvVEGPnmDcFxG2f87so3Qfe5K11sn0pXG8Q4v2lJX0UT9tjlH7sDQRb1FC7aFfckjb/pub?w=353&h=290)
 
-SORACOM Harvestは標準では手動での表示更新であるため更新ボタンを押す、もしくは自動更新をONにしてください
+### 3-2. [追加] で、SIMグループを作成します (グループ名 `harvest` もしくは任意でかまいません)
 
-## 10. Arduino を停止する
+![soracom-menu-sim-group-create](https://docs.google.com/drawings/d/e/2PACX-1vQ-wJ7Ixk-BQDtxXweBkhl-deBJzh3behOo_rQNNxm3gO73sKHEV_RvqO7cWrSKJT0AZltPaF_K0qPf/pub?w=381&h=315)
 
-動作が確認出来たら Arduino を停止します
+![soracom-menu-sim-group-create-dialog](https://docs.google.com/drawings/d/e/2PACX-1vRjDUj0AzCWEBNyy9GTqWf6jPANTk4WIEZcarMaYd9GhbM-_2AhBru9WglGRplqo0jUroC9rIq82G8h/pub?w=631&h=306)
 
-### トラブルシュート; sendCmd: lorawan join otta の結果が "unseccess"
+### 3-3. 先ほど作成した SIMグループ をクリックし、 SORACOM Harvest の設定を ON にして保存をクリック
 
-何回も *unsuccess* が表示される場合は LoRaWAN 通信に失敗しています（電波状況にもよりますが 0～2 回程度の失敗がありえます）
+![soracom-menu-sim-group-list](https://docs.google.com/drawings/d/e/2PACX-1vTpWazZ3_xwnViyK1XJXVo3Aa8BeqhLsdeE4v1SHsUNUhKQw-mS15ZovR4kEzNfhJZw2PYdGEcLB9Fr/pub?w=316&h=334)
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vRlLZxTiDhSJLNFb9DZxXWRhsGatlcUhaA9dUSG8AxBXAM7PSJ9gnaPpGtm3kyhzFrrlHKFtk9eJtpW/pub?w=370&amp;h=565">
+![soracom-harvest-on](https://docs.google.com/drawings/d/e/2PACX-1vRjSkL7huwCXXSSknkDnuVbPqYSo9a-rJ0PInLFa-mmgBx1fhhHdVu339RbtSuAuhY2bcFlyMxsGWs1/pub?w=504&h=685)
 
-* LoRaWAN ゲートウェイと通信できる距離・環境であるか確認してください
-* LoRa 開発シールドと LoRa アンテナの接続を確認してください
+### 3-4. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM 管理]
 
-### トラブルシュート; SORACOM Harvest にデータが表示されない
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-sim-mgr](https://docs.google.com/drawings/d/e/2PACX-1vTUi6LN6Hsctv4KdaZj8uOUFg_ZyROx73f1TzFq41KIlRzjUmE_bc2NR5UnS8cn15TD_S2s8FA-DHzA/pub?w=353&h=290)
 
-* 「表示期間」が合ってないことがあります。調整してみてください
+### 3-5. Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
 
-<h1 id="es1">【作業】SORACOM Funnel でクラウドサービスを活用する</h1>
+![soracom-select-sim](https://docs.google.com/drawings/d/e/2PACX-1vQpULGXvkk5htY266aDd2iWJueVphdm8DFRVy_BF5JnWnZfBBLF19U42ni5lU6VxN5ucmwqKHx4ACjg/pub?w=526&h=489)
 
-[SORACOM Funnel](https://soracom.jp/services/funnel/) の [SORACOM Funnel AWS IoT Adapter](https://blog.soracom.jp/blog/2017/04/06/funnel-aws-iot/) を利用して、LoRaデバイスからのデータを[AWS IoT Core](https://aws.amazon.com/jp/iot/)へデータを送信してみます
+### 3-6. 先ほど作成した SIMグループ に所属させる
 
-## 対象者
+![sim-group-select](https://docs.google.com/drawings/d/e/2PACX-1vR1DJQnKw0NVvv83qxiTiDkh0AYfF6u8g3En7EDQtt2M2OjCRzl_tmlB-02cyiLBHLwWHjpOshFKTAA/pub?w=643&h=334)
 
-* [LoRa Arduino 開発シールドを使用したハンズオン](#lora-arduino-%E9%96%8B%E7%99%BA%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%89%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)にて SORACOM Harvestでデータの可視化まで達成でき、同じものを用意できる
-* 有効なAWSアカウントを持っている
-    * 本ハンズオンにおいては有料サービスを利用するため課金されることをご理解ください
-    * AWSの基本的なサービスは利用可能である
-        * Amazon EC2のインスタンス作成・停止などの操作が行える
-        * Amazon S3のバケット作成・削除などの操作が行える
-        * AWS IAMのロールやポリシーを理解し、作成・削除などの操作が行える
+以上で SORACOM Web コンソール上での作業は終了です
 
-## 全体構成
+下記のように Wio LTE に取り付けている SIM の "グループ" が、先ほど作った SIM グループ名になっていれば成功です
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vTIk70dovl7dK6atXlr8hyaobROqHtkkHZKTJczbeeMOFTWY5Y1DYJPrqW-DR8jM1Dvh6nCa0zjt8Ss/pub?w=960&amp;h=720">
+![sim-list](https://docs.google.com/drawings/d/e/2PACX-1vSjr7j-ld8piy6POBYX1r8Ib2nW1DLjwanI1bqDXS0VsWh6SFK8RXvfDop5X0hzg2Auq2aSvdH8eDPm/pub?w=520&h=464)
 
-## (オプション) AWS IAM ユーザの作成、権限の設定を行う
+## 4. スケッチを作成する
 
-※本手順はご自分の AWS アカウントを使う場合の手順です。運営が用意している AWS アカウントを使う場合はスキップしてください
+### 4-1. Arduino IDE を起動する
 
-1. IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess` )
-2. `awsiot-dataaccess` の Access Key ID 発行
-    * SORACOM の認証情報として利用するため、メモをしておいてください
-3. `awsiot-dataaccess` へ **AWSIoTDataAccess** ポリシー割り当て
+### 4-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 4-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+
+新しいウィンドウが開きます
+
+### 4-4. Wio LTE と PC を接続して DFUモード にする
+
+### 4-5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 4-6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
+
+## 5. 確認
+
+### 5-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM 管理]
+
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-sim-mgr](https://docs.google.com/drawings/d/e/2PACX-1vTUi6LN6Hsctv4KdaZj8uOUFg_ZyROx73f1TzFq41KIlRzjUmE_bc2NR5UnS8cn15TD_S2s8FA-DHzA/pub?w=353&h=290)
+
+### 5-2. Wio LTE に取り付けている SIM を SORACOM Webコンソール上で選択し [操作] > [データを確認]
+
+![harvest-view](https://docs.google.com/drawings/d/e/2PACX-1vRGN09AF9n0GafAg8Ut9s8QYAmEd4h5Oj4fTYUQjqKEFXCj_aIRjyS3u5zpim0eqtnnh-csIl6sAHaU/pub?w=526&h=489)
+
+下図のように SORACOM Harvest 上で稼働時間が表示されるようになります  
+※自動更新を ON にすると、画面の再描画が自動的に行われます  
+※グラフ種類を折れ線グラフや棒グラフに変更することができます
+
+![SORACOM Harvest で表示している様子](https://dev.soracom.io/img/gs_wio-lte/soracom-harvest-rendering.png)
+
+## 6. やってみよう(送信間隔の変更)
+
+スケッチを編集して稼働時間の送信間隔を変えてみましょう
+
+スケッチ4行目の `INTERVAL` が周期を指定しています。ミリ秒(ms)単位になっており、 60000 (= 60秒) から変更し、マイコンボードに書き込んでみましょう
+
+```
+#define INTERVAL  (60000)
+```
+
+↓
+
+```
+#define INTERVAL  (5000)
+```
+
+## 7. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
+
+データが表示されない場合は、下記を確認してください
+
+* Wio LTE へアンテナが正しく取り付けられているか？
+* SIM が正しく挿入されているか？
+* SIM が SORACOM に登録されているか？
+* SORACOM Harvest が ON なグループに SIM が所属しているか？
+
+以上を確認しても、まだ尚データ送信されない場合は RST ボタンを押して Wio LTE の再起動を行ってみてください
+
+また、Arduino IDE のシリアルモニターで接続やデータ送信状況が確認できます
+
+※注意: Windows の Arduino IDE のシリアルモニタは、 Wio LTE 開発においては動作が不安定になることがあるため、Windows の方は TeraTerm を使用してください
+
+# 【作業】ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
+
+デジタル温湿度センサーのデータを SORACOM Harvest で可視化してみましょう
+
+※センサーを組み合わせた開発を学びます
+
+![ステップ3 ovewview](https://docs.google.com/drawings/d/e/2PACX-1vSWZW16P0NALgTq2O1w1MuAhlK_NagFV-HwU8NNa4Sui1mxDXUdK6Y4TSRfzrAgqDhd5IXPWTvgZjpG/pub?w=615&h=247)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
+
+## 1. Wio LTE にデジタル温湿度センサーを取り付ける
+
+**※Wio LTE から microUSB ケーブルを抜いた状態にしてください**
+
+Grove デジタル温湿度センサーを Wio LTE に取り付けます
+
+Wio LTE の **D38** に取り付けてください
+
+![Wio LTE にデジタル温湿度センサーを取り付けたところ](https://docs.google.com/drawings/d/e/2PACX-1vTZiJ7ep0q7IR2KoNJPnvHcTA_JMGEWTn5qwrlp8AC2YLAtETPRAGXss98LMKm061OlM76hDasUyIoS/pub?w=640&h=480)
+
+## 2. スケッチを作成する
+
+### 2-1. Arduino IDE を起動する
+
+### 2-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 2-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
+
+※上記の通り新規に始めても、ステップ2の続きから始めても構いません
+
+### 2-4. スケッチの8行目の行頭 `//` を取り除きます (アンコメントする)
+
+変更前
+
+```
+// #define SENSOR_PIN    (WIOLTE_D38)
+```
+
+変更後
+
+```
+#define SENSOR_PIN    (WIOLTE_D38)
+```
+
+### 2-5. Wio LTE と PC を接続して DFUモード にする
+
+### 2-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 2-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Harvest へデータを送信し始めます (電源投入から送信開始までは20~25秒程度かかります)
+
+※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+
+## 3. 確認
+
+SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようになります  
+※SORACOM Harvest の操作方法は ステップ2 で確認してください
+
+![harvest-all-plot](https://docs.google.com/drawings/d/e/2PACX-1vSwebGsd_kOHhagej9sCP5WEVVYZt45KKKa_vgd343pLYyIMj95sFvdMtDtDSe3eixfDjJBizt3wlS5/pub?w=674&h=333)
+
+## 4. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
+
+**Wio LTE を通常モードで動かして1分経ってもデータが表示されない**
+
+* 原因: 電波状況などによりセルラー通信に失敗している
+* 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
+
+**SORACOM Harvest でデータ表示がされない**
+
+* 原因: ステップ2 で行った稼働時間のデータが原因で、データのY軸が大きすぎて表示されない場合があります
+* 対策: SORACOM Harvest 上で下記操作を行ってください
+    - 凡例をクリックすることで当該のデータを非表示できる機能
+    - 他の形式で表示する機能
+    - 最大値/最小値の設定ができる機能
+
+![harvest-exclude-plot](https://docs.google.com/drawings/d/e/2PACX-1vRa8wgI9GtmrCNPLiKhwF6o-tkCTg4QBC3xUBY_nxK3urV4B0r0b5yEsSLWjIy88tJJKAwCQYJVcvGm/pub?w=634&h=300)
+
+![harvest-alt-plot](https://docs.google.com/drawings/d/e/2PACX-1vR_nFPgaTosGb5Ywy0KsNp6d7yP1MHkMcM6uUqT8fuw4WMdsSTn3fct1izl6MjEmeWLDq6yi3_5lnwW/pub?w=731&h=306)
+
+# 【作業】ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送
+
+本格的なデータ収集 IoT システムの構築として、クラウド側のデータ処理に AWS IoT を活用する構成を学びます
+
+※本ハンズオンでは AWS IoT までとしていますが、下図は実際のシステム構成例として[IoT向けアーキテクチャパターン](https://www.slideshare.net/AmazonWebServicesJapan/aws-black-belt-online-seminar-2017-iot/34)を盛り込んでいます
+
+![ステップ4 overview](https://docs.google.com/drawings/d/e/2PACX-1vRkHbjrlzpsr2HX34VyZsQIdlx5m7_BjbA-k3tiHmhkLh9OqbzXvuVLiOY3M6ZPwezpwKcMyU8cxnUH/pub?w=997&h=275)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
 ## 1. SORACOM へ認証情報を保管する
 
@@ -464,147 +522,289 @@ SORACOM Harvestは標準では手動での表示更新であるため更新ボ�
 * 概要: `AWS IoT DataAccess`
 * 種別: *AWS 認証情報* (これを選択すると、下記IDを入力するテキストボックスが増えます)
 * AWS Access Key ID: **ハンズオン運営から入手 (aws-accesskey-id)**
-    * ご自分の AWS アカウントで行う場合は、手順1で作成した IAM ユーザの *AccessKeyId* を使ってください
 * AWS Secret Access Key ID: **ハンズオン運営から入手 (aws-secret-accesskey-id)**
-    * ご自分の AWS アカウントで行う場合は、手順1で作成した IAM ユーザの *AccessSecretKeyId* を使ってください
 
 ![soracom-cred-save](https://docs.google.com/drawings/d/e/2PACX-1vR6S9T-9TZbcdB8XwcUrBE7MQCyIsT-zOA2LQGspbv5r72CxT_qc1pyIdgmIXqVU79qOEKfOzuA8vXZ/pub?w=644&h=642)
 
 ## 2. SORACOM Funnel 設定
 
-### 2-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [LoRa グループ]
+### 2-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
-[追加] で LoRa グループを作成します (グループ名 `lora_funnel` もしくは任意でかまいません)
+[追加] で、SIMグループを作成します (グループ名 `funnel` もしくは任意でかまいません)
 
-### 2-2. 先ほど作成した LoRa グループ をクリックします
+### 2-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Funnel の設定を開きます
 
-### 2-3. SORACOM Air for LoRaWAN 設定が、下記の通りになっていることを確認してください  
-
-* SORACOM LoRa Space を利用: **利用する** (※通常は変更の必要がありません。設定の確認を行ってください)
-* LoRa ネットワークセットID: **------** (※通常は変更の必要がありません。設定の確認を行ってください)
-* バイナリパーサー設定: **ON**
-* フォーマット: `tmpr_c:2:uint:16`
-
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vT6ez7vhvOtpCX5tN4gHyRdxwX5DtEU-QzkFCBZEzD4t0Z0syiv15uPUNEaTNxZhOvO2Lyr1o0TF3Tw/pub?w=816&amp;h=385">
-
-### 2-3. SORACOM Harvest の設定では、下記の通りになっているか確認してください
-
-SORACOM Harvest の設定は **OFF** にしてください
-
-### 2-4. SORACOM Funnel の設定では、下記の通り入力し、保存してください
+### 2-3. SORACOM Funnel の設定では、下記の通り入力し、保存してください
 
 * 転送先サービス: *AWS IoT*
 * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
 * 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
 * 送信データ形式: *JSON*
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vTewbfVyUsuLDWMnnOv0tFRbMGTKr7gQiB_kHyrvUP794x8hm-e05rs8T3_J3POpZ-y3MKod53mGAEW/pub?w=926&amp;h=435">
+![soracom-funnel](https://docs.google.com/drawings/d/e/2PACX-1vQ1u87_1m7Mlk-t9G33ho7s8f_4-F8pIGjksjJxBFRhgYYVwJiBWAOVRr0_XWv5ehjU_4hqDvH7kXI_/pub?w=926&h=435)
 
-### 2-4. 左上[Menu] > [LoRa デバイス管理]
+### 2-4. 左上[Menu] > [SIM 管理]
 
-* 対象の LoRa デバイスを選択 > [操作] > [所属グループ変更]
-* 先ほど作成した LoRa グループ に所属させる
+* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
+* 先ほど作成した SIMグループ に所属させる
 
-## 3. Arduino とパソコンを接続する
+## 3. スケッチを作成する
 
-Arduino とパソコンを USB ケーブルで接続してください
+### 3-1. Arduino IDE を起動する
 
-**注意点** 
+### 3-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
 
-* この時点で温度センサー (LM61CIZ) が **「とても高熱になった」「焦げ臭い匂いがする」** 場合は、USBケーブルを抜いて Arduino を停止し、再度接続を確認してください
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
 
-## 4. スケッチを作成してマイコンボードに書き込む
+### 3-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
 
-※ここで紹介するスケッチは **「LoRaWANでデータ送信をしてSORACOM Harvestで可視化する」で使用したスケッチと全く同一のものです。そのため、続けて行う場合は本手順はスキップできます**
+※上記の通り新規に始めても、ステップ3 の続きから始めても構いません
 
-**ファイル > 新規ファイル** を選択すると、新たなスケッチウィンドウが立ち上がります  
-骨組みコードが書かれていますが *すべて削除したうえで* 下記スケッチを張り付けて「マイコンボードに書き込む」をしてください
+### 3-4. スケッチの7行目の行頭 `//` を取り除きます (アンコメント)
 
-※スケッチの保存を聞かれた場合は `handson_tmpr_lorawan` と保存しましょう（ファイル名は任意でかまいません。また、続けて行っている場合は上書きとなりますが、同一の内容ですので問題ありません）
+7行目が下記の通りになっていることを確認してください。なっていない場合は先頭の `//` を取り除いて、下記と同じようにしてください
 
-```c
-#define SENSOR_PIN 0 //analog pin
-#define PROBE_INTERVAL 5000 //msec
-
-#include <lorawan_client.h>
-LoRaWANClient lorawan;
-
-void setup() {
-  Serial.begin(9600);
-  if(! lorawan.connect(true))
-  {
-    Serial.println(" failed to connect. Halt...");
-    for(;;){};
-  }
-  Serial.println("\nConnected.\n");
-}
-
-void loop() {
-  int mV = analogRead(SENSOR_PIN);
-  int dv  = map(mV, 0, 1023, 0, 5000);
-  unsigned long tmpr = map(dv, 300, 1600, -30, 100); /* NOTE: Map by DataSheet */
-  Serial.println(tmpr);
-  lorawan.sendData(tmpr);
-  delay(PROBE_INTERVAL);
-}
+```
+#define SENSOR_PIN    (WIOLTE_D38)
 ```
 
-## 5. 確認
+### 3-5. スケッチの69行目の `harvest.soracom.io` と `8514` の2か所を `funnel.soracom.io` と `23080` へ変更します
 
-AWS IoT Core 上でのデータ着信は、運営側で行いますので、送信し始めたら運営に声をおかけください
+変更前
 
-正しく送信されていれば、運営側で表示している AWS IoT Core のデータモニターツールに表示されます
+```
+  connectId = Wio.SocketOpen("harvest.soracom.io", 8514, WIOLTE_UDP);
+```
+
+変更後
+
+```
+  connectId = Wio.SocketOpen("funnel.soracom.io", 23080, WIOLTE_UDP);
+```
+
+### 3-6. Wio LTE と PC を接続して DFUモード にする
+
+### 3-7. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 3-8. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Funnel へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+
+※標準では送信間隔が60秒です。早めたい場合は ステップ2 のやってみようを参考に `INTERVAL` を `5000` などに変えてください
+
+## 4. 確認
+
+AWS IoT 上でのデータ着信は、運営側で行います  
+Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は SORACOM Web コンソールで確認することができます
+
+正しく送信されていれば、運営側で表示している AWS IoT のデータモニターツールに表示されます
 
 ![awsiot-monitor](https://docs.google.com/drawings/d/e/2PACX-1vQLUnbGaPEdoizpw123ZhE2YB0P8PDFU2B-hrZ-R-OExdtZ971ijcz1gBXazAElVcXI2-mhpWVmQT--/pub?w=620&h=462)
 
-## 6. Arduino を停止する
+## 4. Wio LTE の動作を止める
 
-動作が確認出来たら Arduino を停止します
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
-<h1 id="fin">おわりに</h1>
+## うまく動かなかったら（トラブルシュート）
+
+利用可能なツールは「シリアルモニター」「SORACOM Webコンソール上のSIMのログ」です  
+※運営側は CloudWatch や AWS IoT ダッシュボードも利用できます
+
+**(シリアルモニターを見ると) 1回しかデータを送っていない**
+
+* 原因: SORACOM Funnel へのホスト名やポート番号が違う
+    * 対策: スケッチ69行目の SORACOM Funnel へのホスト名やポート番号を確認し、再度マイコンへ書き込んでください
+
+**データは送られているが AWS IoT 上で確認できない**
+
+* 原因: SORACOM Funnel が ON なグループに SIM が所属していない
+    * 対策: SIM を SIM グループへ所属させるようにしてください
+
+# 【作業】ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
+
+本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信の仕組みを学びます
+
+![ステップ5 全体構成](https://docs.google.com/drawings/d/e/2PACX-1vTxdhoBwbZGPH5WKQp6_BPQTzDPCzLWDS7nR46xgsqHLRzH6o44YwmJeOXHnRAd0gAOcgN3bX-AFDE1/pub?w=920&h=244)
+
+## 最初に. Wio LTE の電源を OFF にする
+
+Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
+
+※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
+
+## 1. SORACOM Beam 設定
+
+### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
+
+[追加] で、SIMグループを作成します (グループ名 `beam` もしくは任意でかまいません)
+
+### 1-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Beam の設定を開きます
+
+### 1-3. SORACOM Beam の「＋」をクリックし、一覧の中から **MQTT エントリポイント** をクリック
+
+![beam-menu](https://docs.google.com/drawings/d/e/2PACX-1vTomsQdSLg-QaoYG591c1-NJYobwgXI6YqppP8h16NnxBLi8sd-QXFJvrrKrKCz6JW4d0oVp-UXCIdT/pub?w=435&h=407)
+
+### 3-4. SORACOM Beam の設定では、下記の通り入力し、保存してください
+
+* 設定名: `to-amazon-mq`
+* 種別: *Other MQTT Broker*
+* プロトコル: *MQTTS*
+* ホスト名: **ハンズオン運営から入手 (amazonmq-host)**
+* ポート番号: **ハンズオン運営から入手 (amazonmq-port)**
+* ユーザ名: **ハンズオン運営から入手 (amazonmq-username)**
+* パスワード: **ハンズオン運営から入手 (amazonmq-password)**
+* IMSI 付与: *ON*
+
+![beam-setting](https://docs.google.com/drawings/d/e/2PACX-1vRSDWtOWelYGw9paqusSx3AEfC4nQPGzJ_xjZD8pb7bT3e1aaWtDYNt5iDi8rRGzVmxfq8FjjH5QXnu/pub?w=436&h=908)   
+
+### 3-5. 左上[Menu] > [SIM 管理]
+
+* Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
+* 先ほど作成した SIMグループ に所属させる
+
+## 4. PubSubClient ライブラリのインストール
+
+MQTT 通信を行うにあたり PubSubClient というライブラリを利用します
+
+### 4-1. Arduino IDE を起動する
+
+### 4-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
+
+一覧の中から **PubSubClient** を選択しインストールをクリックします  
+
+※ `mqtt pubsub` で検索すると見つけやすいです
+
+## 5. スケッチを作成する
+
+### 5-1. Arduino IDE を起動する
+
+### 5-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+
+なっていなければ一覧から "Wio Tracker LTE" を選んでください
+
+### 5-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
+
+### 5-4. スケッチを下記の通りに変更します (変更例は後述)
+
+* 10行目: `hostname` を `beam.soracom.io` に変更
+* 13行目: `WioLTE` を **ハンズオン運営から入手した値 (mqtt-iid)** に変更
+* 14行目: `outTopic` を **ハンズオン運営から入手した値 (mqtt-pub-topic)** に変更
+* 15行目: `inTopic` を **ハンズオン運営から入手した値 (mqtt-sub-topic)** に変更
+* 17行目: `60000` を `5000` に変更
+
+**スケッチの変更例**
+
+変更前 (10行目 ～ 17行目までを一括で表示)
+
+```
+#define MQTT_SERVER_HOST  "hostname"
+#define MQTT_SERVER_PORT  (1883)
+
+#define ID                "WioLTE"
+#define OUT_TOPIC         "outTopic"
+#define IN_TOPIC          "inTopic"
+
+#define INTERVAL          (60000)
+```
+
+変更後 ( `ID` や `OUT_TOPIC` や `IN_TOPIC` の値はハンズオン運営から入手してください)
+
+```
+#define MQTT_SERVER_HOST  "beam.soracom.io"
+#define MQTT_SERVER_PORT  (1883)
+
+#define ID                "h1203-mqtt-01"
+#define OUT_TOPIC         "h1203/04/cloud"
+#define IN_TOPIC          "h1203/04/device"
+
+#define INTERVAL          (5000)
+```
+
+### 5-5. Wio LTE を PC を接続して DFUモード にする
+
+### 5-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+
+### 5-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+
+通常モードで起動次第 SORACOM Beam へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
+
+## 6. 確認
+
+### 6-1. [Websockets Client](http://www.hivemq.com/demos/websocket-client/) を新しいタブ等で開きます
+
+WebSockets Client では、下記の値を入力して [Connect] をクリックしてください
+
+* Host: **ハンズオン運営から入手した値 (ws-host)**
+* Port: **ハンズオン運営から入手した値 (ws-port)**
+* Username: **ハンズオン運営から入手した値 (ws-username)**
+* Password: **ハンズオン運営から入手した値 (ws-password**
+* SSL: *チェックを付ける*
+
+![ws-setting](https://docs.google.com/drawings/d/e/2PACX-1vRw3hXv1K-hIs1wiKAFsOcdC_B8dyOu0ZQ1tR-FocEf4h6Q4Y20KPva6L4mT2_NGP9nuij6iAulZbxs/pub?w=792&h=388)
+
+### 6-2. Subscribe と Publish の設定
+
+* Subscribe
+    * Websockets Client の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
+    例: `h1203/04/cloud/#`
+    * **Messages** に Wio LTE からのデータを受信していることが確認できます
+* Publish
+    * Websockets Client の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
+    例: `h1203/04/device`
+    * **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます (同時に Websockets Client の Subscribe メッセージの方にも表示されます)
+
+![mqtt-pub-sub](https://docs.google.com/drawings/d/e/2PACX-1vRxkDNums9W_ZrVgBfi6M0apq9TA0cx4rT8gjmgqkOxRsMxPl0ktDZwQX-oOTC8UJG-cKt2FVw1Wy_R/pub?w=960&h=720)
+
+## 4. Wio LTE の動作を止める
+
+止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
+
+## うまく動かなかったら（トラブルシュート）
+
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
+
+```
+ #include <PubSubClient.h>  // https://github.com/knolleary/pubsubclient
+                                                                        ^
+compilation terminated.
+
+exit status 1
+ボードWio Tracker LTEに対するコンパイル時にエラーが発生しました。
+```
+
+* 原因: *PubSubClient* ライブラリが不足しています
+* 対策: ステップ5 の本文を読み *PubSubClient* をインストールした後、再度書き込みを行ってください
+
+**(シリアルモニタ―で) `### Connecting to "soracom.io".` で止まってしまう**
+
+* 原因: 電波状況などによりモバイル通信に失敗している
+* 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
+
+**最初の数回だけ Websockets Client 側で受信ができて、その後の受信が確認できない / Websockets Client 側からの Publish が Wio LTE に届かない**
+
+* 対策: 下記手順を実施してみてください
+    1. (Wio LTE の電源が入ったままで) SORACOM Webコンソール上で、当該の SIM のセッションを切断
+    2. Wio LTE を再起動 (RST ボタンなど)
+
+# おわりに
 
 おつかれさまでした  
-LoRaWAN ハンズオンは以上で終了です。最後に注意点の確認をお願いいたします
+Wio LTE ハンズオンは以上で終了です。最後に注意点の確認をお願いいたします
 
 ## 《知識》今後の費用について
 
-SORACOM Air for LoRaWAN の費用は[ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) ならびに[ご利用料金 - LoRaゲートウェイ](https://soracom.jp/services/air/lora/gw_price/) をご覧ください
+SORACOM Air SIM は**実際の通信の有無に限らず**日当たりの基本料金が発生いたします    
+詳細は [ご利用料金 - 日本向け Air SIM](https://soracom.jp/services/air/price/) をご覧ください
 
 ### SORACOM Harvest
 
-本ハンズオンで使用した SORACOM Harvest は、**実際の通信の有無に限らず** SORACOM Harvest が利用可能状態の LoRa デバイスの数に応じて日当たりのオプション料金が発生します  
-ハンズオンが終了したら**必ず設定を確認し、不要な課金が発生しないよう**にしてください  
-費用については [ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) をご覧ください
+本ハンズオンで使用した SORACOM Harvest は、**実際の通信の有無に限らず** SORACOM Harvest が利用可能状態の SIM の枚数に応じて日当たりのオプション料金が発生します  
+詳細は [SORACOM Harvest のご利用料金](https://soracom.jp/services/harvest/price/) をご覧ください
 
-以下、片付け方法です
+### SORACOM Beam および SORACOM Funnel
 
-#### 1. LoRa グループに SORACOM Harvest の設定を行う
-
-**Menu > LoRa グループ** をクリックすると、LoRa グループ一覧が表示されます  
-LoRa グループ一覧の中から `lora_demo0` をクリックします
-
-![LoRaグループ](_imgs_lora/soracom-console-loragroup-setup.png)
-
-**SORACOM Harvest 設定** を下記の通りにした後 **保存** をクリックしてください  
-※ONの時に出た様なダイアログは出ません
-
-* **OFF**
-
-![LoRaグループ Harvest](_imgs_lora/soracom-console-loragroup-harvest-on.png)
-
-#### オプション; LoRa グループを削除する
-
-LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM Harvest の費用は発生しませんが、今後の不要な課金を避けるためにも削除をお勧めします
-
-手順は以下の通り
-
-1. 削除対象の LoRa グループに所属しているLoRaデバイスをすべて解除する
-2. 削除対象の LoRa グループを表示し **高度な設定** から削除を実行する
-
-### SORACOM Funnel
-
-本ハンズオンで使用した SORACOM Funnel は、発生したリクエストに応じた課金がされるサービスです  
-詳細は [ご利用料金 - LoRaデバイス](https://soracom.jp/services/air/lora/device_price/) をご覧ください
+本ハンズオンで使用した SORACOM Beam および SORACOM Funnel は、発生したリクエストに応じた課金がされるサービスです  
+詳細は [SORACOM Beam のご利用料金](https://soracom.jp/services/beam/price/) ならびに [SORACOM Funnel のご利用料金](https://soracom.jp/services/funnel/price/) をご覧ください
 
 ### クーポンの登録方法
 
@@ -612,75 +812,115 @@ LoRa グループの SORACOM Harvest 設定が OFF になっていれば SORACOM
 
 ※その他[クーポンに関する注意事項](https://soracom.zendesk.com/hc/ja/articles/115002423011-%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E9%81%A9%E7%94%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%A6%E3%82%82%E6%96%99%E9%87%91%E3%81%8C%E8%AB%8B%E6%B1%82%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AF%E3%81%AA%E3%81%9C%E3%81%A7%E3%81%99%E3%81%8B-)もご参照ください
 
-## 【作業】LoRa デバイスを片付ける
+### 長期利用割引
 
-### LoRa デバイスの初期化
+Air SIM のご契約期間をお約束いただくことで、基本料金が割引になる仕組みをご検討ください
 
-LoRa デバイスを初期化しておくことで、次回起動時に不用意な通信などを防ぐことができます
+* [長期利用割引 - 日本向け Air SIM](https://soracom.jp/services/air/cellular/discount_price/)
+* [長期利用割引に関する手続きやFAQ](https://blog.soracom.jp/blog/2017/05/23/long-term-discount/)
+
+## 【作業】Wio LTE を片付ける
+
+### Wio LTE の初期化
+
+Wio LTE を初期化しておくことで、次回起動時に不用意な通信などを防ぐことができます
 
 作業としては「空っぽのスケッチ」を書き込むことで、初期化できます
 
 1. Arduino IDE を起動する
+2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
 3. Arduino IDE の [ファイル] > [新規ファイル]
-4. Arduino を PC を接続する
+4. Wio LTE を PC を接続して DFUモード にする
 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
-6. 書き込みが完了すれば、初期化完了です
+6. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
-<h1 id="install-arduino-ide">Appendix: Arduino IDE のインストールと起動方法</h1>
+### SIM の取り出し
 
-## ダウンロードとインストール
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSHV26TeW7Z3rEbr-OOVQ-6GyI8GijLNChn5ayEspNVPZqmbZTj3pkDdBCZhLEetrMqLdDuXm-GpQk9/pub?w=683&amp;h=322">
 
-[Download the Arduino IDE](https://www.arduino.cc/en/main/software)から、OSにあったファイルをダウンロードし、インストールしてください
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRn4PgJFdW-IV-Fr4JTq7dj6wz4KBSyG3pM6W4Wxdbtt-FunzEy4aSK1_QpssqfoATEWfP_9IJL8vtV/pub?w=508&amp;h=370">
 
-- "Support the Arduino Software" のページで **JUST DOWNLOAD** を選べばダウンロードできます (もう一方のボタンは寄付のページに飛ばされますのでご注意)
-- Windowsの場合: *Windows Installer* をダウンロードしてください。また、インストールは管理者権限で行ってください
-- macOSの場合: インストール時に *Java SE* も同時にインストールを要求される場合があります。 Java SE もインストールしてください
+**抜く際フックを引っ張りすぎると金具が取れてしまうため、図示されている程度まで引っ張り出したらSIMを取り出し、金具を元に戻してください**
 
-## 起動方法
+### 箱へ戻す
 
-インストールが終われば ![Arduino IDEのアイコン](_imgs_lora/arduino_ide_icon.png) がデスクトップやスタートメニューに現れるので、これで起動可能です
+手渡された時同様に箱へ格納してください
 
-<h1 id="lora-device">Appendix: LoRa Arduino 開発シールド (AL-050) の購入後の登録</h1>
+* アンテナは取り外して Wio LTE 本体が格納されていた白いトレーのミゾに入れてください
+* microUSB ケーブルは白いトレーを取り外した中に入れてください
 
-LoRa 開発シールドの DevEUI (LoRaWAN におけるデバイス ID) はソラコムで管理※しており、ご利用者が直接管理する必要がありません  
-その代わりに、ご購入いただき LoRa 開発シールドがお手元に届きましたら **受け入れ** をソラコムコンソールから行っていただく必要があります  
-_※2018年3月現在_
+### 本コンテンツについて
 
-**Menu > 発注** をクリックしてください。受け入れ可能な LoRa 開発シールドには _受け取り確認_ が表示されているので、**受け取り確認**をクリックしてください
+TBD
 
-![注文一覧](_imgs_lora/soracom-console-orderlist.png)
+# Appendix(付録): ハンズオンで使用した環境の構築方法
 
-これで **Menu > LoRa デバイス管理** に受け取り確認ができたデバイスが一覧に表示され、利用準備が整います
+## AWS IoT + IAM & Cognito
 
-詳細は[LoRaWAN ゲートウェイ/デバイス ハードウェアセットアップガイド](https://dev.soracom.io/jp/start/lora_hw/)をご覧ください
+* IAM
+    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess`)
+    * *awsiot-dataaccess* の Access Key ID 発行
+    * *awsiot-dataaccess* へ *AWSIoTDataAccess* ポリシー割り当て
+* Cognito (AWS IoT Monitor を利用する場合のみ)
+    * AWS IoT と同じリージョンに対し ID プール作成
+        * 作成時に *認証されていない ID に対してアクセスを有効にする* を ON にする
+    * IAM に移動、先ほど作成した ID プールに割り当てられている *認証されていないロール* に対して *AWSIoTDataAccess* ポリシーを割り当て
+* AWS IoT
+    * [設定] でカスタムエンドポイントを入手
+    * 特に設定不要だが、CloudWatch Log は ON にしておいた方がトラブルシュートに役立ちます
 
-<h1 id="binary-parser">Appendix: バイナリパーサーについて</h1>
+## Amazon MQ
 
-バイナリパーサーとは、ビット列で構成されたバイナリデータをルールに沿って JSON 化する、SORACOM 独自の機能です
+https://qiita.com/ma2shita/items/bfdd99a5b99c6baaba82
 
-バイナリ化することで 1回あたり約10バイト程度しか送信できない LoRaWAN や Sigfox の通信でも、多くの情報を詰め込むことができるようになりますが、バイナリデータはクラウド側では扱いに不便であることは否めません  
-本機能は、そのような LPWA デバイスとクラウドの橋渡しをする機能です
+# 運営の方へ
 
-今回バイナリパーサー設定として、`tmpr_c:2:uint:16` を指定していますが、これは以下のような意味となります。
+これらを準備
 
-- 2 バイトめから、16 bit 分を取り、uint(±のない正の整数) として解釈し、それを "tmpr_c" というパラメータとする  
-  ※先頭1バイトは AL-050 の仕様により `0h00` が入るため2バイト目から取得しています
+* aws-accesskey-id
+* aws-secret-accesskey-id
+* endpoint-url
+* amazonmq-host
+* amazonmq-port
+* amazonmq-username
+* amazonmq-password
+* mqtt-iid
+* mqtt-pub-topic
+* mqtt-sub-topic
+* ws-host
+* ws-port
+* ws-username
+* ws-password
+* ws-sub-topic
+* ws-pub-topic
 
-例えば複数のデータを混載して送りたい場合は
+## ステップ4
 
-```
-unsigned long payload = ( (unsigned long)temperature << 16 ) + (unsigned long)humidity;
-```
+[AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) を使ったり、AWS IoT 管理画面のテストツールを使ってください
 
-としたうえで、バイナリパーサー設定を `tmpr:0:uint:16 hmd::uint:16` と、複数のデータを一度に送ることができます。
+### トラブルシュート
 
-またクラウド側では
+* IAM 確認
+    * IAM アカウントに紐づいている Access Key ID
+    * IAM アカウントへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
+* AWS IoT 確認
+    * カスタムエンドポイント (リージョン違い等)
+    * トピック名
+* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) 使用時の確認
+    * Cognito と AWS IoT のリージョン
+    * ID プールの ID
+    * 認証されていないロールへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
+    * トピック名
 
-```json
-{
-  "tmpr": 25,
-  "hum": 33
-}
-```
+## ステップ5
 
-といった JSON で受け取ることができます
+### トラブルシュート
+
+* Amazon MQ 確認
+    * エンドポイントアドレス
+    * ブローカに割り当てられた セキュリティグループの allow ポート番号
+    * ブローカ上のユーザ名/パスワード
+        * 変更時におけるブローカーの再起動
+
+EoT
