@@ -141,7 +141,7 @@ Wio LTE の開発（ソースコード記述、コンパイル、バイナリフ
 
 ### 4-1. ダウンロード
 
-![Arduino IDE ダウンロードの画面](https://dev.soracom.io/img/gs_wio-lte/step1-arduino-ide.png)
+![download-arduino](https://docs.google.com/drawings/d/e/2PACX-1vTOGgidIrsQ6NwO4fGlVHHaO_7kHsxBDDq-GzoFM-yZlvDHfjrSXvakwLhTZsYwyE6BTDcVDc4oJ01m/pub?w=841&h=544)
 
 ![arduino-ide-download-justdownload](https://docs.google.com/drawings/d/e/2PACX-1vSxk2FHGBqwe5MmiLxMCaJsXfruEOcZH8I_evvvE6jOiuXOKvs2o9Sj7WvG5i7n_-dK8nhZcpd6stgp/pub?w=745&h=472)
 
