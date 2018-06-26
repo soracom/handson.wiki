@@ -730,30 +730,85 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 
 ## 6. 確認
 
-### 6-1. [Websockets Client](http://www.hivemq.com/demos/websocket-client/) を新しいタブ等で開きます
+### 6-1. [MQTT over WebSocket monitor](https://s3-ap-northeast-1.amazonaws.com/ma2shita/mqtt-monitor/wss.html) を新しいタブ等で開きます
 
-WebSockets Client では、下記の値を入力して [Connect] をクリックしてください
+monitor では、下記の値を入力して [CONNECT] をクリックしてください
 
-* Host: **ハンズオン運営から入手した値 (ws-host)**
-* Port: **ハンズオン運営から入手した値 (ws-port)**
-* Username: **ハンズオン運営から入手した値 (ws-username)**
-* Password: **ハンズオン運営から入手した値 (ws-password**
-* SSL: *チェックを付ける*
+* WebSocket server address: **ハンズオン運営から入手した値 (ws-address)**
+* ClientId for MQTT: _デフォルトから変更する必要はありません_
 
-![ws-setting](https://docs.google.com/drawings/d/e/2PACX-1vRw3hXv1K-hIs1wiKAFsOcdC_B8dyOu0ZQ1tR-FocEf4h6Q4Y20KPva6L4mT2_NGP9nuij6iAulZbxs/pub?w=792&h=388)
+![wss-setting](https://docs.google.com/drawings/d/e/2PACX-1vSFxfEQ_5O7kShpoynfj8MTBTNrqoWVGpBRCVJpLDPTrGkmTeR3KPR0EAp-TZumZ6pSrsBrkoZi5FhC/pub?w=659&h=433)
 
 ### 6-2. Subscribe と Publish の設定
 
-* Subscribe
-    * Websockets Client の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
-    例: `h1203/04/cloud/#`
-    * **Messages** に Wio LTE からのデータを受信していることが確認できます
-* Publish
-    * Websockets Client の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
-    例: `h1203/04/device`
-    * **Message** を入力し [Publish] をクリックすると Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます (同時に Websockets Client の Subscribe メッセージの方にも表示されます)
+#### Subscribe (Wio LTE → クラウド)
 
-![mqtt-pub-sub](https://docs.google.com/drawings/d/e/2PACX-1vRxkDNums9W_ZrVgBfi6M0apq9TA0cx4rT8gjmgqkOxRsMxPl0ktDZwQX-oOTC8UJG-cKt2FVw1Wy_R/pub?w=960&h=720)
+* monitor の **SUBSCRIBE** タブをクリック
+* monitor の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
+例: `bh0701/01/#`
+* monitor の [ADD SUBSCRIBE] をクリック
+
+**Monitoring** に Wio LTE からのデータを受信していることが確認できます
+
+![mqtt-sub](https://docs.google.com/drawings/d/e/2PACX-1vQsc6capNMYLbbUduifhMyZiyT2GTm1NE79BHqBqSIh3gYN7w38r0Hb2Wdym_LkDTF6Nnn-d5IwshUm/pub?w=891&h=714)
+
+#### Publish (クラウド → Wio LTE)
+
+* monitor の **PUBLISH** タブをクリック
+* monitor の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
+例: `h1203/04/device`
+* **Content** に任意の文字を入力する
+* [Publish] をクリックすると Wio LTE 側のシリアルモニターに Content で入力した文字が受信できていることが確認できます (同時に monitor の Subscribe の方にも表示されます)
+
+![mqtt-pub](https://docs.google.com/drawings/d/e/2PACX-1vT2KoOzkGfflDShd412jVb1fm7qPUDg6u9prKrx4p636rE3behb8geswVNQweenKaXxfX1nNSAyU2kU/pub?w=891&h=714)
+
+## やってみよう
+
+23 行目の `void callback()` の内容を「 `#xxxxxx` というデータを受信したら LED の発光色として使う」としてみましょう
+
+変更前;
+
+```c
+void callback(char* topic, byte* payload, unsigned int length) {
+  SerialUSB.print("Subscribe:");
+  for (int i = 0; i < length; i++) SerialUSB.print((char)payload[i]);
+  SerialUSB.println("");
+}
+```
+
+変更後;
+
+```c
+void callback(char* topic, byte* payload, unsigned int length) {
+  char c[length];
+  for (int i = 0; i < length; i++) c[i] =  (char) payload[i];
+  SerialUSB.print("Subscribe:");
+  SerialUSB.println(c);
+  unsigned long r = 0;
+  unsigned long g = 0;
+  unsigned long b = 0;
+  if ('#' == c[0] && length == 7) {
+    char rx[2] = {c[1], c[2]};
+    r = strtoul(rx, NULL, 16);
+    char gx[2] = {c[3], c[4]};
+    g = strtoul(gx, NULL, 16);
+    char bx[2] = {c[5], c[6]};
+    b = strtoul(bx, NULL, 16);
+  }
+  Wio.LedSetRGB(r, g, b);
+}
+```
+
+試験用カラーコード
+
+* 赤 : `#300000`
+* 緑 : `#002000`
+* 青 : `#000018`
+* SORACOM カラー : `#001410`
+* オレンジ : `#481400`
+* 消灯 : `#000000`
+
+その他の色も試してみてください
 
 ## 4. Wio LTE の動作を止める
 
@@ -888,10 +943,7 @@ https://qiita.com/ma2shita/items/bfdd99a5b99c6baaba82
 * mqtt-iid
 * mqtt-pub-topic
 * mqtt-sub-topic
-* ws-host
-* ws-port
-* ws-username
-* ws-password
+* ws-address
 * ws-sub-topic
 * ws-pub-topic
 
