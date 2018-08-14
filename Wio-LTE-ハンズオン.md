@@ -6,23 +6,22 @@
 
 ## 手順
 
-* [開発環境の準備](#%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%81%AE%E6%BA%96%E5%82%99)
-* [ハンズオン](#%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3)
-    * [Wio LTE ハードウェア解説](#%E7%9F%A5%E8%AD%98wio-lte-%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E8%A7%A3%E8%AA%AC)
-    * [Wio LTE と 添付されている microUSB ケーブルで PC と接続](#%E4%BD%9C%E6%A5%ADwio-lte-%E3%81%A8-%E6%B7%BB%E4%BB%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B-microusb-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7-pc-%E3%81%A8%E6%8E%A5%E7%B6%9A)
-    * [Wio LTE の "通常モード" と "DFUモード"](#%E7%9F%A5%E8%AD%98wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
-    * [ステップ 1: LED点灯](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-led%E7%82%B9%E7%81%AF)
-    * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E7%A8%BC%E5%83%8D%E6%99%82%E9%96%93%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
-    * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-harvest-%E3%81%A7%E5%8F%AF%E8%A6%96%E5%8C%96)
-    * [ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-soracom-funnel-%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6-aws-iot-%E3%81%B8%E8%BB%A2%E9%80%81)
-    * [ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信](#%E4%BD%9C%E6%A5%AD%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-5-soracom-beam-%E3%81%A8-amazon-mq-%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F-mqtt-pubsub-%E5%8F%8C%E6%96%B9%E5%90%91%E9%80%9A%E4%BF%A1)
-    * [おわりに](#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB)
+* [開発環境の準備](#setup)
+* [ハンズオン](#main)
+    * [Wio LTE ハードウェア解説](#wiolte)
+    * [Wio LTE Wio LTE の電源 ON/OFF 方法](#onoff)
+    * [Wio LTE の "通常モード" と "DFUモード"](#dfu)
+    * [ステップ 1: LED点灯](#step1)
+    * [ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化](#step2)
+    * [ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化](#step3)
+    * [ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送](#step4)
+    * [ステップ 5: SORACOM Beam を用いた MQTT Pub/Sub 双方向通信](#step5)
+    * [おわりに](#end)
 
 ### Appendix(付録)
 
-* [ハンズオンで使用した環境の構築方法](#appendix%E4%BB%98%E9%8C%B2-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
-    * [AWS IoT + IAM & Cognito](#aws-iot--iam--cognito)
-    * [Amazon MQ](#amazon-mq)
+* [ハンズオンで使用した環境の構築方法](#appendix)
+    * [AWS IoT Core](#aws-iot-core)
 
 ## 準備するもの
 
@@ -50,7 +49,7 @@
     *  [SORACOM Air 料金](https://soracom.jp/services/air/cellular/price/)、[SORACOM Harvest 料金](https://soracom.jp/services/harvest/price/)、[SORACOM Beam 料金](https://soracom.jp/services/beam/price/)、[SORACOM Funnel 料金](https://soracom.jp/services/funnel/price/)
 * 本ドキュメントで発生した不具合等につきましては弊社は一切責任を負いません
 
-# 開発環境の準備
+<h1 id="setup">開発環境の準備</h1>
 
 Wio LTE を使うためには、開発環境の準備を行います  
 OS 毎に準備がありますので、下記を参照の上開発環境を準備してください
@@ -58,9 +57,9 @@ OS 毎に準備がありますので、下記を参照の上開発環境を準�
 * [Windows 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8)
 * [macOS 編](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8)
 
-# ハンズオン
+<h1 id="main">ハンズオン</h1>
 
-## 《知識》Wio LTE ハードウェア解説
+<h2 id="wiolte">《知識》Wio LTE ハードウェア解説</h2>
 
 Wio LTE は Seeed Studio が開発・販売しているマイコンモジュールです  
 Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載されており、 Arduino IDE で素早くプロトタイピングができます
@@ -79,7 +78,7 @@ Grove コネクタと STM32F4 マイコン、LTE Cat.1 モジュールが搭載�
 
 ![Grove IoT スターターキット for SORACOM](https://docs.google.com/drawings/d/e/2PACX-1vT7i6svO5xJj56o0x1aUaW3qhkb4aCWynxSzbwVG3boCqe-TQooCC-qAm0Nfa3QBIb9YIum1G7Zkw-Z/pub?w=640&h=347)
 
-## 《知識》Wio LTE の電源ON/OFFの方法
+<h2 id="onoff">《知識》Wio LTE の電源 ON/OFF の方法</h2>
 
 Wio LTE には電源スイッチがありませんので、下記作業で ON / OFF してください
 
@@ -95,7 +94,7 @@ microUSB ケーブルを抜きます。いきなり抜いて OK です
 
 ※シャットダウン処理は存在しません
 
-## 《知識》Wio LTE の "通常モード" と "DFUモード"
+<h2 id="dfu">《知識》Wio LTE の "通常モード" と "DFUモード"</h2>
 
 Wio LTE は２つのモードを持っています
 **この操作は Wio LTE の開発で何度も行うことになりますので、必ず覚えてください**
@@ -117,7 +116,7 @@ Wio LTE の動作モードの確認の仕方は、環境構築の準備でご確
 * [Windows で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 * [macOS で Wio LTE の動作モードを変更する・確認する](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#wio-lte-%E3%81%AE-%E9%80%9A%E5%B8%B8%E3%83%A2%E3%83%BC%E3%83%89-%E3%81%A8-dfu%E3%83%A2%E3%83%BC%E3%83%89)
 
-# 【作業】ステップ 1: LED点灯
+<h1 id="step1">【作業】ステップ 1: LED点灯</h1>
 
 Wio LTE ライブラリに付属しているスケッチ例から、内蔵のLEDを点灯してみましょう
 
@@ -248,7 +247,7 @@ DFU end
 * 原因: macOS で libusb がインストールされていない
 * 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
 
-# 【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化
+<h1 id="step2">【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化</h1>
 
 Wio LTE の稼働時間を SORACOM Harvest で可視化してみましょう
 
@@ -401,7 +400,7 @@ SIM の取り出し方も一緒に紹介いたします
 
 ※注意: Windows の Arduino IDE のシリアルモニタは、 Wio LTE 開発においては動作が不安定になることがあるため、Windows の方は TeraTerm を使用してください
 
-# 【作業】ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化
+<h1 id="step3">【作業】ステップ 3: 温湿度センサーのデータを SORACOM Harvest で可視化</h1>
 
 デジタル温湿度センサーのデータを SORACOM Harvest で可視化してみましょう
 
@@ -491,7 +490,7 @@ SORACOM Harvest 上で温度(temp)・湿度(humi)が表示されるようにな�
 
 ![harvest-alt-plot](https://docs.google.com/drawings/d/e/2PACX-1vR_nFPgaTosGb5Ywy0KsNp6d7yP1MHkMcM6uUqT8fuw4WMdsSTn3fct1izl6MjEmeWLDq6yi3_5lnwW/pub?w=731&h=306)
 
-# 【作業】ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送
+<h1 id="step4">【作業】ステップ 4: 温湿度センサーのデータを SORACOM Funnel 利用して AWS IoT へ転送</h1>
 
 本格的なデータ収集 IoT システムの構築として、クラウド側のデータ処理に AWS IoT を活用する構成を学びます
 
@@ -538,7 +537,7 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
 * 転送先サービス: *AWS IoT*
 * 転送先URL: **ハンズオン運営から入手 (endpoint-url)**
-* 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)*
+* 認証情報: *awsiot-dataaccess (AWS IoT DataAccess)* (先ほど作成した認証情報を選ぶ)
 * 送信データ形式: *JSON*
 
 ![soracom-funnel](https://docs.google.com/drawings/d/e/2PACX-1vQ1u87_1m7Mlk-t9G33ho7s8f_4-F8pIGjksjJxBFRhgYYVwJiBWAOVRr0_XWv5ehjU_4hqDvH7kXI_/pub?w=926&h=435)
@@ -620,11 +619,14 @@ Wio LTE に挿した SIM の IMSI を運営に伝えてください。 IMSI は 
 * 原因: SORACOM Funnel が ON なグループに SIM が所属していない
     * 対策: SIM を SIM グループへ所属させるようにしてください
 
-# 【作業】ステップ 5: SORACOM Beam と Amazon MQ を用いた MQTT Pub/Sub 双方向通信
+<h1 id="step5">【作業】ステップ 5: SORACOM Beam を用いた MQTT Pub/Sub 双方向通信</h1>
 
-本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信の仕組みを学びます
+本格的な IoT システムの構築として、データ収集だけでなく、クラウド側からのデータをデバイス側で受信し処理する仕組みを学びます。
 
-![ステップ5 全体構成](https://docs.google.com/drawings/d/e/2PACX-1vTxdhoBwbZGPH5WKQp6_BPQTzDPCzLWDS7nR46xgsqHLRzH6o44YwmJeOXHnRAd0gAOcgN3bX-AFDE1/pub?w=920&h=244)
+今回はオープンソースの MQTT ブローカー(サーバ) である [Eclipse Mosquitto](https://mosquitto.org/) を利用します。  
+※ **注意:** MQTT 試験用の公開サーバを利用します。誰でも読み書きが可能であるため、実システムでの利用はおやめください
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSsShyoehwdAURPbQN6THxUFDdSMBXsAgS2egkZYV2SgI_GdHj8WaxmYMeHyXiWx2l609nfuY-GnUMJ/pub?w=922&amp;h=328" alt="ステップ5 全体構成 / step5 MQTT PubSub with Mosquitto / overview">
 
 ## 最初に. Wio LTE の電源を OFF にする
 
@@ -632,59 +634,157 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
 ※いきなり抜いてOKです。また、すでに OFF になっている場合は次に進んでください
 
-## 1. SORACOM Beam 設定
+## 1. SORACOM へ認証情報を保管する
 
-### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
+### 1-1. [SORACOM Webコンソール](https://console.soracom.io/) で 左上[Menu] > [セキュリティ]
+
+![soracom-menu](https://docs.google.com/drawings/d/e/2PACX-1vRhgmsjqpncv2HQ0jAZwiYf0knTfvmCMl6x_flrdeGQV4N60trp8M981gCAfitVSmXU4tqAYm6MmyRb/pub?w=331&h=410)
+![soracom-menu-security](https://docs.google.com/drawings/d/e/2PACX-1vRjYW4eP-Cv1GTPmgGD01OEGiszvYmy1gmbsAQx50O6knq0UEPBozSQ8W3ezngFS6Z7B-8ArZkIXSWW/pub?w=344&h=334)
+
+### 1-2. [認証情報ストア] > [認証情報を登録] で 認証情報入力画面を開きます
+
+![soracom-cred-store](https://docs.google.com/drawings/d/e/2PACX-1vRoPNOwuGigBjl6MNfqQpXZL1MFmgPeUuwFLNF3TTRDZMQJf1G-HdwukH5otE7tdHy0YM9MWXmLac6z/pub?w=624&h=309)
+
+### 1-3. 認証情報を登録する画面では下記の通り入力し、保存してください
+
+* 認証情報ID: `mosquitto-cred`
+* 概要: `test.mosquitto.org 接続用証明書`
+* 種別: *X.509 証明書* (これを選択すると、下記を入力するテキストボックスが増えます)
+
+**秘密鍵**;
+
+```
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAvCqmO1+ADKcxRs+AldaUDxX9GPdUPoIDz61s8y9jqKImY4Qv
+EY4e927HAPiQb2rLZlSIHTEpEHXduOCBdqayafHmQW9VCRm9wQbffw6oP3cZhsfr
+nKGiE81Ejnru7dEdrxgm9DfwHJRj9l1lw5ENF5ojn0Gmgqx4fW1W6OMbVJmvceTH
+fabkybKAPd1SMglY12PEn+l7rTq7U2YzhEcI2p8C5w7YjtOU/1sd/BbQsnzwlQ0w
+MJP1ci2Ou/Q8Z+BLiObNHqgVh6EAgbn/S4M7l+4wCfcAvd+zrBZ2EKOL8W6MVjKi
+UPeEphLg4G7n1baj707NuggQ40zg3sOl8/xkbwIDAQABAoIBAQCKQGvSw+A5a75w
+4JUBgp9WVjmX1mE3bB+Qv0OFihQXGsxJ4h0TMPDfq6zbscWtlzHLBeDcUfpx9afq
+5kk4/FGqNemPulUoUplw8bPUjthfiQpgVRNwCfIjynXMmdZjNXox4/T7Cv6IgR7R
+LN5QSorsBHyXzoyhBkehIGzyv6qdBOudz+6E371zL+Mccjo6bXn27PgybYnq1OG/
+kCyi7ksOGGt468ZCOcSMK7hlCsmBCa3LiXF435fU4jnC8x5u67iCrPIatM82rCrH
+SdxvkuCH6aBDmjC8OQ95cndxTfN7X1CjBRKhh02gnNclZiPNWYAKwbDpuF5VvAW8
+Rvxwta1BAoGBAODh3Kus7QtcpxSR4QUZrnwfMsWh9uHxg/Fr3G3mDKHEdhN8hjCI
+wy3MkTwp3Zu+g/sdJtwct4PzMxwfMY823FHJUOyWsO79lMTsc/JG8zFeJqFXtp8p
+9EIlXzA83nwgbvWhPR+kdNzs3pB4nm7qOQA+3z9Ez70/566PizG6061tAoGBANY0
+L67Spi/rokpjhnO7Ya+9Ys5A57BxgIk7cYyGDezIpe2qSxMLdyq6l3/+WtCZiFci
+96ej/w+FY8Obtre6go3EqQiZHJGH/P+jHUkQuv8nDdG9zqCpQt6bgPRmpYUntMvR
+IJua5FAminwzmXjb2nVDoTbdzKKsOrss/+zYePvLAoGBANpPqbAnsf9jtPetHqua
+4N6yUtG1iDyT/6jxMw6lVAH+/Tmxm3umaQQfIacsZWx6qRmwlTb90dIQ2L8mMTB8
+66miLCNhruZz2mbJvU2oPxLf+dSLmEgvrGZCbYQgs0QBIHboTrRXLPQEJ5RM5FF8
+pFVus79yB9ILJdk6lMB0RGaJAoGAfu05fAxScX7dEdtbpmRYhDxiufj30TPQiIDy
+zeP5iF91Axmvlr9qg6VBdJSR153Cjm+n9GxXDSlrblNst/4KslrgFrozlYDRR+Gt
+zsfdJqhLpgck00q41xOqHChe2EIo/cUT32Cu/Vd5JBOnU1hjYK0McGiJg7Musg7+
+L6guOHUCgYAHrGzZgUaRZDSBXQECihtGI5imWWSqJZs7VtT11sDsBIB1fKb0Yuv6
+PF/O7Ojnri6eQ3/Ki3nBgBXXFIwFd6YwPvJ2ZrWQlD0O0vatRI/UJ1bWLGvjhL84
+LOOGVJ38amZag5hvFbfHEHhLoi6VsyW69ch6QIAfZeRfryeOKvgq1A==
+-----END RSA PRIVATE KEY-----
+```
+
+**証明書**;
+
+```
+-----BEGIN CERTIFICATE-----
+MIIC7zCCAligAwIBAgIBADANBgkqhkiG9w0BAQsFADCBkDELMAkGA1UEBhMCR0Ix
+FzAVBgNVBAgMDlVuaXRlZCBLaW5nZG9tMQ4wDAYDVQQHDAVEZXJieTESMBAGA1UE
+CgwJTW9zcXVpdHRvMQswCQYDVQQLDAJDQTEWMBQGA1UEAwwNbW9zcXVpdHRvLm9y
+ZzEfMB0GCSqGSIb3DQEJARYQcm9nZXJAYXRjaG9vLm9yZzAeFw0xODA4MTIxNTIx
+MTFaFw0xODExMTAxNTIxMTFaMEoxCzAJBgNVBAYTAkpQMQ4wDAYDVQQIDAVUb2t5
+bzEWMBQGA1UECgwNU09SQUNPTSwgSU5DLjETMBEGA1UEAwwKc29yYWNvbS5pbzCC
+ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALwqpjtfgAynMUbPgJXWlA8V
+/Rj3VD6CA8+tbPMvY6iiJmOELxGOHvduxwD4kG9qy2ZUiB0xKRB13bjggXamsmnx
+5kFvVQkZvcEG338OqD93GYbH65yhohPNRI567u3RHa8YJvQ38ByUY/ZdZcORDRea
+I59BpoKseH1tVujjG1SZr3Hkx32m5MmygD3dUjIJWNdjxJ/pe606u1NmM4RHCNqf
+AucO2I7TlP9bHfwW0LJ88JUNMDCT9XItjrv0PGfgS4jmzR6oFYehAIG5/0uDO5fu
+MAn3AL3fs6wWdhCji/FujFYyolD3hKYS4OBu59W2o+9OzboIEONM4N7DpfP8ZG8C
+AwEAAaMaMBgwCQYDVR0TBAIwADALBgNVHQ8EBAMCBeAwDQYJKoZIhvcNAQELBQAD
+gYEAKlnfzDxcC37KT7iXO2xTjUYfwUyn6PJF4qAWx46KjzZ5RbWiV74bXrgYMT01
+Gcm6Nmjp9b0+tZ8jhN4JnJQcflcB7Wtc3697gnqd6IbmbC9GPipNPHF9CGfPSO6V
+N6hRBMwzBIJhu+bdZ4f7rDYINWBxq3ThJhSKuF/PA+pmC08=
+-----END CERTIFICATE-----
+```
+
+**CA 証明局**;
+
+```
+-----BEGIN CERTIFICATE-----
+MIIC8DCCAlmgAwIBAgIJAOD63PlXjJi8MA0GCSqGSIb3DQEBBQUAMIGQMQswCQYD
+VQQGEwJHQjEXMBUGA1UECAwOVW5pdGVkIEtpbmdkb20xDjAMBgNVBAcMBURlcmJ5
+MRIwEAYDVQQKDAlNb3NxdWl0dG8xCzAJBgNVBAsMAkNBMRYwFAYDVQQDDA1tb3Nx
+dWl0dG8ub3JnMR8wHQYJKoZIhvcNAQkBFhByb2dlckBhdGNob28ub3JnMB4XDTEy
+MDYyOTIyMTE1OVoXDTIyMDYyNzIyMTE1OVowgZAxCzAJBgNVBAYTAkdCMRcwFQYD
+VQQIDA5Vbml0ZWQgS2luZ2RvbTEOMAwGA1UEBwwFRGVyYnkxEjAQBgNVBAoMCU1v
+c3F1aXR0bzELMAkGA1UECwwCQ0ExFjAUBgNVBAMMDW1vc3F1aXR0by5vcmcxHzAd
+BgkqhkiG9w0BCQEWEHJvZ2VyQGF0Y2hvby5vcmcwgZ8wDQYJKoZIhvcNAQEBBQAD
+gY0AMIGJAoGBAMYkLmX7SqOT/jJCZoQ1NWdCrr/pq47m3xxyXcI+FLEmwbE3R9vM
+rE6sRbP2S89pfrCt7iuITXPKycpUcIU0mtcT1OqxGBV2lb6RaOT2gC5pxyGaFJ+h
+A+GIbdYKO3JprPxSBoRponZJvDGEZuM3N7p3S/lRoi7G5wG5mvUmaE5RAgMBAAGj
+UDBOMB0GA1UdDgQWBBTad2QneVztIPQzRRGj6ZHKqJTv5jAfBgNVHSMEGDAWgBTa
+d2QneVztIPQzRRGj6ZHKqJTv5jAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBQUA
+A4GBAAqw1rK4NlRUCUBLhEFUQasjP7xfFqlVbE2cRy0Rs4o3KS0JwzQVBwG85xge
+REyPOFdGdhBY2P1FNRy0MDr6xr+D2ZOwxs63dG1nnAnWZg7qwoLgpZ4fESPD3PkA
+1ZgKJc2zbSQ9fCPxt2W3mdVav66c6fsb7els2W2Iz7gERJSX
+-----END CERTIFICATE-----
+```
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSWmqDGkfYmO_RRSHjYlVkQw3TS3YuKb-nMRlS-Lmzi12xqxRH0VFhjq_U62bfZy6XoMoaZSlRAP4vJ/pub?w=960&amp;h=720" alt="step5 MQTT PubSub with Mosquitto / mosquitto-cred">
+
+## 2. SORACOM Beam 設定
+
+### 2-1. [SORACOM Web コンソール](https://console.soracom.io/) で 左上[Menu] > [SIM グループ]
 
 [追加] で、SIMグループを作成します (グループ名 `beam` もしくは任意でかまいません)
 
-### 1-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Beam の設定を開きます
+### 2-2. 先ほど作成した SIMグループ をクリックし、 SORACOM Beam の設定を開きます
 
-### 1-3. SORACOM Beam の「＋」をクリックし、一覧の中から **MQTT エントリポイント** をクリック
+### 2-3. SORACOM Beam の「＋」をクリックし、一覧の中から **MQTT エントリポイント** をクリック
 
 ![beam-menu](https://docs.google.com/drawings/d/e/2PACX-1vTomsQdSLg-QaoYG591c1-NJYobwgXI6YqppP8h16NnxBLi8sd-QXFJvrrKrKCz6JW4d0oVp-UXCIdT/pub?w=435&h=407)
 
-### 3-4. SORACOM Beam の設定では、下記の通り入力し、保存してください
+### 2-4. SORACOM Beam の設定では、下記の通り入力し、保存してください
 
-* 設定名: `to-amazon-mq`
+* 設定名: `to-mosquitto`
 * 種別: *Other MQTT Broker*
 * プロトコル: *MQTTS*
-* ホスト名: **ハンズオン運営から入手 (amazonmq-host)**
-* ポート番号: **ハンズオン運営から入手 (amazonmq-port)**
-* ユーザ名: **ハンズオン運営から入手 (amazonmq-username)**
-* パスワード: **ハンズオン運営から入手 (amazonmq-password)**
+* ホスト名: `test.mosquitto.org`
+* ポート番号: `8884`
+* ユーザ名 と パスワード: (空のままで OK です)
+* 証明書: *ON*
+* 認証情報: *mosquitto-cred* (手順 1 で作成した証明書を選択)
 * IMSI 付与: *ON*
 
-![beam-setting](https://docs.google.com/drawings/d/e/2PACX-1vRSDWtOWelYGw9paqusSx3AEfC4nQPGzJ_xjZD8pb7bT3e1aaWtDYNt5iDi8rRGzVmxfq8FjjH5QXnu/pub?w=436&h=908)   
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTUJxU-cH-qwXlXBkkztIwLjUauUYbpD0W0t_mQ9pGEv8yFr6zjAyz_FUnVVAV8jQL76I2es5GjUs3l/pub?w=389&amp;h=769" alt="step5 MQTT PubSub with Mosquitto / beam-setting">
 
-### 3-5. 左上[Menu] > [SIM 管理]
+### 2-5. 左上[Menu] > [SIM 管理]
 
 * Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
 * 先ほど作成した SIMグループ に所属させる
 
-## 4. PubSubClient ライブラリのインストール
+## 3. PubSubClient ライブラリのインストール
 
 MQTT 通信を行うにあたり PubSubClient というライブラリを利用します
 
-### 4-1. Arduino IDE を起動する
+### 3-1. Arduino IDE を起動する
 
-### 4-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
+### 3-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
 
 一覧の中から **PubSubClient** を選択しインストールをクリックします  
 
 ※ `mqtt pubsub` で検索すると見つけやすいです
 
-## 5. スケッチを作成する
+## 4. スケッチを作成する
 
-### 5-1. Arduino IDE を起動する
+### 4-1. Arduino IDE を起動する
 
-### 5-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+### 4-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
 
 なっていなければ一覧から "Wio Tracker LTE" を選んでください
 
-### 5-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
+### 4-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
 
-### 5-4. スケッチを下記の通りに変更します (変更例は後述)
+### 4-4. スケッチを下記の通りに変更します (変更例は後述)
 
 * 10行目: `hostname` を `beam.soracom.io` に変更
 * 13行目: `WioLTE` を **ハンズオン運営から入手した値 (mqtt-iid)** に変更
@@ -713,58 +813,65 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 #define MQTT_SERVER_HOST  "beam.soracom.io"
 #define MQTT_SERVER_PORT  (1883)
 
-#define ID                "h1203-mqtt-01"
-#define OUT_TOPIC         "h1203/04/cloud"
-#define IN_TOPIC          "h1203/04/device"
+#define ID                "sr-h0813-02"
+#define OUT_TOPIC         "sroot/h0813/02/cloud"
+#define IN_TOPIC          "sroot/h0813/02/device"
 
 #define INTERVAL          (5000)
 ```
 
-### 5-5. Wio LTE を PC を接続して DFUモード にする
+### 4-5. Wio LTE を PC を接続して DFUモード にする
 
-### 5-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
+### 4-6. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
 
-### 5-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
+### 4-7. 書き込みが完了したら、Wio LTE を 通常モードにする (RSTボタンを押せば通常モードになります)
 
 通常モードで起動次第 SORACOM Beam へデータを送信し始めます (電源投入から送信開始までは15~20秒程度かかります)
 
-## 6. 確認
+## 5. 確認
 
-### 6-1. [MQTT over WebSocket monitor](https://s3-ap-northeast-1.amazonaws.com/ma2shita/mqtt-monitor/wss.html) を新しいタブ等で開きます
+### 5-1. [MQTT WebSocket Client](http://www.hivemq.com/demos/websocket-client/) を新しいタブで開きます
 
-monitor では、下記の値を入力して [CONNECT] をクリックしてください
+下記の値を入力して [Connect] をクリックしてください
 
-* WebSocket server address: **ハンズオン運営から入手した値 (ws-address)**
-* ClientId for MQTT: _デフォルトから変更する必要はありません_
+* Host: `test.mosquitto.org`
+* Port: `8080`
 
-![wss-setting](https://docs.google.com/drawings/d/e/2PACX-1vSFxfEQ_5O7kShpoynfj8MTBTNrqoWVGpBRCVJpLDPTrGkmTeR3KPR0EAp-TZumZ6pSrsBrkoZi5FhC/pub?w=659&h=433)
+※その他は変更する必要はありません
 
-### 6-2. Subscribe と Publish の設定
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSydBvuum2Ii-r7uTSpTnMTFHfp_ZFhjxZRIR-wR3srV7c1NXNV8CD3qsE_exFSqLH6hzg-s2atdpzr/pub?w=774&amp;h=254" alt="step5 MQTT PubSub with Mosquitto / ws-client">
+
+### 5-2. Subscribe と Publish の設定
 
 #### Subscribe (Wio LTE → クラウド)
 
-* monitor の **SUBSCRIBE** タブをクリック
-* monitor の **Add New Topic Subscription** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
-例: `bh0701/01/#`
-* monitor の [ADD SUBSCRIBE] をクリック
+* **Add New Topic Subscription** をクリック
+* 表示されたダイアログで **Topic** に **ハンズオン運営から入手した値 (ws-sub-topic)** を入力  
+例: `sroot/h0813/02/#`
+* [Subscribe] をクリック
 
-**Monitoring** に Wio LTE からのデータを受信していることが確認できます
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vROJ5CYn-9OEUfa2KPKp1TxA-ykFYENhF9Z3vce1TT2EBffBslbhpMeB_rjx5TDFLKHaH3hhR4SI1uM/pub?w=925&amp;h=335" alt="step5 MQTT PubSub with Mosquitto / ws-sub">
 
-![mqtt-sub](https://docs.google.com/drawings/d/e/2PACX-1vQsc6capNMYLbbUduifhMyZiyT2GTm1NE79BHqBqSIh3gYN7w38r0Hb2Wdym_LkDTF6Nnn-d5IwshUm/pub?w=891&h=714)
+Messages に Wio LTE からのデータが表示され始めます。
+（表示されている様子は後述します）
 
 #### Publish (クラウド → Wio LTE)
 
-* monitor の **PUBLISH** タブをクリック
-* monitor の **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
-例: `h1203/04/device`
-* **Content** に任意の文字を入力する
-* [Publish] をクリックすると Wio LTE 側のシリアルモニターに Content で入力した文字が受信できていることが確認できます (同時に monitor の Subscribe の方にも表示されます)
+* **Topic** に **ハンズオン運営から入手した値 (ws-pub-topic)** を入力  
+例: `sroot/h0813/02/device`
+* **Message** に任意の文字を入力する
+* [Publish] をクリック
 
-![mqtt-pub](https://docs.google.com/drawings/d/e/2PACX-1vT2KoOzkGfflDShd412jVb1fm7qPUDg6u9prKrx4p636rE3behb8geswVNQweenKaXxfX1nNSAyU2kU/pub?w=891&h=714)
+Wio LTE 側のシリアルモニターに Message で入力した文字が受信できていることが確認できます (同時に monitor の Subscribe の方にも表示されます)
 
-## やってみよう
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT3FgIejhGH_o_7n_sKL_yJHPKCoqRxCcJyR9fSgzE9Itfq12QwxpMRdOrc3x9rFwnzOgxTGITAEjCX/pub?w=702&amp;h=542" alt="step5 MQTT PubSub with Mosquitto / ws-result">
 
-23 行目の `void callback()` の内容を「 `#xxxxxx` というデータを受信したら LED の発光色として使う」としてみましょう
+## 6. やってみよう
+
+MQTT Subscribe メッセージを受信すると、23 行目の `void callback()` という関数が実行されます。
+ここを修正することで、クラウドからのコマンドを処理することができるようになります。
+
+今回は「 `#xxxxxx` という文字列を受信したら、 LED の発光色として使う」としてみましょう
 
 変更前;
 
@@ -808,9 +915,13 @@ void callback(char* topic, byte* payload, unsigned int length) {
 * オレンジ : `#481400`
 * 消灯 : `#000000`
 
+※ SORACOM カラーを送っている様子
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTrXkJsl_QS3lOgWD7TCN7ayH6uyKGjPTxeobyZKP_hlEaPvZgNbnyLQlrTb1iwViStykwpILg-rR62/pub?w=936&amp;h=410" alt="step5 MQTT PubSub with Mosquitto / ws-result-w-led">
+
 その他の色も試してみてください
 
-## 4. Wio LTE の動作を止める
+## 7. Wio LTE の動作を止める
 
 止める方法は Wio LTE の電源を OFF (= microUSBケーブルを抜く) してください
 
@@ -830,10 +941,38 @@ exit status 1
 * 原因: *PubSubClient* ライブラリが不足しています
 * 対策: ステップ5 の本文を読み *PubSubClient* をインストールした後、再度書き込みを行ってください
 
-**(シリアルモニタ―で) `### Connecting to "soracom.io".` で止まってしまう**
+**(シリアルモニターで) `### Connecting to "soracom.io".` で止まってしまう**
+
+```
+--- START ---------------------------------------------------
+### I/O Initialize.
+### Power supply ON.
+### Turn on or reset.
+### Connecting to "soracom.io".
+```
 
 * 原因: 電波状況などによりモバイル通信に失敗している
 * 対策: RST ボタンを押して Wio LTE を再度起動しなおしてください
+
+**(シリアルモニターで) `### ERROR! ###` と表示されてしまう**
+
+```
+--- START ---------------------------------------------------
+### I/O Initialize.
+### Power supply ON.
+### Turn on or reset.
+### Connecting to "soracom.io".
+### Connecting to MQTT server "beam.soracom.io"
+### ERROR! ###
+Publish:{"uptime":23}
+```
+
+* 原因: SORACOM Beam の設定に不備があります
+* 対策: よくある原因は以下の通りです。確認してみてください
+
+1. SORACOM Beam の設定で MQTTS にするところを MQTT のままにしている → Beam の設定を見直してみてください
+2. 認証情報に埋めるべき文字列が間違っている → 認証情報を新たに作り、Beam の設定で新しい方を指定してみてください
+3. SORACOM Beam が有効になっている SIM グループに SIM を所属させることを忘れている → SIM の設定から SIM グループに所属しているか確認してみてください
 
 **最初の数回だけ Websockets Client 側で受信ができて、その後の受信が確認できない / Websockets Client 側からの Publish が Wio LTE に届かない**
 
@@ -841,7 +980,12 @@ exit status 1
     1. (Wio LTE の電源が入ったままで) SORACOM Webコンソール上で、当該の SIM のセッションを切断
     2. Wio LTE を再起動 (RST ボタンなど)
 
-# おわりに
+**送信しているように見えるが Websocket Client に全く送信されない**
+
+* 原因: PubSubClient のバッファサイズが不足している場合があります
+* 対策: `PubSubClient.h` の `MQTT_MAX_PACKET_SIZE` を `128` から大きい数字 (e.g. `512`) に変更して再コンパイルしてください
+
+<h1 id="end">おわりに</h1>
 
 おつかれさまでした  
 Wio LTE ハンズオンは以上で終了です。最後に注意点の確認をお願いいたします
@@ -873,6 +1017,23 @@ Air SIM のご契約期間をお約束いただくことで、基本料金が割
 
 * [長期利用割引 - 日本向け Air SIM](https://soracom.jp/services/air/cellular/discount_price/)
 * [長期利用割引に関する手続きやFAQ](https://blog.soracom.jp/blog/2017/05/23/long-term-discount/)
+
+### MQTT ブローカーについて
+
+今回利用した Mosquitto の MQTT ブローカーは、試験用の公開サーバです。誰でも読み書きが可能であるため、実システムでの利用はおやめください。
+
+代替するプロダクトは以下の通りです
+
+* オンプレ型
+    * [Mosquitto](https://mosquitto.org/)
+* フルマネージド型
+    * [Amazon MQ](https://aws.amazon.com/jp/amazon-mq/)
+    * [AWS IoT Core](https://aws.amazon.com/jp/iot-core/)
+    * [Azure IoT Hub](https://azure.microsoft.com/ja-jp/services/iot-hub/)
+    * [Google Cloud IoT Core](https://cloud.google.com/iot-core/)
+    * [PubNub](https://www.pubnub.com/)
+
+※ すべてが MQTT の機能をサポートしているわけでは無いので要件に応じてご選択ください。
 
 ## 【作業】Wio LTE を片付ける
 
@@ -907,72 +1068,46 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 
 ### 本コンテンツについて
 
-TBD
+本コンテンツの著作は株式会社ソラコムに帰属します。再利用についてはソラコムへお問合せください。
 
-# Appendix(付録): ハンズオンで使用した環境の構築方法
+<h1 id="appendix">Appendix(付録): ハンズオンで使用した環境の構築方法</h1>
 
-## AWS IoT + IAM & Cognito
+<h2 id="aws-iot-core">AWS IoT Core</h2>
 
 * IAM
-    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess`)
-    * *awsiot-dataaccess* の Access Key ID 発行
-    * *awsiot-dataaccess* へ *AWSIoTDataAccess* ポリシー割り当て
-* Cognito (AWS IoT Monitor を利用する場合のみ)
-    * AWS IoT と同じリージョンに対し ID プール作成
-        * 作成時に *認証されていない ID に対してアクセスを有効にする* を ON にする
-    * IAM に移動、先ほど作成した ID プールに割り当てられている *認証されていないロール* に対して *AWSIoTDataAccess* ポリシーを割り当て
-* AWS IoT
-    * [設定] でカスタムエンドポイントを入手
-    * 特に設定不要だが、CloudWatch Log は ON にしておいた方がトラブルシュートに役立ちます
+    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess-for-handson`)
+    * *awsiot-dataaccess-for-handson* の Access Key ID 発行
+    * *awsiot-dataaccess-for-handson* へ *AWSIoTDataAccess* ポリシー割り当て
 
-## Amazon MQ
-
-https://qiita.com/ma2shita/items/bfdd99a5b99c6baaba82
+※ "モノ" や "ポリシー" の作成や設定は不要です
 
 # 運営の方へ
 
-これらを準備
+これらを準備、運営側シートへ書き込んでください
 
-* aws-accesskey-id
-* aws-secret-accesskey-id
-* endpoint-url
-* amazonmq-host
-* amazonmq-port
-* amazonmq-username
-* amazonmq-password
-* mqtt-iid
-* mqtt-pub-topic
-* mqtt-sub-topic
-* ws-address
-* ws-sub-topic
-* ws-pub-topic
+* ハンズオンID (e.g. `h0813` など)
+* IAM Access Key ID
+* IAM Secret Access Key ID
 
-## ステップ4
+## ステップ 4 における AWS IoT Core へのデータ着信確認
 
-[AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) を使ったり、AWS IoT 管理画面のテストツールを使ってください
+いづれかの方法を使ってください
+
+* AWS IoT Core 管理画面のテストツール
+* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) (AWS Cognito の設定が別途必要です)
 
 ### トラブルシュート
 
 * IAM 確認
     * IAM アカウントに紐づいている Access Key ID
     * IAM アカウントへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
-* AWS IoT 確認
+* AWS IoT Core 確認
     * カスタムエンドポイント (リージョン違い等)
-    * トピック名
-* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) 使用時の確認
+    * Subscribe しているトピック名
+* [AWS IoT Monitor](https://ma2shita.s3.amazonaws.com/awsiot.html) を使っての確認の場合
     * Cognito と AWS IoT のリージョン
     * ID プールの ID
-    * 認証されていないロールへの割り当てポリシー ( AWSIoTDataAccess ポリシーが必要 )
-    * トピック名
-
-## ステップ5
-
-### トラブルシュート
-
-* Amazon MQ 確認
-    * エンドポイントアドレス
-    * ブローカに割り当てられた セキュリティグループの allow ポート番号
-    * ブローカ上のユーザ名/パスワード
-        * 変更時におけるブローカーの再起動
+    * 認証されていないロールへの割り当てポリシー ( `AWSIoTDataAccess` ポリシーが必要 )
+    * Subscribe しているトピック名
 
 EoT
