@@ -24,14 +24,15 @@
 * パソコン / 1台
 * [ドライコンタクトコンバーター](https://soracom.jp/products/sigfox/dcc/) (以下、DCC) / 1台
     * プラスドライバ (DCCのフタの開け閉め) / 1本
-* [磁気式リードスイッチ](http://akizukidenshi.com/catalog/g/gP-04025/) / 1式
+* [磁気式リードスイッチ](http://akizukidenshi.com/catalog/g/gP-04025/) / 1式 
+    * 同等品: [ドアセンサースイッチ（リードスイッチ）SPS-320](http://akizukidenshi.com/catalog/g/gP-13371/)
 
 ![](_img_sigfox_dcc/handson-list.png)
 
 ## 受講における注意点
 
 * 本ハンズオンで利用するサービスには有料のものを含んでおります (e.g. SORACOM Harvest)  
-  受講に伴い発生した費用は原則として受講者にご負担いただいております。[係る費用](https://soracom.jp/services/air/sigfox/sigfox_price/)について確認・ご理解いただいたうえでの受講をお願いしております
+  受講に伴い発生した費用は原則として受講者にご負担いただいております。[かかる費用](https://soracom.jp/services/air/sigfox/sigfox_price/)について確認・ご理解いただいたうえでの受講をお願いしております
 * 本ドキュメントで発生した不具合等につきましては弊社は一切責任を負いません
 
 ### 金額の目安
