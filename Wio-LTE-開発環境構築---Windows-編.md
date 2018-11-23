@@ -89,14 +89,14 @@ DFUモードへの移行方法
 
 Wio LTE を使うためには、開発環境の準備を行います
 
-* Virtual COM Port ドライバ
-* WinUSB ドライバ
-* TeraTerm
-* Arduino IDE
-    * Wio LTE を扱えるようにする定義のインストール
-    * Wio LTE ライブラリのインストール
+* [Virtual COM Port ドライバ](#vcomport)
+* [WinUSB ドライバ](#winusb)
+* [TeraTerm](#term)
+* [Arduino IDE](#arduino-ide)
+    * [Wio LTE ボード定義のインストール](#arduino-ide-board-manager)
+    * [Wio LTE ライブラリのインストール](#arduino-ide-lib)
 
-<h2 id="vcomport"> 1. Virtual COM Port ドライバ</h2>
+<h2 id="vcomport">1. Virtual COM Port ドライバ</h2>
 
 Wio LTE を通常モードで動作させた際に、Wio LTE にシリアルポートでアクセスするためのドライバです
 
@@ -114,7 +114,7 @@ Wio LTE を PC と接続してみてください
 `VCP_V1.4.0_Setup.exe` を実行するとインストールが終わったように見えますが、それで **終了ではありません！**  
 必ず [Virtual COM Portデバイスドライバーのインストール](https://seeedjp.github.io/Wiki/Wio_LTE_for_Arduino/InstallVCOMDriver-ja.html) の手順３を行うようにしてください
 
-## 2. WinUSB ドライバ
+<h2 id="winusb">2. WinUSB ドライバ</h2>
 
 Wio LTE を DFU モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
@@ -138,14 +138,14 @@ DFUモードへの切り替え方は、このページの前半で確認して�
 
 ![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
 
-## 3. TeraTerm
+<h2 id="term">3. TeraTerm</h2>
 
 Wio LTE からのシリアルコンソールを読み書きするためのソフトウェアです  
 ※Wio LTE 開発の際、Arduino IDE 標準搭載のシリアルモニターは動作が不安定になることがあるため、TeraTermを利用するようにしてください
 
 検索エンジンで TeraTerm を探し、ダウンロードとインストールを行ってください
 
-## 4. Arduino IDE
+<h2 id="arduino-ide">4. Arduino IDE</h2>
 
 Wio LTE の開発（ソースコード記述、コンパイル、バイナリファイル転送）には、Arduino IDEを利用します。 Arduino のサイトから [Arduino IDE をダウンロード](https://www.arduino.cc/en/main/software)し、表記に従ってインストールしてください
 
@@ -161,7 +161,7 @@ Wio LTE の開発（ソースコード記述、コンパイル、バイナリフ
 
 ※スタートメニュー内の **Arduino** が「Arduino IDE」です。これをダブルクリックで Arduino IDE を起動することになります
 
-## 5. ボード定義のインストール
+<h2 id="arduino-ide-board-manager">5. Wio LTE ボード定義のインストール
 
 Wio LTE を Arduino IDE で扱えるようにするための機能を追加します
 
@@ -188,7 +188,7 @@ http://www.seeed.co.jp/package_SeeedJP_index.json
 
 ![インストールの様子 wio-lte-handson / board-manager-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vR9IdCB5yo0Zvks5QG9XEVR1MAWilwUoeKHu0ebC0xmjLaUpC7wgwNTuzBS3jH4ER6L2m3I6JVdhrDS/pub?w=781&h=436)  
 
-## 6. Wio LTE ライブラリのインストール
+<h2 id="arduino-ide-lib">6. Wio LTE ライブラリのインストール</h2>
 
 実際のプログラム（Arduino では スケッチと称します）で Wio LTE が使えるようにするライブラリを追加します
 
