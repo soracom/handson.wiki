@@ -89,13 +89,13 @@ DFUモードへの移行方法
 
 Wio LTE を使うためには、開発環境の準備を行います
 
-* Homebrew
-    * libusb
-* Arduino IDE
-    * Wio LTE を扱えるようにする定義のインストール
-    * Wio LTE ライブラリのインストール
+* [Homebrew](#brew)
+    * [libusb](#libusb)
+* [Arduino IDE](#arduino-ide)
+    * [Wio LTE ボード定義のインストール](#arduino-ide-board-manager)
+    * [Wio LTE ライブラリのインストール](#arduino-ide-lib)
 
-## 1. Homebrew
+<h2 id="brew">1. Homebrew</h2>
 
 後述する libusb をインストールするために必要です
 
@@ -117,7 +117,7 @@ Terminal.app 内で下記コマンドを実行します
    https://docs.brew.sh```
 ```
 
-## 2. libusb
+<h2 id="libusb">2. libusb</h2>
 
 Wio LTE を DFU(Device Firmware Upgrade) モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
@@ -138,7 +138,7 @@ brew install libusb
 :beer:  /usr/local/Cellar/libusb/1.0.21: 29 files, 510.5KB
 ```
 
-## 3. Arduino IDE
+<h2 id="arduino-ide">3. Arduino IDE</h2>
 
 Wio LTE の開発（ソースコード記述、コンパイル、バイナリファイル転送）には、Arduino IDEを利用します。 Arduino のサイトから [Arduino IDE をダウンロード](https://www.arduino.cc/en/main/software)し、表記に従ってインストールしてください
 
@@ -155,7 +155,7 @@ Wio LTE の開発（ソースコード記述、コンパイル、バイナリフ
 
 ※アプリケーションフォルダに移動した **Arduino** が「Arduino IDE」です。これをダブルクリックで Arduino IDE を起動することになります
 
-## 4. ボード定義のインストール
+<h2 id="arduino-ide-board-manager">4. Wio LTE ボード定義のインストール</h2>
 
 Wio LTE を Arduino IDE で扱えるようにするための機能を追加します
 
@@ -170,19 +170,20 @@ Wio LTE を Arduino IDE で扱えるようにするための機能を追加し�
 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします
 
 ```
-https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json
+http://www.seeed.co.jp/package_SeeedJP_index.json
 ```
 
-![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
+![追加の様子 wio-lte-handson / arduino-pref](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
 
 ### 4-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
 
-一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-※ `seeed stm32` で検索すると見つけやすいです
+一覧の中から **Seeed STM32F4 Board (JP mirror) by Seeed K.K.** を選択しインストールをクリックします（Seeed Wio LTE Cat.1. という表示がされています）  
+※ `wio lte cat` で検索すると見つけやすいです  
+※ 似たようなボードに「Seeed Wio 3G, Seeed Wio LTE M1/NB1(BG96)」というものがありますが、そちらではありませんので注意してください
 
-![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
+![インストールの様子 wio-lte-handson / board-manager-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vR9IdCB5yo0Zvks5QG9XEVR1MAWilwUoeKHu0ebC0xmjLaUpC7wgwNTuzBS3jH4ER6L2m3I6JVdhrDS/pub?w=781&h=436)  
 
-## 5. Wio LTE ライブラリのインストール
+<h2 id="arduino-ide-lib">5. Wio LTE ライブラリのインストール</h2>
 
 実際のプログラム（Arduino では スケッチと称します）で Wio LTE が使えるようにするライブラリを追加します
 
@@ -190,8 +191,11 @@ https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_see
 
 ### 5-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
 
-一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
+一覧の中から **Wio LTE for Arduino by Seeed K.K.** を選択しインストールをクリックします  
 ※ `wio lte` で検索すると見つけやすいです
+※ 似たようなライブラリに「Wio LTE Arduino Library by Seeed Studio」というものがありますが、そちらではありませんので注意してください
+
+![インストールの様子 wio-lte-handson / lib-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vRaUkBbjhKKwgX3VBlW644SPUoWibASHvIro6Bxxk28XOjrZjiWX9Y5tGexIe96stSQlFepAUxJfMv2/pub?w=969&h=554)  
 
 ## 以上で環境構築は終了です  
 
