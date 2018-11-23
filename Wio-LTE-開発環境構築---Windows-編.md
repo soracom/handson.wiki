@@ -188,8 +188,9 @@ http://www.seeed.co.jp/package_SeeedJP_index.json
 
 ### 5-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
 
-一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-※ `seeed stm32` で検索すると見つけやすいです ( seeed の `e` は3つです)
+一覧の中から **Seeed STM32F4 Board (JP mirror)** を選択しインストールをクリックします（Seeed Wio LTE Cat.1. という表示がされています）  
+※ `wio lte cat` で検索すると見つけやすいです  
+※ 似たようなボードに「Seeed Wio 3G, Seeed Wio LTE M1/NB1(BG96)」というものがありますが、そちらではありませんので注意してください
 
 ![インストールの様子 wio-lte-handson / board-manager-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vR9IdCB5yo0Zvks5QG9XEVR1MAWilwUoeKHu0ebC0xmjLaUpC7wgwNTuzBS3jH4ER6L2m3I6JVdhrDS/pub?w=781&h=436)  
 
