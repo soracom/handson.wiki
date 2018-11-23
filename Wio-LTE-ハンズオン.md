@@ -137,7 +137,7 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 * Windowsの場合: スタートメニュー等から **Arduino** を起動します
 * macOSの場合: アプリケーションフォルダ等の中から **Arduino** を起動します
 
-### 1-2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Wio Tracker LTE** を選択
+### 1-2. メニューの [ツール] > [ボード: "Arduino/Genuino UNO] で表示される一覧から **Seeed Wio LTE Cat.1** を選択
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vQKCIKzOA6NSb0-3kNvL5i9lpZSNAS5OXklLbFITCP2vHvEjM2gL3qKdo8WzYZjifjajFe3YovtiUEI/pub?w=333&h=507)
 
@@ -150,10 +150,15 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 ### 1-6. Arduino IDE のウィンドウ下部に、下記のように表示されたら書き込み完了です  
 
 ```
+can't detach
+DFU end
+
+  もしくは
+
 DFU end
 can't detach
 
-   もしくは
+  もしくは
 
 Resetting USB to switch back to runtime mode
 DFU end
@@ -200,8 +205,8 @@ DFU end
 
 **[ファイル] > [スケッチ例] の中に "Wio LTE for Arduino" が表示されない**
 
-* 原因: "ボード" が "Wio Tracker LTE" になっていません
-* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
+* 原因: "ボード" が "Seeed Wio LTE Cat.1" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Seeed Wio LTE Cat.1** を選択してください
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
@@ -210,8 +215,8 @@ exit status 1
 ボードArduino/Genuino Unoに対するコンパイル時にエラーが発生しました。
 ```
 
-* 原因: "ボード" が "Wio Tracker LTE" になっていません
-* 対策: メニューの [ツール] > [ボード: XXXX] から **Wio Tracker LTE** を選択してください
+* 原因: "ボード" が "Seeed Wio LTE Cat.1" になっていません
+* 対策: メニューの [ツール] > [ボード: XXXX] から **Seeed Wio LTE Cat.1** を選択してください
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
@@ -231,7 +236,7 @@ java.io.IOException: jssc.SerialPortException: ....
     ... 4 more もしくは ... 6 more
 ```
 
-* 原因: おもに Windows でシリアルモニタ―を表示した後に発生します。シリアルポートの解放に失敗しています
+* 原因: 主に Windows でシリアルモニタ―を表示した後に発生します。シリアルポートの解放に失敗しています
 * 対策: Arduino IDE 終了＆再度立ち上げてください。また Arduino IDE のシリアルモニターは使わずに TeraTerm を使うことで回避しやすくなります
 
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
@@ -246,6 +251,20 @@ DFU end
 
 * 原因: macOS で libusb がインストールされていない
 * 対策: [Wio LTE 開発環境の準備 / libusb のインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-macOS-%E7%B7%A8#libusb)を参照して libusb をインストールしてから、再度「マイコンボードに書き込む」を実行してください
+
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
+
+```
+Please select a Port before upload
+```
+
+* 原因: Arduino IDE 1.8.7 以降で確認されています
+* 対策: 一度 Wio LTE を通常モードにしてください。その後 Arduino IDE の [ツール] > [シリアルポート] に表示される一覧の中から Wio LTE として認識されているシリアルポートを選択してください。その後に Wio LTE を DFU モードにして、再度「マイコンボードに書き込む」を実行してください。
+* Windows の方;
+    * シリアルポートが複数表示される場合はデバイスマネージャーの「ポート」から `STMicroelectoronics Virtual COM Port` を探して割り当てられている番号のものを選択してください 
+    * Wio LTE が接続されたシリアルポートが表示されない場合は Virtual COM Port ドライバのインストールが終わっていません。 [Wio LTE 開発環境の準備 / Virtual COM Port ドライバのインストール](https://github.com/soracom/handson/wiki/Wio-LTE-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89---Windows-%E7%B7%A8#vcomport) をご覧いただき再確認をしてください。特に「終わってる」と思っていても **よくある間違い** があります。
+* macOS の方;
+    * シリアルポートが複数表示される場合は `/dev/tty.usbmodem1411` もしくは `/dev/tty.usb...` で始まるものをいくつか選んでみてください
 
 <h1 id="step2">【作業】ステップ 2: デバイス稼働時間を SORACOM Harvest で可視化</h1>
 
@@ -332,9 +351,9 @@ SIM の取り出し方も一緒に紹介いたします
 
 ### 4-1. Arduino IDE を起動する
 
-### 4-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+### 4-2. メニューの [ツール] で [ボード: "Seeed Wio LTE Cat.1"] と表示されていることを確認する
 
-なっていなければ一覧から "Wio Tracker LTE" を選んでください
+なっていなければ一覧から "Seeed Wio LTE Cat.1" を選んでください
 
 ### 4-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
 
@@ -428,9 +447,9 @@ Wio LTE の **D38** に取り付けてください
 
 ### 2-1. Arduino IDE を起動する
 
-### 2-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+### 2-2. メニューの [ツール] で [ボード: "Seeed Wio LTE Cat.1"] と表示されていることを確認する
 
-なっていなければ一覧から "Wio Tracker LTE" を選んでください
+なっていなければ一覧から "Seeed Wio LTE Cat.1" を選んでください
 
 ### 2-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
 
@@ -551,9 +570,9 @@ Wio LTE の microUSB ケーブルを抜き、電源を OFF にしてください
 
 ### 3-1. Arduino IDE を起動する
 
-### 3-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+### 3-2. メニューの [ツール] で [ボード: "Seeed Wio LTE Cat.1"] と表示されていることを確認する
 
-なっていなければ一覧から "Wio Tracker LTE" を選んでください
+なっていなければ一覧から "Seeed Wio LTE Cat.1" を選んでください
 
 ### 3-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [soracom] > [soracom-harvest]
 
@@ -778,9 +797,9 @@ MQTT 通信を行うにあたり PubSubClient というライブラリを利用�
 
 ### 4-1. Arduino IDE を起動する
 
-### 4-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
+### 4-2. メニューの [ツール] で [ボード: "Seeed Wio LTE Cat.1"] と表示されていることを確認する
 
-なっていなければ一覧から "Wio Tracker LTE" を選んでください
+なっていなければ一覧から "Seeed Wio LTE Cat.1" を選んでください
 
 ### 4-3. Arduino IDE の [ファイル] > [スケッチ例] > [Wio LTE for Arduino] > [mqtt] > [mqtt-client]
 
@@ -935,7 +954,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
 compilation terminated.
 
 exit status 1
-ボードWio Tracker LTEに対するコンパイル時にエラーが発生しました。
+ボードSeeed Wio LTE Cat.1に対するコンパイル時にエラーが発生しました。
 ```
 
 * 原因: *PubSubClient* ライブラリが不足しています
@@ -1044,8 +1063,8 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 作業としては「空っぽのスケッチ」を書き込むことで、初期化できます
 
 1. Arduino IDE を起動する
-2. メニューの [ツール] で [ボード: "Wio Tracker LTE"] と表示されていることを確認する
-    * なっていなければ一覧から "Wio Tracker LTE" を選んでください
+2. メニューの [ツール] で [ボード: "Seeed Wio LTE Cat.1"] と表示されていることを確認する
+    * なっていなければ一覧から "Seeed Wio LTE Cat.1" を選んでください
 3. Arduino IDE の [ファイル] > [新規ファイル]
 4. Wio LTE を PC を接続して DFUモード にする
 5. 新しく開いたウィンドウの ![マイコンボードに書き込むアイコン](https://docs.google.com/drawings/d/e/2PACX-1vQiO83cFcX3LCXeioiTiaao57T4SGiIV6XZzcBP6poTwssCxmo7hLpoMh5qG3btyqgzs8Q-lAoE6Q0f/pub?w=100&h=100)(マイコンボードに書き込む) をクリック
@@ -1075,11 +1094,30 @@ Wio LTE を初期化しておくことで、次回起動時に不用意な通信
 <h2 id="aws-iot-core">AWS IoT Core</h2>
 
 * IAM
-    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess-for-handson`)
-    * *awsiot-dataaccess-for-handson* の Access Key ID 発行
-    * *awsiot-dataaccess-for-handson* へ *AWSIoTDataAccess* ポリシー割り当て
+    * IAM で専用ユーザ作成 (e.g. `awsiot-dataaccess-for-funnel-handson`)
+    * *awsiot-dataaccess-for-funnel-handson* へ *AWSIoTDataAccess* ポリシー割り当て
+    * *awsiot-dataaccess-for-funnel-handson* の Access Key ID 発行
 
 ※ "モノ" や "ポリシー" の作成や設定は不要です
+
+### 上記を aws-cli で行う方法
+
+作成;
+
+```
+aws iam create-user --user-name awsiot-dataaccess-for-funnel-handson
+aws iam attach-user-policy --policy-arn arn:aws:iam::aws:policy/AWSIoTDataAccess --user-name awsiot-dataaccess-for-funnel-handson
+aws iam create-access-key --user-name awsiot-dataaccess-for-funnel-handson
+```
+
+削除;
+
+```
+aws iam list-access-keys --user-name awsiot-dataaccess-for-funnel-handson
+aws iam delete-access-key --user-name awsiot-dataaccess-for-funnel-handson --access-key-id $OLD_ACCESS_KEY_ID
+aws iam detach-user-policy --policy-arn arn:aws:iam::aws:policy/AWSIoTDataAccess --user-name awsiot-dataaccess-for-funnel-handson
+aws iam delete-user --user-name awsiot-dataaccess-for-funnel-handson
+```
 
 # 運営の方へ
 
