@@ -791,17 +791,22 @@ REyPOFdGdhBY2P1FNRy0MDr6xr+D2ZOwxs63dG1nnAnWZg7qwoLgpZ4fESPD3PkA
 * Wio LTE に取り付けている SIM を選択 > [操作] > [所属グループ変更]
 * 先ほど作成した SIMグループ に所属させる
 
-## 3. PubSubClient ライブラリのインストール
+<h2 id="pubsublib">3. PubSubClient ライブラリのインストール</h2>
 
-MQTT 通信を行うにあたり PubSubClient というライブラリを利用します
+MQTT 通信を行うにあたり PubSubClient というライブラリを利用します  
+※ 公式の PubSubClient では、パケットサイズが小さいため若干不都合が発生することが確認されています。そのため、ハンズオン側で準備した fork ライブラリを使用してください
 
-### 3-1. Arduino IDE を起動する
+### 3-1. fork されたライブラリをダウンロードする
 
-### 3-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
+https://github.com/SeeedJP/pubsubclient/releases のページから 2.6 の ZIP をダウンロードします
 
-一覧の中から **PubSubClient** を選択しインストールをクリックします  
+### 3-2. Arduino IDE を起動する
 
-※ `mqtt pubsub` で検索すると見つけやすいです
+### 3-3. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [.ZIP 形式のライブラリをインストール...]
+
+![wio-lte-handson / zip-lib](https://docs.google.com/drawings/d/e/2PACX-1vSyvtSl8JWQO_D5-pkwQsp0YVrrWOU76GlZohHURcIIEU-5W3PreVa9tCTUyYI94mId_y5zICWpC6xJ/pub?w=555&h=273)
+
+先ほどダウンロードした `pubsubclient-2.6.zip` を探して「開く」をクリックすればインストール完了です
 
 ## 4. スケッチを作成する
 
@@ -959,7 +964,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
 **「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
 
 ```
- #include <PubSubClient.h>  // https://github.com/knolleary/pubsubclient
+ #include <PubSubClient.h>  // https://github.com/SeeedJP/pubsubclient
                                                                         ^
 compilation terminated.
 
@@ -968,7 +973,22 @@ exit status 1
 ```
 
 * 原因: *PubSubClient* ライブラリが不足しています
-* 対策: ステップ5 の本文を読み *PubSubClient* をインストールした後、再度書き込みを行ってください
+* 対策: [PubSubClient のインストール](#pubsublib)を行った後、再度書き込みを行ってください
+
+**「マイコンボードに書き込む」を実行した結果、ウィンドウに下記のように表示された**
+
+```
+      yield();
+
+            ^
+
+exit status 1
+ボードSeeed Wio LTE Cat.1に対するコンパイル時にエラーが発生しました。
+```
+
+* 原因: 公式が配布している *PubSubClient* ライブラリを使っています
+* 対策: すでにインストールされてしまった PubSubClient を削除した後、[PubSubClient のインストール](#pubsublib)を行ってから再度書き込みを行ってください
+    * 削除の方法は Arduino スケッチ保存フォルダ内の `libraries` フォルダ内の `PubSubClient` フォルダを削除します。（作業は慎重に行ってください）
 
 **(シリアルモニターで) `### Connecting to "soracom.io".` で止まってしまう**
 
