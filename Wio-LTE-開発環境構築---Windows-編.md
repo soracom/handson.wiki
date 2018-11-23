@@ -57,9 +57,9 @@ RSTボタンを利用した通常モードへの移行
 
 #### 確認方法
 
-後述する「Virtual COM Port ドライバ」がインストールされていれば、デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
+デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STMicroelectronics Virtual COM Port** が表示されていれば、通常モードで動作しています
 
-「不明なデバイス」等になっている場合は、このページの後半で解説している「Virtual COM Port ドライバ」をインストールしてください
+※ 表示されなかった場合は Virtual COM Port ドライバが不足しています。[開発環境構築の手順](#devenv) の **Virtual COM Port ドライバ**のインストールを行ってください
 
 ![Windows 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-win.png)
 
@@ -80,9 +80,12 @@ DFUモードへの移行方法
 
 デバイスマネージャの *ユニバーサル シリアル バス デバイス* (Windows 7 の場合は *Universal Serial Bus Devices*) の一覧に **STM32 BOOTLOADER** が表示されていれば、DFUモードで動作しています
 
+※ 表示されなかった場合は WinUSB ドライバが不足しています。[開発環境構築の手順](#devenv) の **WinUSB ドライバ**のインストールを行ってください
+
+
 ![Windows DFUモードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-dfu-win.png)
 
-# 開発環境構築の手順
+<h1 id="devenv">開発環境構築の手順</h1>
 
 Wio LTE を使うためには、開発環境の準備を行います
 
@@ -93,11 +96,11 @@ Wio LTE を使うためには、開発環境の準備を行います
     * Wio LTE を扱えるようにする定義のインストール
     * Wio LTE ライブラリのインストール
 
-## 1. Virtual COM Port ドライバ
+<h2 id="vcomport"> 1. Virtual COM Port ドライバ</h2>
 
 Wio LTE を通常モードで動作させた際に、Wio LTE にシリアルポートでアクセスするためのドライバです
 
-Virtual COM Port ドライバは [Github: SeeedJP/WioLTEforArduino - InstallVCOMDriver-ja](https://github.com/SeeedJP/WioLTEforArduino/wiki/InstallVCOMDriver-ja) の手順に従ってファイルの入手とインストールを行ってください
+Virtual COM Port ドライバは [Virtual COM Portデバイスドライバーのインストール](https://seeedjp.github.io/Wiki/Wio_LTE_for_Arduino/InstallVCOMDriver-ja.html) の手順に従ってファイルの入手とインストールを行ってください
 
 ### 確認方法
 
@@ -106,21 +109,28 @@ Wio LTE を PC と接続してみてください
 
 ![Windows 通常モードの時のデバイスマネージャの表示](https://dev.soracom.io/img/gs_wio-lte/basic-normal-win.png)
 
+### よくある間違い
+
+`VCP_V1.4.0_Setup.exe` を実行するとインストールが終わったように見えますが、それで **終了ではありません！**  
+必ず [Virtual COM Portデバイスドライバーのインストール](https://seeedjp.github.io/Wiki/Wio_LTE_for_Arduino/InstallVCOMDriver-ja.html) の手順３を行うようにしてください
+
 ## 2. WinUSB ドライバ
 
 Wio LTE を DFU モード に切り替えてファイル書き込みを行う際に必要なドライバです
 
-### 2-1. [Zadigサイト](http://zadig.akeo.ie/) の Download にある **Zadig 2.3** をクリックして、zadig-2.3.exeをダウンロードします
+### 2-1. [Zadigサイト](http://zadig.akeo.ie/) の Download にある **Zadig 2.4** をクリックして、zadig-2.4.exeをダウンロードします
 
 ### 2-2. Wio LTE を DFUモード に切り替えます
 
 DFUモードへの切り替え方は、このページの前半で確認してください
 
-### 2-3. zadig-2.3.exe を起動する
+### 2-3. zadig-2.4.exe を起動する
 
-### 2-4. zadig-2.3.exe の [Options] > [List All Devices]
+### 2-4. zadig-2.4.exe の [Options] > [List All Devices]
 
-### 2-5. **STM32 BOOTLOADER** を選んだ後、Driver欄の左を *STTub30* 、右を *WinUSB* に変更してから、Replace Driverをクリックします  
+### 2-5. **STM32 BOOTLOADER** を選んだ後、Driver の右の欄を *WinUSB* に変更してから、Replace Driver をクリックします
+
+※もしくは `Install Driver` になってる場合でもクリックして大丈夫です
 
 ![](https://github.com/SeeedJP/WioLTEforArduino/wiki/img/11.png)
 
@@ -166,17 +176,17 @@ Wio LTE を Arduino IDE で扱えるようにするための機能を追加し�
 下記URL (https:// から .json まで) を 設定タブ にある **追加のボードマネージャのURL:** へ入力して、保存をクリックします
 
 ```
-https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_seeeduino_boards_index.json
+http://www.seeed.co.jp/package_SeeedJP_index.json
 ```
 
-![追加の様子](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
+![追加の様子 wio-lte-handson / arduino-pref](https://docs.google.com/drawings/d/e/2PACX-1vRato9UW98VRjlt3A6oDULm9GTattfeIAdyBse9DnNduv1ZnoOBmJCBW_ZNB5aeGsv3qofMQZS7HcXj/pub?w=723&h=625)
 
 ### 5-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
 
 一覧の中から **Seeed STM32F4 Boards by Seeed Studio** を選択しインストールをクリックします  
-※ `seeed stm32` で検索すると見つけやすいです
+※ `seeed stm32` で検索すると見つけやすいです ( seeed の `e` は3つです)
 
-![インストールの様子](https://github.com/SeeedJP/WioLTEforArduino/wiki/img-ja/2.png)  
+![インストールの様子 wio-lte-handson / board-manager-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vR9IdCB5yo0Zvks5QG9XEVR1MAWilwUoeKHu0ebC0xmjLaUpC7wgwNTuzBS3jH4ER6L2m3I6JVdhrDS/pub?w=781&h=436)  
 
 ## 6. Wio LTE ライブラリのインストール
 
