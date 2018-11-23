@@ -188,7 +188,7 @@ http://www.seeed.co.jp/package_SeeedJP_index.json
 
 ### 5-3. メニューの [ツール] > [ボード] > [ボードマネージャ]
 
-一覧の中から **Seeed STM32F4 Board (JP mirror)** を選択しインストールをクリックします（Seeed Wio LTE Cat.1. という表示がされています）  
+一覧の中から **Seeed STM32F4 Board (JP mirror) by Seeed K.K.** を選択しインストールをクリックします（Seeed Wio LTE Cat.1. という表示がされています）  
 ※ `wio lte cat` で検索すると見つけやすいです  
 ※ 似たようなボードに「Seeed Wio 3G, Seeed Wio LTE M1/NB1(BG96)」というものがありますが、そちらではありませんので注意してください
 
@@ -202,8 +202,11 @@ http://www.seeed.co.jp/package_SeeedJP_index.json
 
 ### 6-2. Arduino IDE の [スケッチ] > [ライブラリをインクルード] > [ライブラリを管理…]
 
-一覧の中から **Wio LTE for Arduino** を選択しインストールをクリックします  
+一覧の中から **Wio LTE for Arduino by Seeed K.K.** を選択しインストールをクリックします  
 ※ `wio lte` で検索すると見つけやすいです
+※ 似たようなライブラリに「Wio LTE Arduino Library by Seeed Studio」というものがありますが、そちらではありませんので注意してください
+
+![インストールの様子 wio-lte-handson / lib-wiolte](https://docs.google.com/drawings/d/e/2PACX-1vRaUkBbjhKKwgX3VBlW644SPUoWibASHvIro6Bxxk28XOjrZjiWX9Y5tGexIe96stSQlFepAUxJfMv2/pub?w=969&h=554)  
 
 ## 以上で環境構築は終了です  
 
