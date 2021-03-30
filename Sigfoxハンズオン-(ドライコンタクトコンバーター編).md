@@ -167,23 +167,21 @@ SigfoxデバイスをSORACOM Harvestが有効なSigfoxグループに所属さ�
 
 SORACOM Harvest のJSONが表示されているデータ読み方です
 
-```java
+```js
 {
-    "device": "50XXXX",  /* SigfoxデバイスID */
-    "time": "1504584891", /* 基地局での受信時間(UNIX Epoch) */
-    "station": "XXXX", /* 基地局ID */
-    "lat": "36.0", /* 基地局設置位置:緯度(固定値 2017年9月現在) */
-    "lng": "140.0",  /* 基地局設置位置:経度(固定値 2017年9月現在) */
-    "rssi": "-114.00",  /* 受信時電波強度(基地局測定) */
-    "data": "3248000000001e00", /* データ(ASCI HEX形式) */
-    "seqNumber": "44", /* 送信番号 */
-    /* 以下、バイナリパーサーによる解析結果のデータ */
-    "event": "2H", /* event (CH, (H|L)) */
-    "usr_channel": 1, /* 対象チャンネル (0|1)) */
-    "usr_value": 0, /* 接点状況 (0|1)) */
-    "count_ch1": 0, /* カウントモード時のCH1のカウント数 */
-    "count_ch2": 0, /* カウントモード時のCH2のカウント数 */
-    "battery_status": 30 /* バッテリーレベル */
+  "device": "50XXXX", // Sigfox デバイス ID
+  "time": "1504584891", // 基地局での受信時間(UNIX Epoch)
+  "lqi": "Average", // 通信品質の使用 (Link Quality Indicator)。Excellent / Good / Average / Limit
+  "data": "3248000000001e00", // データ(ASCI HEX 形式)
+  "countryCode": "392", // 国コード (ISO 3166-1 の 3 桁)。日本の場合は 392
+  "seqNumber": "44", // 送信番号
+  // 以下、バイナリパーサーによる解析結果のデータ
+  "event": "2H", // event (CH, (H|L))
+  "usr_channel": 1, // 対象チャンネル (0|1))
+  "usr_value": 0, // 接点状況 (0|1))
+  "count_ch1": 0, // カウントモード時の CH1 のカウント数
+  "count_ch2": 0, // カウントモード時の CH2 のカウント数
+  "battery_status": 30 // バッテリーレベル
 }
 ```
 
